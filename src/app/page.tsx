@@ -147,13 +147,12 @@ export default async function Home({
             </Link>
           </div>
           <div className={styles.heroPhoto}>
-            {/* Photo by Cedric Fauntleroy on Pexels (4266936). */}
             <Image
-              src="/images/hero-care-consultation.webp"
+              src="/images/hero-family-consultation.webp"
               alt={
                 bn
-                  ? "একজন চিকিৎসক রোগীর সঙ্গে কথা বলছেন"
-                  : "A healthcare professional talking with a patient"
+                  ? "একজন চিকিৎসক পরিবারের তিন সদস্যের সঙ্গে কথা বলছেন"
+                  : "A doctor speaking with three members of a family"
               }
               fill
               preload
