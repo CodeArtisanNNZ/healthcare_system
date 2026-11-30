@@ -7,6 +7,7 @@ import styles from "./home.module.css";
 const services = [
   {
     href: "/doctors",
+    mark: "+",
     title: ["Find a doctor", "ডাক্তার খুঁজুন"],
     description: [
       "Search by name, specialty or area.",
@@ -15,6 +16,7 @@ const services = [
   },
   {
     href: "/hospitals",
+    mark: "H",
     title: ["Hospitals", "হাসপাতাল"],
     description: [
       "Browse facilities and departments.",
@@ -23,6 +25,7 @@ const services = [
   },
   {
     href: "/lab-tests",
+    mark: "≡",
     title: ["Lab tests", "ল্যাব টেস্ট"],
     description: [
       "Look up tests and diagnostic centres.",
@@ -31,6 +34,7 @@ const services = [
   },
   {
     href: "/caregivers",
+    mark: "⌂",
     title: ["Home care", "হোম কেয়ার"],
     description: [
       "Explore nursing and caregiver support.",
@@ -39,6 +43,7 @@ const services = [
   },
   {
     href: "/medicines",
+    mark: "−",
     title: ["Medicine search", "ওষুধ খুঁজুন"],
     description: [
       "Compare listings across pharmacies.",
@@ -47,6 +52,7 @@ const services = [
   },
   {
     href: "/patient#assistant-title",
+    mark: "?",
     title: ["Symptom guidance", "উপসর্গ নিয়ে সহায়তা"],
     description: [
       "Describe symptoms and explore where to seek care.",
@@ -174,23 +180,43 @@ export default async function Home({
       </div>
 
       <section
-        className={`${styles.container} ${styles.section}`}
+        className={styles.services}
         id="services"
         aria-labelledby="services-title"
       >
-        <h2 id="services-title">
-          {bn ? "স্বাস্থ্যসেবা খুঁজুন" : "Explore health services"}
-        </h2>
-        <div className={styles.serviceGrid}>
-          {services.map(({ href, title, description }) => (
-            <Link key={href} href={href} className={styles.serviceCard}>
-              <h3>{localized(title)}</h3>
-              <p>{localized(description)}</p>
-              <span className={styles.serviceArrow} aria-hidden="true">
-                →
-              </span>
-            </Link>
-          ))}
+        <div className={`${styles.container} ${styles.servicesLayout}`}>
+          <div className={styles.servicesIntro}>
+            <h2 id="services-title">
+              {bn ? "স্বাস্থ্যসেবা খুঁজুন" : "Explore health services"}
+            </h2>
+            <p>
+              {bn
+                ? "বিশেষজ্ঞ চিকিৎসক থেকে বাসায় পরিচর্যা, প্রয়োজন অনুযায়ী সেবা খুঁজুন।"
+                : "From specialist care to support at home, find the services you need in Dhaka."}
+            </p>
+          </div>
+          <div className={styles.serviceGrid}>
+            {services.map(({ href, title, description, mark }) => (
+              <Link key={href} href={href} className={styles.serviceCard}>
+                <span className={styles.serviceMark} aria-hidden="true">
+                  {mark}
+                </span>
+                <h3>{localized(title)}</h3>
+                <p>{localized(description)}</p>
+                <span className={styles.serviceArrow} aria-hidden="true">
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className={styles.servicesPhoto}>
+            <Image
+              src="/images/care.png"
+              alt=""
+              fill
+              sizes="(max-width: 740px) 100vw, (max-width: 1060px) 40vw, 280px"
+            />
+          </div>
         </div>
       </section>
 
