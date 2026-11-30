@@ -21,7 +21,7 @@ The application uses **Next.js App Router**, **TypeScript**, and **Supabase Post
 
 **Appointment workflow:** Patients submit requests with preferences. Administrators review them and confirm a doctor, time, and contact details.
 
-**Existing data:** the uploaded ZIP contained no MySQL database export. No real users, directory records or medical files were invented. The schema is reconstructed from the PHP queries. Original provider photos are retained in `migration-assets/`; they are not exposed as patient data or assigned to invented profiles. The old hardcoded medicine prices were demonstration values and are not represented as verified/current prices in the new catalog.
+**Existing data:** the uploaded ZIP contained no MySQL database export. No real users, directory records or medical files were invented. The schema is reconstructed from the PHP queries. The old hardcoded medicine prices were demonstration values and are not represented as verified/current prices in the new catalog.
 
 ## 1. Install and open locally
 
@@ -173,7 +173,6 @@ supabase/migrations/       PostgreSQL schema, RLS and Storage policies
 scripts/                   Optional legacy data/file migration utilities
 tests/                     Validation and PostgreSQL permission tests
 public/images/             Original brand illustrations
-migration-assets/          Original provider photos for controlled import
 ```
 
 ## Implementation notes

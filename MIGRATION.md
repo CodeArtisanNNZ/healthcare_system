@@ -93,7 +93,7 @@ Example input **structure only**, using your own values:
 The converter writes `legacy-import/legacy-data.sql` and `legacy-import/storage-manifest.json`. It makes no network requests and executes no SQL. Directory IDs are deterministic UUIDs so references remain consistent. Missing required Auth mappings or unrecognized tables stop conversion instead of discarding data silently. Existing rows are not overwritten on directory-ID conflicts. Known mapped columns are transferred; review any extra columns in your export separately. Legacy administrator accounts must be mapped manually to Auth roles; the separate legacy `admin` table intentionally requires review.
 
 6. Inspect the SQL, especially account UUIDs, roles, dates, specialty references and image paths. The default doctor primary-key mapping follows the supplied PHP code's use of `doctor.UserID`; change it if your real schema differs. A directory doctor ID is not automatically evidence of a valid doctor login account.
-7. Check the Storage manifest against the original application's files. It expects the original application root containing `uploads/`. This delivered ZIP retains only the provided provider photos under `migration-assets/`; reconstruct their `uploads/doctors` and `uploads/caregivers` locations or use your original application directory. No patient documents were present in the uploaded archive.
+7. Check the Storage manifest against the original application's files. It expects the original application root containing `uploads/`. Use the original application directory as the source for files such as `uploads/doctors` and `uploads/caregivers`. No patient documents were present in the uploaded archive.
 8. Validate the local files without uploading:
 
 ```bash

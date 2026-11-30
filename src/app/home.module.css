@@ -14,20 +14,18 @@
 }
 
 .hero {
-  background: #edf5ef;
+  background: radial-gradient(ellipse at top, #f7fbf8 0%, #edf5ef 86%);
   padding-block: clamp(42px, 6vw, 84px);
 }
 
-.heroGrid {
-  display: grid;
-  grid-template-columns: 1fr 1.02fr;
-  align-items: center;
-  gap: clamp(30px, 5vw, 80px);
+.heroCopy {
+  max-width: 780px;
+  text-align: center;
 }
 
 .location {
   width: fit-content;
-  margin-bottom: 18px;
+  margin: 0 auto 18px;
   border-bottom: 2px solid #75a092;
   color: var(--accent);
   font-size: 0.92rem;
@@ -49,8 +47,8 @@
 }
 
 .heroText {
-  max-width: 38ch;
-  margin-bottom: 26px;
+  max-width: 45ch;
+  margin: 0 auto 26px;
   color: var(--muted);
   font-size: clamp(1.05rem, 1.6vw, 1.24rem);
   line-height: 1.55;
@@ -59,6 +57,7 @@
 .heroActions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -110,21 +109,6 @@
   font-weight: 700;
 }
 
-.heroPhoto {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  aspect-ratio: 1.24;
-  border: 1px solid #d6e2d8;
-  border-radius: 18px;
-  background: #d9e7dc;
-}
-
-.heroPhoto img {
-  object-fit: cover;
-  object-position: center 40%;
-}
-
 .emergencyWrap {
   padding-top: 22px;
 }
@@ -134,17 +118,17 @@
   min-height: 70px;
   align-items: center;
   gap: 13px;
-  border: 1px solid #68162e;
+  border: 1px solid #9b0d1d;
   border-radius: 12px;
   padding: 12px 19px;
-  background: #821d3a;
+  background: linear-gradient(135deg, #c8162d, #9b0d1d);
   color: #fff;
   text-decoration: none;
 }
 
 .emergency:hover {
-  border-color: #551024;
-  background: #68162e;
+  border-color: #7e0a17;
+  background: linear-gradient(135deg, #ae1126, #7e0a17);
 }
 
 .emergencyIcon {
@@ -166,7 +150,7 @@
 
 .emergency strong + span {
   display: block;
-  color: #fceaf0;
+  color: #fff;
   font-size: 0.9rem;
 }
 
@@ -479,13 +463,8 @@
     width: calc(100% - 36px);
   }
 
-  .heroGrid,
   .records {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .heroGrid {
-    gap: 22px;
   }
 
   .hero {
@@ -499,15 +478,6 @@
 
   .heroText {
     margin-bottom: 17px;
-  }
-
-  .heroPhoto {
-    aspect-ratio: 1.65;
-    border-radius: 13px;
-  }
-
-  .heroPhoto img {
-    object-position: center 34%;
   }
 
   .servicesLayout {
