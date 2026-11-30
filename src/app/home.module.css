@@ -18,19 +18,25 @@
   padding-block: clamp(42px, 6vw, 84px);
 }
 
-.heroCopy {
-  max-width: 780px;
-  text-align: center;
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 4.8vw, 70px);
 }
 
-.location {
-  width: fit-content;
-  margin: 0 auto 18px;
-  border-bottom: 2px solid #75a092;
-  color: var(--accent);
-  font-size: 0.92rem;
-  font-weight: 700;
-  padding-bottom: 4px;
+.heroPhoto {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.48;
+  border: 1px solid #ccded2;
+  border-radius: 18px;
+  background: #d9e7dc;
+}
+
+.heroPhoto img {
+  object-fit: cover;
+  object-position: center;
 }
 
 .heroCopy h1 {
@@ -48,7 +54,7 @@
 
 .heroText {
   max-width: 45ch;
-  margin: 0 auto 26px;
+  margin: 0 0 26px;
   color: var(--muted);
   font-size: clamp(1.05rem, 1.6vw, 1.24rem);
   line-height: 1.55;
@@ -57,7 +63,6 @@
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 10px;
 }
 
@@ -469,6 +474,15 @@
 
   .hero {
     padding-block: 31px 26px;
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .heroPhoto {
+    border-radius: 13px;
   }
 
   .heroCopy h1 {
