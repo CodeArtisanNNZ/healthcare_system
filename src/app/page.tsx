@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
+import { AnatomyViewer } from "./anatomy-viewer";
 import styles from "./home.module.css";
 
 const services = [
@@ -315,16 +316,7 @@ export default async function Home({
         </p>
         <details className={styles.anatomyDetails}>
           <summary>{bn ? "থ্রিডি ভিউ খুলুন" : "Open 3D body explorer"}</summary>
-          <iframe
-            src={`/anatomy-explorer-v13.html?lang=${language}`}
-            title={
-              bn
-                ? "ইন্টারঅ্যাকটিভ থ্রিডি মানবদেহ"
-                : "Interactive 3D human anatomy"
-            }
-            loading="lazy"
-            allowFullScreen
-          />
+          <AnatomyViewer language={language} />
         </details>
       </section>
     </div>
