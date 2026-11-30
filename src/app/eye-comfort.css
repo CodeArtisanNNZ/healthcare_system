@@ -20,17 +20,6 @@ main {
   background: #bedcd2;
 }
 
-/* Homepage: use the requested soft sage tone without flattening every surface. */
-main > div:has(#services) {
-  background: #bedcd2 !important;
-}
-
-main > div:has(#services) > section:first-child {
-  background:
-    linear-gradient(90deg, rgba(227, 238, 235, 0.98), rgba(190, 220, 210, 0.95)),
-    #bedcd2 !important;
-}
-
 /* Keep the route loader visually open; the animation itself carries the focus. */
 main > div[role="status"] {
   background: transparent !important;

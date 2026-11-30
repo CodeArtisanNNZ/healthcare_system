@@ -1,90 +1,303 @@
+import Image from "next/image";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
 import styles from "./home.module.css";
-import { HeroImageRotator } from "@/components/hero-image-rotator";
 
-const serviceCards = [
-  { href: "/doctors", icon: "✚", title: "Doctor consultation", bn: "ডাক্তার পরামর্শ", text: "Find the right specialist", bnText: "সঠিক বিশেষজ্ঞ খুঁজুন", tone: "mint" },
-  { href: "/caregivers", icon: "⌂", title: "Home care services", bn: "হোম কেয়ার সেবা", text: "Nursing and everyday support", bnText: "নার্সিং ও দৈনন্দিন সহায়তা", tone: "coral" },
-  { href: "/lab-tests", icon: "⌁", title: "Diagnostic tests", bn: "ডায়াগনস্টিক টেস্ট", text: "Labs, tests and locations", bnText: "ল্যাব, টেস্ট ও লোকেশন", tone: "mint" },
-  { href: "/medicines", icon: "◒", title: "Medicine support", bn: "ওষুধ সহায়তা", text: "Compare available listings", bnText: "উপলব্ধ তালিকা তুলনা করুন", tone: "coral" },
-  { href: "/patient/search", icon: "♡", title: "Find a doctor", bn: "ডাক্তার খুঁজুন", text: "Search by symptoms or specialty", bnText: "উপসর্গ বা বিশেষত্ব দিয়ে খুঁজুন", tone: "mint" },
-  { href: "/hospitals", icon: "▦", title: "Hospitals nearby", bn: "কাছের হাসপাতাল", text: "Explore departments and locations", bnText: "বিভাগ ও লোকেশন দেখুন", tone: "mint" },
-  { href: "/emergency", icon: "!", title: "Urgent care support", bn: "জরুরি সহায়তা", text: "Emergency contacts, quickly", bnText: "দ্রুত জরুরি যোগাযোগ", tone: "coral" },
-  { href: "/caregivers", icon: "◌", title: "Care for families", bn: "পরিবারের কেয়ার", text: "Support for parents and loved ones", bnText: "বাবা-মা ও প্রিয়জনের সহায়তা", tone: "mint" },
-];
+const services = [
+  {
+    href: "/doctors",
+    title: ["Find a doctor", "ডাক্তার খুঁজুন"],
+    description: [
+      "Search by name, specialty or area.",
+      "নাম, বিশেষত্ব বা এলাকা দিয়ে খুঁজুন।",
+    ],
+  },
+  {
+    href: "/hospitals",
+    title: ["Hospitals", "হাসপাতাল"],
+    description: [
+      "Browse facilities and departments.",
+      "হাসপাতাল ও বিভাগগুলোর তথ্য দেখুন।",
+    ],
+  },
+  {
+    href: "/lab-tests",
+    title: ["Lab tests", "ল্যাব টেস্ট"],
+    description: [
+      "Look up tests and diagnostic centres.",
+      "টেস্ট ও ডায়াগনস্টিক সেন্টার খুঁজুন।",
+    ],
+  },
+  {
+    href: "/caregivers",
+    title: ["Home care", "হোম কেয়ার"],
+    description: [
+      "Explore nursing and caregiver support.",
+      "নার্সিং ও পরিচর্যা সেবা খুঁজুন।",
+    ],
+  },
+  {
+    href: "/medicines",
+    title: ["Medicine search", "ওষুধ খুঁজুন"],
+    description: [
+      "Compare listings across pharmacies.",
+      "বিভিন্ন ফার্মেসির তালিকা তুলনা করুন।",
+    ],
+  },
+  {
+    href: "/patient#assistant-title",
+    title: ["Symptom guidance", "উপসর্গ নিয়ে সহায়তা"],
+    description: [
+      "Describe symptoms and explore where to seek care.",
+      "উপসর্গ জানিয়ে কোথায় সেবা নিতে পারেন তা দেখুন।",
+    ],
+  },
+] as const;
 
-export default async function Home({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const [user, language] = await Promise.all([currentUser(), getLanguage(searchParams)]);
+const appointmentSteps = [
+  {
+    title: ["Send a request", "অনুরোধ পাঠান"],
+    description: [
+      "Choose a doctor or specialty, then share your preferred date and area.",
+      "ডাক্তার বা বিশেষত্ব বেছে নিন। তারপর পছন্দের তারিখ ও এলাকা জানান।",
+    ],
+  },
+  {
+    title: ["We review it", "আমরা পর্যালোচনা করি"],
+    description: [
+      "An administrator reviews your preferences and checks the available options.",
+      "অ্যাডমিন আপনার পছন্দ অনুযায়ী সম্ভাব্য অপশনগুলো পর্যালোচনা করেন।",
+    ],
+  },
+  {
+    title: ["Check your status", "অনুরোধের অবস্থা দেখুন"],
+    description: [
+      "Once confirmed, you’ll see the doctor, time and contact details in your account.",
+      "নিশ্চিত হলে আপনার অ্যাকাউন্টে ডাক্তার, সময় ও যোগাযোগের তথ্য দেখতে পাবেন।",
+    ],
+  },
+] as const;
+
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: Promise<{ lang?: string }>;
+}) {
+  const [user, language] = await Promise.all([
+    currentUser(),
+    getLanguage(searchParams),
+  ]);
   const bn = language === "bn";
-  const getCare = user ? "/patient" : "/login";
+  const localized = (values: readonly [string, string]) => values[bn ? 1 : 0];
+  const patient = user?.role === "patient";
+  const accountHref = user ? "/dashboard" : "/login";
+  const recordsHref = patient
+    ? "/patient/prescriptions"
+    : user
+      ? "/dashboard"
+      : "/register";
 
-  const heroCards = [
-    { href: "/patient/search", icon: "⌕", title: bn ? "আমার উপসর্গ আছে" : "I have symptoms", text: bn ? "করণীয় বুঝুন ও সঠিক কেয়ার খুঁজুন।" : "Get guidance on what to do next.", tone: "mint" },
-    { href: "/doctors", icon: "✚", title: bn ? "আমার ডাক্তার প্রয়োজন" : "I need a doctor", text: bn ? "ঢাকায় বিশেষজ্ঞ ও সেবা খুঁজুন।" : "Find suitable doctors in Dhaka.", tone: "white" },
-    { href: "/caregivers", icon: "⌂", title: bn ? "আমার হোম কেয়ার প্রয়োজন" : "I need home care", text: bn ? "প্রিয়জনের জন্য কেয়ার অনুরোধ করুন।" : "Request support for someone you love.", tone: "white" },
-    { href: "/emergency", icon: "!", title: bn ? "আমার জরুরি সহায়তা প্রয়োজন" : "I need urgent help", text: bn ? "দ্রুত জরুরি যোগাযোগ ও নির্দেশনা পান।" : "Get emergency guidance and contacts.", tone: "urgent" },
-  ];
-
-  return <main className={styles.page}>
-    <section className={styles.hero}>
-      <HeroImageRotator className={styles.heroPhoto} />
-      <div className={styles.heroInner}>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>{bn ? "আপনার স্বাস্থ্যতথ্য, এক জায়গায়" : "YOUR HEALTH RECORDS, IN ONE PLACE."}</p>
-          <h1>{bn ? <>আপনার প্রয়োজনের <em>সঠিক কেয়ার</em> খুঁজুন।</> : <>Find the care <em>you need.</em></>}</h1>
-          <p className={styles.heroText}>{bn ? "ডাক্তার, প্রেসক্রিপশন ও কেয়ার সেবার সঙ্গে আপনার স্বাস্থ্যতথ্য গুছিয়ে রাখুন—যখন প্রয়োজন, তখনই হাতের কাছে।" : "Keep your health information organised alongside the care you need — from doctor visits and prescriptions to ongoing support, always within reach."}</p>
-          <div className={styles.heroActions}>
-            <Link className={styles.getCare} href={getCare}>{user ? (bn ? "ড্যাশবোর্ড খুলুন" : "Open dashboard") : (bn ? "শুরু করুন" : "Get started")} <span>→</span></Link>
+  return (
+    <div id="hcc-home" className={styles.page} lang={language}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={`${styles.container} ${styles.heroGrid}`}>
+          <div className={styles.heroCopy}>
+            <p className={styles.location}>
+              {bn ? "ঢাকার স্বাস্থ্যসেবা" : "Healthcare in Dhaka"}
+            </p>
+            <h1 id="home-title">
+              {bn ? (
+                <>
+                  স্বাস্থ্যসেবা, <em>হাতের নাগালে।</em>
+                </>
+              ) : (
+                <>
+                  Healthcare, <em>within reach.</em>
+                </>
+              )}
+            </h1>
+            <p className={styles.heroText}>
+              {bn
+                ? "ডাক্তার খুঁজুন, অ্যাপয়েন্টমেন্টের অনুরোধ করুন এবং আপনার প্রেসক্রিপশন ও ল্যাব রিপোর্ট এক জায়গায় রাখুন।"
+                : "Find a doctor, request an appointment, and keep your prescriptions and lab reports together."}
+            </p>
+            <div className={styles.heroActions}>
+              <Link href="/doctors" className={styles.solidCta}>
+                {bn ? "ডাক্তার খুঁজুন" : "Find a doctor"}
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/appointments/request" className={styles.outlineCta}>
+                {bn ? "অ্যাপয়েন্টমেন্টের অনুরোধ" : "Request an appointment"}
+              </Link>
+            </div>
+            <Link href={accountHref} className={styles.accountLink}>
+              {user
+                ? bn
+                  ? "ড্যাশবোর্ড খুলুন"
+                  : "Open dashboard"
+                : bn
+                  ? "অ্যাকাউন্টে লগ ইন করুন"
+                  : "Log in to your account"}
+              <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className={styles.heroCards}>
-            {heroCards.map((card) => <Link key={card.title} href={card.href} className={`${styles.heroCard} ${styles[card.tone]}`}>
-              <span className={styles.cardIcon}>{card.icon}</span>
-              <h2>{card.title}</h2><p>{card.text}</p><span className={styles.cardArrow}>→</span>
-            </Link>)}
+          <div className={styles.heroPhoto}>
+            <Image
+              src="/images/doc.png"
+              alt=""
+              fill
+              preload
+              sizes="(max-width: 760px) 100vw, (max-width: 1260px) 48vw, 570px"
+            />
           </div>
         </div>
+      </section>
+
+      <div className={`${styles.container} ${styles.emergencyWrap}`}>
+        <Link href="/emergency" className={styles.emergency}>
+          <span className={styles.emergencyIcon} aria-hidden="true">
+            +
+          </span>
+          <span>
+            <strong>{bn ? "জরুরি সহায়তা" : "Emergency help"}</strong>
+            <span>
+              {bn
+                ? "জরুরি যোগাযোগ ও অ্যাম্বুলেন্সের তথ্য দেখুন।"
+                : "Find emergency contacts and ambulance information."}
+            </span>
+          </span>
+          <span className={styles.emergencyArrow} aria-hidden="true">
+            →
+          </span>
+        </Link>
       </div>
-    </section>
 
-    <section className={styles.trustStrip} aria-label={bn ? "বিশ্বাসের তথ্য" : "Trust information"}>
-      <div><span>⌖</span><p><strong>{bn ? "ঢাকাকেন্দ্রিক" : "Dhaka-focused"}</strong>{bn ? "ঢাকা ও আশপাশের কেয়ার অপশন।" : "Care options across Dhaka and nearby areas."}</p></div>
-      <div><span>✓</span><p><strong>{bn ? "অ্যাডমিন যাচাই করা অনুরোধ" : "Admin-confirmed requests"}</strong>{bn ? "নিরাপত্তা ও মানের জন্য অনুরোধ পর্যালোচনা করা হয়।" : "Requests are reviewed for safety and quality."}</p></div>
-      <div><span>⌑</span><p><strong>{bn ? "ব্যক্তিগত ও নিরাপদ" : "Private contact sharing"}</strong>{bn ? "নিশ্চিত হওয়ার পরই যোগাযোগের তথ্য শেয়ার হয়।" : "Contact details are shared after confirmation."}</p></div>
-    </section>
-
-    <section className={styles.process}>
-      <div className={styles.processIntro}>
-        <p className={styles.eyebrow}>{bn ? "এটি যেভাবে কাজ করে" : "HOW IT WORKS"}</p>
-        <h2>{bn ? "কয়েকটি সহজ ধাপে সঠিক কেয়ার পান।" : "Get the right care in a few simple steps."}</h2>
-        <p>{bn ? "প্রয়োজন জানান, আমরা উপযুক্ত স্থানীয় অপশন পর্যালোচনা করি, তারপর নিশ্চিত তথ্য পাইয়ে দিই।" : "From your first request to confirmed support, we make healthcare easier for you."}</p>
-      </div>
-      <div className={styles.steps}>
-        {[["01",bn ? "আপনার প্রয়োজন জানান" : "Describe your need",bn ? "কয়েকটি সহজ তথ্য দিন।" : "Tell us what you need, in your own words."],["02",bn ? "স্থানীয়ভাবে ম্যাচ করি" : "We match locally",bn ? "উপযুক্ত কেয়ার প্রোভাইডার দেখা হয়।" : "We review suitable care providers nearby."],["03",bn ? "নিশ্চিত তথ্য পান" : "Get confirmed details",bn ? "সময়, অপশন ও যোগাযোগের নির্দেশনা পান।" : "Receive the confirmed plan and contact details."]].map(([number,title,text])=><article key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}
-      </div>
-    </section>
-
-    <section className={styles.services} id="services">
-      <div className={styles.servicesHead}><div><p className={styles.eyebrow}>{bn ? "আমাদের সেবাসমূহ" : "OUR SERVICES"}</p><h2>{bn ? "সব পরিস্থিতির জন্য কেয়ার।" : "Care for every situation."}</h2></div><p>{bn ? "দৈনন্দিন স্বাস্থ্যসেবা থেকে বিশেষজ্ঞ কেয়ার—প্রয়োজনীয় সেবা কাছেই খুঁজুন।" : "From everyday health needs to specialised care, find trusted services near you."}</p></div>
-      <div className={styles.serviceGrid}>{serviceCards.map((service)=><Link href={service.href} key={service.title} className={`${styles.serviceCard} ${styles[service.tone]}`}><span className={styles.serviceIcon}>{service.icon}</span><div><h3>{bn ? service.bn : service.title}</h3><p>{bn ? service.bnText : service.text}</p></div><span className={styles.serviceArrow}>→</span></Link>)}</div>
-    </section>
-
-
-    <section className={styles.anatomySection}>
-      <div className={styles.anatomyCard}>
-        <div className={styles.anatomyCopy}>
-          <p className={styles.eyebrow}>{bn ? "মানবদেহ অন্বেষণ করুন" : "EXPLORE THE HUMAN BODY"}</p>
-          <h2>{bn ? "শরীরকে ভেতর থেকে দেখুন।" : "See the body from the inside."}</h2>
-          <p>{bn ? "চোখ, মস্তিষ্ক, হৃদ্‌যন্ত্র, ফুসফুসসহ প্রধান অঙ্গগুলো একটি ইন্টারঅ্যাকটিভ ৩ডি ভিউতে ঘুরিয়ে ও জুম করে দেখুন।" : "Explore the eyes, brain, heart, lungs and other major structures in an interactive 3D view. Rotate and zoom to look closer."}</p>
+      <section
+        className={`${styles.container} ${styles.section}`}
+        id="services"
+        aria-labelledby="services-title"
+      >
+        <h2 id="services-title">
+          {bn ? "স্বাস্থ্যসেবা খুঁজুন" : "Explore health services"}
+        </h2>
+        <div className={styles.serviceGrid}>
+          {services.map(({ href, title, description }) => (
+            <Link key={href} href={href} className={styles.serviceCard}>
+              <h3>{localized(title)}</h3>
+              <p>{localized(description)}</p>
+              <span className={styles.serviceArrow} aria-hidden="true">
+                →
+              </span>
+            </Link>
+          ))}
         </div>
+      </section>
+
+      <section
+        className={`${styles.container} ${styles.section}`}
+        aria-labelledby="records-title"
+      >
+        <div className={styles.records}>
+          <div className={styles.recordsCopy}>
+            <h2 id="records-title">
+              {bn
+                ? "আপনার স্বাস্থ্যতথ্য এক জায়গায়"
+                : "Your health records, in one place"}
+            </h2>
+            <p>
+              {bn
+                ? "ব্যক্তিগত অ্যাকাউন্টে প্রেসক্রিপশন ও ল্যাব রিপোর্ট আপলোড করুন এবং প্রয়োজনের সময় আবার দেখুন।"
+                : "Upload prescriptions and lab reports to your private account and find them again when you need them."}
+            </p>
+            <Link href={recordsHref} className={styles.recordsCta}>
+              {patient
+                ? bn
+                  ? "প্রেসক্রিপশন দেখুন"
+                  : "View prescriptions"
+                : user
+                  ? bn
+                    ? "ড্যাশবোর্ড খুলুন"
+                    : "Open dashboard"
+                  : bn
+                    ? "অ্যাকাউন্ট তৈরি করুন"
+                    : "Create an account"}
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className={styles.recordTypes}>
+            <li className={styles.recordType}>
+              <span className={styles.fileIcon} aria-hidden="true" />
+              {patient ? (
+                <Link href="/patient/prescriptions">
+                  {bn ? "প্রেসক্রিপশন" : "Prescriptions"}
+                </Link>
+              ) : (
+                <span>{bn ? "প্রেসক্রিপশন" : "Prescriptions"}</span>
+              )}
+            </li>
+            <li className={styles.recordType}>
+              <span className={styles.fileIcon} aria-hidden="true" />
+              {patient ? (
+                <Link href="/patient/reports">
+                  {bn ? "ল্যাব রিপোর্ট" : "Lab reports"}
+                </Link>
+              ) : (
+                <span>{bn ? "ল্যাব রিপোর্ট" : "Lab reports"}</span>
+              )}
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
+        className={`${styles.container} ${styles.section}`}
+        aria-labelledby="appointments-title"
+      >
+        <h2 id="appointments-title">
+          {bn
+            ? "অ্যাপয়েন্টমেন্টের অনুরোধ যেভাবে কাজ করে"
+            : "How appointment requests work"}
+        </h2>
+        <ol className={styles.steps}>
+          {appointmentSteps.map(({ title, description }, index) => (
+            <li key={title[0]}>
+              <span className={styles.stepNumber} aria-hidden="true">
+                {index + 1}
+              </span>
+              <h3>{localized(title)}</h3>
+              <p>{localized(description)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section
+        className={`${styles.container} ${styles.anatomy}`}
+        aria-labelledby="anatomy-title"
+      >
+        <h2 id="anatomy-title">
+          {bn ? "মানবদেহ অন্বেষণ করুন" : "Explore the human body"}
+        </h2>
+        <p>
+          {bn
+            ? "থ্রিডি ভিউতে প্রধান অঙ্গগুলো ঘুরিয়ে ও জুম করে দেখুন।"
+            : "Rotate and zoom to explore major organs in an interactive 3D view."}
+        </p>
         <details className={styles.anatomyDetails}>
-          <summary>{bn ? "৩ডি বডি এক্সপ্লোরার খুলুন" : "Open 3D body explorer"} <span>→</span></summary>
-          <div className={styles.anatomyFrame}>
-            <iframe src={`/anatomy-explorer-v13.html?lang=${language}`} title={bn ? "ইন্টারঅ্যাকটিভ ৩ডি মানবদেহ" : "Interactive 3D human anatomy"} loading="lazy" allowFullScreen />
-          </div>
+          <summary>{bn ? "থ্রিডি ভিউ খুলুন" : "Open 3D body explorer"}</summary>
+          <iframe
+            src={`/anatomy-explorer-v13.html?lang=${language}`}
+            title={
+              bn
+                ? "ইন্টারঅ্যাকটিভ থ্রিডি মানবদেহ"
+                : "Interactive 3D human anatomy"
+            }
+            loading="lazy"
+            allowFullScreen
+          />
         </details>
-      </div>
-    </section>
-  </main>;
+      </section>
+    </div>
+  );
 }
