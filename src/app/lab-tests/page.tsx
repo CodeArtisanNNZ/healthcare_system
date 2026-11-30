@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import Link from "next/link";
 import { directory, queryParams, type Params } from "@/lib/data";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
 
@@ -7,7 +7,6 @@ export default async function LabTestsPage({
 }: {
   searchParams: Promise<Params>;
 }) {
-  await requireUser("patient");
 
   const { q, location, page } = queryParams(await searchParams);
   const rows = await directory("lab_tests", q, page, location);
@@ -35,7 +34,7 @@ export default async function LabTestsPage({
       {rows.length ? (
         <div className="cards directory">
           {rows.map((row) => (
-            <DirectoryCard key={String(row.id)} kind="lab_tests" row={row} />
+            <div key={String(row.id)}><DirectoryCard kind="lab_tests" row={row} /><Link className="button" href={"/lab-tests/request?test="+encodeURIComponent(String(row.id))}>Request lab booking</Link></div>
           ))}
         </div>
       ) : (

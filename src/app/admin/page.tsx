@@ -40,6 +40,7 @@ export default async function Admin() {
       </Heading>
 
       <div className="cards">
+        <Link className="card" href="/admin/lab-bookings"><h2>Lab booking requests</h2><p>Review diagnostic test requests →</p></Link>
         <Link className="card" href="/admin/caregiver-requests">
           <p className="muted">Caregiver requests needing attention</p>
           <strong className="stat">{caregiverRequestResult.count || 0}</strong>

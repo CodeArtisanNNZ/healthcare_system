@@ -1,5 +1,6 @@
 import "server-only";
 import { supabase, configured } from "./supabase/server";
+import { adminClient } from "./supabase/admin";
 import type { Row } from "./entities";
 
 export type Params = Record<string, string | string[] | undefined>;
@@ -32,6 +33,21 @@ export async function directory(
 
   const db = await supabase();
   const safePage = Math.floor(page);
+
+  const {data:{user}}=await db.auth.getUser();
+  if(!user && ["doctors","hospitals","lab_tests"].includes(entity)) {
+    // Guest browsing uses explicit public columns only; never expose private contacts or profile metadata.
+    const columns:Record<string,string>={doctors:"id,full_name,specialty_id,specialization,sub_specialty,hospital_name,location,consultation_fee,experience",hospitals:"id,name,category,location,address,departments,phone,emergency_phone",lab_tests:"id,test_name,laboratory_name,category,description,price,location,address"};
+    const names:Record<string,string>={doctors:"full_name",hospitals:"name",lab_tests:"test_name"};
+    const clean=(s:string)=>s.replace(/[^\p{L}\p{N}\p{M}\s-]/gu," ").trim();
+    let query=adminClient().from(entity).select(columns[entity]).eq("status","Active");
+    if(q && clean(q)) {const keys=entity==="doctors"?["full_name","specialization","hospital_name"]:entity==="lab_tests"?["test_name","laboratory_name"]:["name","departments"];query=query.or(keys.map(k=>k+".ilike.%"+clean(q)+"%").join(","));}
+    if(location && clean(location)) query=query.ilike("location","%"+clean(location)+"%");
+    if(entity==="hospitals"&&filters.category)query=query.eq("category",filters.category);
+    if(entity==="doctors"&&filters.specialty){const {data:s}=await adminClient().from("specialties").select("id").eq("name",filters.specialty).maybeSingle();if(!s)return [];query=query.eq("specialty_id",s.id);}
+    const {data,error}=await query.order(names[entity]).range((safePage-1)*24,safePage*24-1);
+    if(error)throw new Error("Directory unavailable.");return (data||[]) as unknown as Row[];
+  }
 
   // Dedicated RPCs rank exact names first, support typo-tolerant fuzzy matching,
   // and apply the filters inside Postgres instead of filtering a partial page
@@ -97,12 +113,14 @@ export async function lookups(
   if (!configured()) return [];
 
   const db = await supabase();
+  const {data:{user}}=await db.auth.getUser();
+  const source=!user&&table==="specialties"?adminClient():db;
   const rows: Row[] = [];
 
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await db
+    const { data, error } = await source
       .from(table)
-      .select("*")
+      .select(table==="specialties"?"id,name":"*")
       .order("name")
       .range(from, from + 999);
 

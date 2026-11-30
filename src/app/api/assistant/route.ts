@@ -1,6 +1,7 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
+import { canBook } from "@/lib/applink";
 import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { healthcareLocations } from "@/lib/locations";
@@ -897,6 +898,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    if (user.role === "patient" && !await canBook(user.id)) return NextResponse.json({error:"Activate membership for personalized assistance."},{status:403});
     const parsed = requestSchema.safeParse(await request.json());
 
     if (!parsed.success) {

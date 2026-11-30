@@ -143,8 +143,8 @@ export async function localizedRegister(
     if (result.status === "created") {
       return {
         success: bn
-          ? "অ্যাকাউন্ট তৈরি হয়েছে। এখন একই ইমেইল ও পাসওয়ার্ড দিয়ে লগ ইন করুন।"
-          : "Account created. Sign in with the same email and password.",
+          ? "অ্যাকাউন্ট তৈরি হয়েছে। লগ ইন করে সাবস্ক্রিপশন চালু করুন।"
+          : "Account created. Sign in to activate your membership.",
       };
     }
   } catch (error) {
