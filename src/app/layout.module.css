@@ -400,3 +400,53 @@
     transition: none;
   }
 }
+
+/* Keep the landing page navigation steady and aligned with its content. */
+:global(body:has(#hcc-home)) .header,
+:global(body:has(#hcc-home)) .footer {
+  padding-inline: max(40px, calc((100% - 1160px) / 2));
+  background: #fbfdfa !important;
+  border-color: #d7e5df;
+}
+
+:global(body:has(#hcc-home)) .header {
+  min-height: 72px;
+}
+
+:global(body:has(#hcc-home)) .header :is(a, button) {
+  animation: none;
+  transform: none;
+  box-shadow: none;
+}
+
+:global(body:has(#hcc-home)) .emergencyButton {
+  border-color: #ecd7d4;
+  background: #fff7f5;
+  color: #792d2b;
+}
+
+:global(body:has(#hcc-home)) .emergencyButton:hover {
+  background: #fbeeea;
+}
+
+@media (max-width: 1000px) {
+  :global(body:has(#hcc-home)) .header,
+  :global(body:has(#hcc-home)) .footer {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  :global(body:has(#hcc-home)) .header,
+  :global(body:has(#hcc-home)) .footer {
+    padding-inline: 18px;
+  }
+
+  :global(body:has(#hcc-home)) .header {
+    min-height: 64px;
+  }
+
+  :global(body:has(#hcc-home)) .accountButton {
+    display: none;
+  }
+}
