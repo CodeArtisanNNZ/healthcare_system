@@ -3,81 +3,15 @@
 import { z } from "zod";
 import { redirect } from "next/navigation";
 import { supabase } from "@/lib/supabase/server";
-import { createPatientAccount } from "@/lib/public-registration";
 import { requireUser } from "@/lib/auth";
 import type { ActionState } from "@/lib/form-state";
 import { actionFailure, checkActionError } from "./action-errors";
-
-const credentials = z.object({
-  email: z.email(),
-  password: z.string().min(8).max(128),
-});
 
 function site() {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
     /\/$/,
     "",
   );
-}
-
-export async function login(_: ActionState, form: FormData): Promise<ActionState> {
-  try {
-    const input = credentials.parse(Object.fromEntries(form));
-    const db = await supabase();
-    const { error } = await db.auth.signInWithPassword(input);
-    checkActionError(error);
-
-    const {
-      data: { user },
-    } = await db.auth.getUser();
-
-    const { data: profile, error: pe } = await db
-      .from("profiles")
-      .select("status")
-      .eq("id", user!.id)
-      .single();
-
-    checkActionError(pe);
-
-    if (profile?.status !== "Active") {
-      await db.auth.signOut();
-      return { error: "Your account is inactive. Contact the administrator." };
-    }
-  } catch (e) {
-    return actionFailure(e);
-  }
-
-  redirect("/dashboard");
-}
-
-export async function register(_: ActionState, form: FormData): Promise<ActionState> {
-  try {
-    const input = credentials
-      .extend({
-        full_name: z.string().trim().min(1).max(300),
-        phone: z.string().max(100),
-        address: z.string().max(4000),
-      })
-      .parse(Object.fromEntries(form));
-
-    const result = await createPatientAccount(input);
-
-    if (result.status === "exists") {
-      return {
-        error: "An account already exists for this email. Sign in or reset the password.",
-      };
-    }
-
-    if (result.status === "created") {
-      return {
-        success: "Account created. Sign in with the same email and password.",
-      };
-    }
-  } catch (e) {
-    return actionFailure(e);
-  }
-
-  redirect("/dashboard");
 }
 
 export async function logout() {

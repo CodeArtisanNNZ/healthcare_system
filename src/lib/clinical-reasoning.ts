@@ -1,10 +1,5 @@
 export type ConversationLanguage = "bn" | "banglish" | "en";
 
-export type HistoryItem = {
-  role: "user" | "assistant";
-  content: string;
-};
-
 export type ClinicalPolarity = "present" | "absent" | "uncertain" | "answer";
 
 export type ClinicalConceptMatch = {
@@ -296,26 +291,6 @@ export function answerEvidence(
     confidence: isNotSure(currentMessage) ? 0.55 : 0.95,
     conceptId: question.concept_id,
   };
-}
-
-export function answeredFromLastQuestion(
-  history: HistoryItem[],
-  currentMessage: string,
-  questions: FollowUpQuestion[],
-): ClinicalEvidence | null {
-  const lastAssistant = [...history].reverse().find((item) => item.role === "assistant");
-  if (!lastAssistant) return null;
-
-  const assistantText = clean(lastAssistant.content);
-
-  const question = questions.find((item) =>
-    [item.question_en, item.question_bn, item.question_banglish]
-      .map(clean)
-      .some((candidate) => assistantText === candidate || assistantText.includes(candidate)),
-  );
-
-  if (!question || !isLikelyFollowUpAnswer(currentMessage, question)) return null;
-  return answerEvidence(question, currentMessage);
 }
 
 export function isExplicitNewProblem(value: string) {

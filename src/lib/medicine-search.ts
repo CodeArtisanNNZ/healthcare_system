@@ -370,10 +370,3 @@ export async function searchMedicineList(
     }),
   );
 }
-
-export async function searchMedicines(query: string): Promise<Offer[]> {
-  const cleanQuery = query.trim();
-  const bundles = await searchMedicineList([cleanQuery]);
-
-  return bundles.map((bundle) => bundle.items[0]);
-}
