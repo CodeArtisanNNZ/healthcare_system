@@ -190,8 +190,8 @@
   margin-top: clamp(32px, 5.6vw, 72px);
   padding-block: clamp(32px, 5.2vw, 74px);
   scroll-margin-top: 94px;
-  background: linear-gradient(115deg, #c5e1e9, #9bc3d2);
-  color: #153741;
+  background: linear-gradient(115deg, #e6f1e9, #c8dfd1);
+  color: var(--ink);
 }
 
 .servicesLayout {
@@ -217,7 +217,7 @@
 .servicesIntro p {
   max-width: 29ch;
   margin: 0;
-  color: #244d58;
+  color: var(--muted);
   line-height: 1.55;
 }
 
@@ -233,12 +233,12 @@
   display: grid;
   align-content: start;
   min-height: 138px;
-  border: 1px solid #d3e3e8;
+  border: 1px solid #d4e4db;
   border-radius: 12px;
   padding: 13px 15px 14px;
   background: #fff;
-  box-shadow: 0 8px 18px #244d5816;
-  color: #153741;
+  box-shadow: 0 8px 18px #185f5016;
+  color: var(--ink);
   text-decoration: none;
   transition:
     background-color 150ms ease,
@@ -250,8 +250,8 @@
 }
 
 .serviceCard:hover {
-  background: #f2f9fb;
-  box-shadow: 0 10px 21px #244d5829;
+  background: #f1f8f4;
+  box-shadow: 0 10px 21px #185f5029;
 }
 
 .serviceMark {
@@ -261,8 +261,8 @@
   place-items: center;
   margin-bottom: 8px;
   border-radius: 8px;
-  background: #dceff4;
-  color: #245767;
+  background: #e3f0e8;
+  color: var(--accent);
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1;
@@ -285,15 +285,11 @@
   line-height: 1.5;
 }
 
-.serviceCard p {
-  color: #405d66;
-}
-
 .serviceArrow {
   position: absolute;
   top: 13px;
   right: 14px;
-  color: #245767;
+  color: var(--accent);
   font-size: 1.1rem;
 }
 
@@ -302,9 +298,9 @@
   align-self: stretch;
   overflow: hidden;
   min-height: 340px;
-  border: 1px solid #e5f5f9;
+  border: 1px solid #f1f8f4;
   border-radius: 70px 18px 18px;
-  background: #c8e0e7;
+  background: #e0ede4;
 }
 
 .servicesPhoto img {

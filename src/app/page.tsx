@@ -210,11 +210,12 @@ export default async function Home({
             ))}
           </div>
           <div className={styles.servicesPhoto}>
+            {/* Photo by Derek Finch on Unsplash (bD1bK7IUvd8). */}
             <Image
-              src="/images/care.png"
+              src="/images/health-services-stethoscope.webp"
               alt=""
               fill
-              sizes="(max-width: 740px) 100vw, (max-width: 1060px) 40vw, 280px"
+              sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1000px) 38vw, 260px"
             />
           </div>
         </div>
