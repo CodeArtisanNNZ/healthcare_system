@@ -148,19 +148,6 @@ const extractionJsonSchema = {
   },
 } as const;
 
-const replySchema = z.object({
-  reply: z.string().min(1).max(1200),
-});
-
-const replyJsonSchema = {
-  type: "object",
-  additionalProperties: false,
-  required: ["reply"],
-  properties: {
-    reply: { type: "string" },
-  },
-} as const;
-
 type ResponsePayload = {
   output_text?: string;
   output?: Array<{
@@ -192,10 +179,6 @@ function clinicalTimeoutMs() {
   const configuredTimeout = Number(process.env.HCC_LLM_TIMEOUT_MS || 1200);
   if (!Number.isFinite(configuredTimeout)) return 1200;
   return Math.min(1500, Math.max(400, Math.round(configuredTimeout)));
-}
-
-function replyModel() {
-  return process.env.OPENAI_REPLY_MODEL?.trim() || "gpt-5.6-luna";
 }
 
 function responseText(payload: ResponsePayload) {
@@ -406,57 +389,6 @@ export function validatedLlmFacts(
     symptoms,
     safetySignals,
   };
-}
-
-export async function naturalizeClinicalReply({
-  language,
-  decision,
-  knownFacts,
-  requiredMessage,
-  followUpQuestion,
-}: {
-  language: LlmClinicalLanguage;
-  decision: "ask_followup" | "urgent" | "recommend";
-  knownFacts: string[];
-  requiredMessage: string;
-  followUpQuestion?: string | null;
-}) {
-  if (!configured()) return null;
-
-  const result = await openAiStructured<z.infer<typeof replySchema>>({
-    schemaName: "hcc_patient_reply",
-    schema: replyJsonSchema,
-    maxOutputTokens: 220,
-    modelId: replyModel(),
-    system: `
-You write the final conversational wording for Healthcare Central.
-
-The clinical/safety engine has ALREADY made the decision. You must not change it.
-
-Rules:
-- Never diagnose or name a probable disease unless it is explicitly included in required_message.
-- Never prescribe medication, dosage, tests, or treatment.
-- Never downgrade or upgrade urgency.
-- Do not add symptoms, history, risk factors, or facts.
-- If a follow_up_question is supplied, ask exactly that clinical topic, but phrase it naturally rather than like a form.
-- If decision is urgent, preserve every concrete action or hotline instruction in required_message.
-- If decision is recommend, preserve the recommended specialty/care type in required_message.
-- Be warm, concise, human, and non-robotic.
-- Reply in the requested language: English for en, Bangla script for bn, natural Banglish for banglish.
-- Avoid repetitive disclaimers and phrases like "Based on your symptoms".
-- Keep the reply under 120 words.
-`.trim(),
-    user: JSON.stringify({
-      language,
-      decision,
-      known_facts: knownFacts.slice(0, 12),
-      required_message: requiredMessage,
-      follow_up_question: followUpQuestion || null,
-    }),
-  });
-
-  const parsed = replySchema.safeParse(result);
-  return parsed.success ? parsed.data.reply.trim() : null;
 }
 
 export function clinicalLlmEnabled() {

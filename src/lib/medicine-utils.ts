@@ -1,9 +1,3 @@
-export const pharmacies = [
-  { name: "Arogga", domain: "arogga.com" },
-  { name: "MedEasy", domain: "medeasy.health" },
-  { name: "ePharma", domain: "epharma.com.bd" },
-  { name: "Osudpotro", domain: "osudpotro.com" },
-];
 export function allowedUrl(value: string, domain: string) {
   try {
     const u = new URL(value);

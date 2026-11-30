@@ -7,8 +7,7 @@ Healthcare Central can now use an OpenAI language model as an optional language-
 The model:
 - understands free-form English, Bangla and Banglish;
 - extracts symptoms, negation, uncertainty, severity, body site, laterality, onset and duration;
-- recognizes when a message is probably a new complaint;
-- rewrites the deterministic clinical engine's result into a more natural response.
+- recognizes when a message is probably a new complaint.
 
 The model does **not** make the final urgency, diagnosis, medication or doctor-selection decision. Existing Healthcare Central clinical rules, emergency rules and directory data remain authoritative.
 
@@ -49,8 +48,7 @@ Patient message
   -> HCC symptom concepts + episode memory
   -> deterministic emergency / triage engine
   -> HCC doctor / hospital / ambulance database
-  -> optional LLM natural-language wording
-  -> patient response
+  -> localized patient response
 ```
 
 The LLM is therefore a language layer around Healthcare Central's safety and routing engine, not an autonomous medical decision maker.

@@ -43,7 +43,6 @@ SERPER_API_KEY=OPTIONAL_LIVE_SEARCH_KEY
 HCC_LLM_ENABLED=true
 OPENAI_API_KEY=YOUR_SERVER_ONLY_OPENAI_API_KEY
 OPENAI_CLINICAL_MODEL=gpt-5.6-luna
-OPENAI_REPLY_MODEL=gpt-5.6-luna
 ```
 
 The service-role key and OpenAI key are server-only secrets. Do not prefix either with `NEXT_PUBLIC_`, commit them, or put them into client components. Leave `SERPER_API_KEY` empty if you only need catalog comparisons. If `OPENAI_API_KEY` is missing or `HCC_LLM_ENABLED=false`, the assistant automatically falls back to the deterministic Clinical Reasoning v3 engine. No credentials from the PHP archive were carried over.
@@ -60,18 +59,16 @@ Patient free text
   -> validated symptom facts / negation / context
   -> HCC clinical episode + emergency + triage engine
   -> doctor/hospital/ambulance database
-  -> LLM natural-language wording
+  -> localized patient response
 ```
 
 The LLM is intentionally **not** allowed to independently diagnose disease, prescribe treatment, change the emergency level, or invent a specialty. Structured extraction is constrained with JSON Schema and source-text validation. HCC sends only the recent chat/clinical context needed for interpretation; it does not include the patient's account name or email in the LLM prompt. OpenAI Responses requests are sent with `store: false`.
 
-Low-cost defaults:
-- `gpt-5.6-luna` for symptom-language extraction and contextual understanding.
-- `gpt-5.6-luna` for concise natural patient-facing wording.
+The default language extraction model is `gpt-5.6-luna`.
 
 For a strict low-budget deployment, configure an enforced OpenAI project hard spend limit in the OpenAI Platform. A target of roughly USD 3.50–3.75/month leaves some exchange-rate/tax headroom under a ৳500/month ceiling. Terra can still be enabled manually by changing `OPENAI_CLINICAL_MODEL` when testing difficult cases.
 
-Both are configurable through server environment variables. For production healthcare use, review your provider agreement, privacy requirements, clinical validation process, monitoring, and local regulatory obligations before enabling the LLM for real patient traffic.
+Set `OPENAI_CLINICAL_MODEL` to override the language extraction model. For production healthcare use, review your provider agreement, privacy requirements, clinical validation process, monitoring, and local regulatory obligations before enabling the LLM for real patient traffic.
 
 ## 2. Create the Supabase database and buckets
 

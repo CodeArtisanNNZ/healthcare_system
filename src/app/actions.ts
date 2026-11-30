@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
-import { createPatientAccount } from "@/lib/public-registration";
 import { requireUser } from "@/lib/auth";
 import { entities, entitySchema } from "@/lib/entities";
 import { upload, removeFile } from "@/lib/storage";
@@ -33,76 +32,11 @@ function locationMatches(location: unknown, area: string) {
   return Boolean(doctorLocation && selectedArea && (doctorLocation.includes(selectedArea) || selectedArea.includes(doctorLocation)));
 }
 
-const credentials = z.object({
-  email: z.email(),
-  password: z.string().min(8).max(128),
-});
-
 function site() {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(
     /\/$/,
     "",
   );
-}
-
-export async function login(_: ActionState, form: FormData): Promise<ActionState> {
-  try {
-    const input = credentials.parse(Object.fromEntries(form));
-    const db = await supabase();
-    const { error } = await db.auth.signInWithPassword(input);
-    check(error);
-
-    const {
-      data: { user },
-    } = await db.auth.getUser();
-
-    const { data: profile, error: pe } = await db
-      .from("profiles")
-      .select("status")
-      .eq("id", user!.id)
-      .single();
-
-    check(pe);
-
-    if (profile?.status !== "Active") {
-      await db.auth.signOut();
-      return { error: "Your account is inactive. Contact the administrator." };
-    }
-  } catch (e) {
-    return failure(e);
-  }
-
-  redirect("/dashboard");
-}
-
-export async function register(_: ActionState, form: FormData): Promise<ActionState> {
-  try {
-    const input = credentials
-      .extend({
-        full_name: z.string().trim().min(1).max(300),
-        phone: z.string().max(100),
-        address: z.string().max(4000),
-      })
-      .parse(Object.fromEntries(form));
-
-    const result = await createPatientAccount(input);
-
-    if (result.status === "exists") {
-      return {
-        error: "An account already exists for this email. Sign in or reset the password.",
-      };
-    }
-
-    if (result.status === "created") {
-      return {
-        success: "Account created. Sign in with the same email and password.",
-      };
-    }
-  } catch (e) {
-    return failure(e);
-  }
-
-  redirect("/dashboard");
 }
 
 export async function logout() {

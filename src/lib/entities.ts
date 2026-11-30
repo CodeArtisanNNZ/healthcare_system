@@ -238,10 +238,3 @@ export function entitySchema(entity: Entity) {
   }
   return z.object(shape).strict();
 }
-export const publicEntities = [
-  "doctors",
-  "hospitals",
-  "caregivers",
-  "ambulances",
-  "lab_tests",
-];
