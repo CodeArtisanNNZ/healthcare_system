@@ -68,7 +68,9 @@ Original schemas, constraints and complete table definitions could not be verifi
 
 ## Importing existing records later
 
-The conversion itself does not require an existing database. To bring old data across:
+The conversion itself does not require an existing database. Keep real import inputs, generated SQL and storage manifests out of Git. Use the ignored `migration-input/` and `legacy-import/` directories below, or use a private directory outside the checkout. These files can contain patient details, record metadata and account identifiers. Use synthetic records for examples and demos.
+
+To bring old data across:
 
 1. Export your actual MySQL tables. Keep a backup before migration.
 2. Normalize the data into a JSON object containing arrays named `user`, `specialty`, `symptom_rule`, `doctor`, `hospital`, `caregiver`, `ambulance`, `lab_tests`, `patient_profiles`, `prescriptions` and `lab_reports` as applicable. Each row uses its original column names. This utility does not parse arbitrary SQL dumps or phpMyAdmin wrapper formats.
