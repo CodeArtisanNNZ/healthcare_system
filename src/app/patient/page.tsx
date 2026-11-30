@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
+import { canBook } from "@/lib/applink";
 import { redirect } from "next/navigation";
 import { getLanguage } from "@/lib/language";
 import { HealthcareAssistant } from "@/components/healthcare-assistant";
@@ -73,6 +74,7 @@ export default async function Patient({
 
   const language = await getLanguage(searchParams);
   const bn = language === "bn";
+  const active = await canBook(user.id);
   const avatar = await fileUrl("avatars", user.avatar_path);
 
   const navItems = [
@@ -182,7 +184,8 @@ export default async function Patient({
           </header>
 
           <div className={styles.assistantWrap}>
-            <HealthcareAssistant language={language} />
+            <p><Link href="/membership">Manage membership</Link> · <Link href="/patient/lab-bookings">Lab bookings</Link> · <Link href="/patient/appointments">Appointments</Link> · <Link href="/patient/caregiver-requests">Care requests</Link></p>
+            {active ? <HealthcareAssistant language={language} /> : <div className="card"><h2>Activate your membership</h2><p>Subscribe to use personalized services. Existing records remain available.</p><Link className="button" href="/membership">Activate membership</Link></div>}
           </div>
         </main>
       </div>

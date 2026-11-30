@@ -22,12 +22,12 @@ export default async function Register({
       <p className="muted">
         {bn
           ? "Healthcare Central ব্যবহার করতে একটি রোগী অ্যাকাউন্ট তৈরি করুন।"
-          : "Register for a patient account."}
+          : "Create your secure patient account, then activate your Banglalink AppLink membership."}
       </p>
 
       <ActionForm
         action={localizedRegister}
-        label={bn ? "অ্যাকাউন্ট তৈরি করুন" : "Create account"}
+        label={bn ? "অ্যাকাউন্ট তৈরি করুন" : "Create account & continue"}
         pendingLabel={bn ? "অপেক্ষা করুন…" : "Please wait…"}
       >
         <input type="hidden" name="lang" value={language} />
