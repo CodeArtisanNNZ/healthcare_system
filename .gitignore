@@ -1,0 +1,27 @@
+# Local dependencies and generated output
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+.vercel/
+
+# Local credentials and key material
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Legacy import inputs, generated exports and original uploads
+/migration-input/
+/legacy-import/
+/uploads/
+/backups/
+auth-user-map.json
+legacy-data.sql
+storage-manifest.json
+*.dump
+*.sql.gz
