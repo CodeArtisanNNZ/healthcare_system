@@ -134,17 +134,17 @@
   min-height: 70px;
   align-items: center;
   gap: 13px;
-  border: 1px solid #ecd7d4;
+  border: 1px solid #68162e;
   border-radius: 12px;
   padding: 12px 19px;
-  background: #fff7f5;
-  color: #792d2b;
+  background: #821d3a;
+  color: #fff;
   text-decoration: none;
 }
 
 .emergency:hover {
-  border-color: #bd827c;
-  background: #fbeeea;
+  border-color: #551024;
+  background: #68162e;
 }
 
 .emergencyIcon {
@@ -153,18 +153,20 @@
   height: 36px;
   place-items: center;
   border-radius: 9px;
-  background: #fae5e1;
+  background: #ffffff26;
   font-size: 1.4rem;
   line-height: 1;
 }
 
 .emergency strong {
   display: block;
+  font-weight: 800;
   line-height: 1.4;
 }
 
 .emergency strong + span {
   display: block;
+  color: #fceaf0;
   font-size: 0.9rem;
 }
 
