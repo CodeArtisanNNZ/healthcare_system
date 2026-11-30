@@ -20,7 +20,7 @@ The application uses **Next.js App Router + TypeScript**, **Supabase PostgreSQL*
 
 **Scope:** this is a reimplementation of the original workflows with shared React components and updated layouts, not a pixel-for-pixel conversion of every old HTML page. The original appointments page was informational, so this version provides doctor discovery and direct contact, not booking. The original doctor dashboard was minimal; this version adds an authenticated view of an administrator-linked doctor listing. It does not add appointment scheduling, clinical record sharing or online payments.
 
-**Existing data:** the uploaded ZIP contained no MySQL database export. No real users, directory records or medical files were invented. The schema is reconstructed from the PHP queries. Original provider photos are retained in `migration-assets/`; they are not exposed as patient data or assigned to invented profiles. The old hardcoded medicine prices were demonstration values and are not represented as verified/current prices in the new catalog.
+**Existing data:** the uploaded ZIP contained no MySQL database export. No real users, directory records or medical files were invented. The schema is reconstructed from the PHP queries. The old hardcoded medicine prices were demonstration values and are not represented as verified/current prices in the new catalog.
 
 ## 1. Install and open locally
 
@@ -172,7 +172,6 @@ supabase/migrations/       PostgreSQL schema, RLS and Storage policies
 scripts/                   Optional legacy data/file migration utilities
 tests/                     Validation and PostgreSQL permission tests
 public/images/             Original brand illustrations
-migration-assets/          Original provider photos for controlled import
 ```
 
 ## Implementation notes

@@ -107,56 +107,45 @@ export default async function Home({
   return (
     <div id="hcc-home" className={styles.page} lang={language}>
       <section className={styles.hero} aria-labelledby="home-title">
-        <div className={`${styles.container} ${styles.heroGrid}`}>
-          <div className={styles.heroCopy}>
-            <p className={styles.location}>
-              {bn ? "ঢাকার স্বাস্থ্যসেবা" : "Healthcare in Dhaka"}
-            </p>
-            <h1 id="home-title">
-              {bn ? (
-                <>
-                  স্বাস্থ্যসেবা, <em>হাতের নাগালে।</em>
-                </>
-              ) : (
-                <>
-                  Healthcare, <em>within reach.</em>
-                </>
-              )}
-            </h1>
-            <p className={styles.heroText}>
-              {bn
-                ? "ডাক্তার খুঁজুন, অ্যাপয়েন্টমেন্টের অনুরোধ করুন এবং আপনার প্রেসক্রিপশন ও ল্যাব রিপোর্ট এক জায়গায় রাখুন।"
-                : "Find a doctor, request an appointment, and keep your prescriptions and lab reports together."}
-            </p>
-            <div className={styles.heroActions}>
-              <Link href="/doctors" className={styles.solidCta}>
-                {bn ? "ডাক্তার খুঁজুন" : "Find a doctor"}
-                <span aria-hidden="true">→</span>
-              </Link>
-              <Link href="/appointments/request" className={styles.outlineCta}>
-                {bn ? "অ্যাপয়েন্টমেন্টের অনুরোধ" : "Request an appointment"}
-              </Link>
-            </div>
-            <Link href={accountHref} className={styles.accountLink}>
-              {user
-                ? bn
-                  ? "ড্যাশবোর্ড খুলুন"
-                  : "Open dashboard"
-                : bn
-                  ? "অ্যাকাউন্টে লগ ইন করুন"
-                  : "Log in to your account"}
+        <div className={`${styles.container} ${styles.heroCopy}`}>
+          <p className={styles.location}>
+            {bn ? "ঢাকার স্বাস্থ্যসেবা" : "Healthcare in Dhaka"}
+          </p>
+          <h1 id="home-title">
+            {bn ? (
+              <>
+                স্বাস্থ্যসেবা, <em>হাতের নাগালে।</em>
+              </>
+            ) : (
+              <>
+                Healthcare, <em>within reach.</em>
+              </>
+            )}
+          </h1>
+          <p className={styles.heroText}>
+            {bn
+              ? "ডাক্তার খুঁজুন, অ্যাপয়েন্টমেন্টের অনুরোধ করুন এবং আপনার প্রেসক্রিপশন ও ল্যাব রিপোর্ট এক জায়গায় রাখুন।"
+              : "Find a doctor, request an appointment, and keep your prescriptions and lab reports together."}
+          </p>
+          <div className={styles.heroActions}>
+            <Link href="/doctors" className={styles.solidCta}>
+              {bn ? "ডাক্তার খুঁজুন" : "Find a doctor"}
               <span aria-hidden="true">→</span>
             </Link>
+            <Link href="/appointments/request" className={styles.outlineCta}>
+              {bn ? "অ্যাপয়েন্টমেন্টের অনুরোধ" : "Request an appointment"}
+            </Link>
           </div>
-          <div className={styles.heroPhoto}>
-            <Image
-              src="/images/doc.png"
-              alt=""
-              fill
-              preload
-              sizes="(max-width: 760px) 100vw, (max-width: 1260px) 48vw, 570px"
-            />
-          </div>
+          <Link href={accountHref} className={styles.accountLink}>
+            {user
+              ? bn
+                ? "ড্যাশবোর্ড খুলুন"
+                : "Open dashboard"
+              : bn
+                ? "অ্যাকাউন্টে লগ ইন করুন"
+                : "Log in to your account"}
+            <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </section>
 
