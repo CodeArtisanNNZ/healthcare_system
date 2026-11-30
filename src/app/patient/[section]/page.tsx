@@ -1,16 +1,17 @@
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
-import { supabase } from "@/lib/supabase/server";
 import { fileUrl } from "@/lib/storage";
-import { Heading, Empty, Pager } from "@/components/ui";
-import { ActionForm } from "@/components/action-form";
+import { Heading, Empty, Pager } from "@/views/components/ui";
+import { ActionForm } from "@/views/components/action-form";
 import {
   saveProfile,
-  changeEmail,
   uploadRecord,
   deleteRecord,
-} from "@/app/actions";
-import { queryParams, type Params } from "@/lib/data";
+} from "@/controllers/patient-actions";
+import { changeEmail } from "@/controllers/auth-actions";
+import { queryParams, type Params } from "@/models/directory";
+import { listPatientRecords } from "@/models/patient-records";
+
 export default async function PatientSection({
   params,
   searchParams,
@@ -128,21 +129,7 @@ export default async function PatientSection({
   if (!["prescriptions", "reports"].includes(section)) notFound();
   const kind = section === "prescriptions" ? "prescription" : "report";
   const { page } = queryParams(await searchParams);
-  const db = await supabase();
-  const { data, error } = await db
-    .from("health_records")
-    .select("*")
-    .eq("user_id", user.id)
-    .eq("kind", kind)
-    .order("created_at", { ascending: false })
-    .range((page - 1) * 24, page * 24 - 1);
-  if (error) throw new Error(error.message);
-  const records = await Promise.all(
-    (data || []).map(async (r) => ({
-      ...r,
-      url: await fileUrl("health-records", r.path),
-    })),
-  );
+  const records = await listPatientRecords(user.id, kind, page);
   return (
     <>
       <Heading

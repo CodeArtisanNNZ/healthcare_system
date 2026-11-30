@@ -7,8 +7,8 @@ import {
   useState,
   type FormEvent,
 } from "react";
-import { ActionGlyph } from "@/components/action-glyph";
-import { LoadingExperience } from "@/components/loading-experience";
+import { ActionGlyph } from "@/views/components/action-glyph";
+import { LoadingExperience } from "@/views/components/loading-experience";
 import styles from "./live-medicines.module.css";
 
 type Language = "en" | "bn";

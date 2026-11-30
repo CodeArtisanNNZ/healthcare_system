@@ -1,5 +1,5 @@
 import { requireUser } from "@/lib/auth";
-import { PortalNav } from "@/components/portal-nav";
+import { PortalNav } from "@/views/components/portal-nav";
 export default async function AdminLayout({
   children,
 }: {

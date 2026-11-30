@@ -1,4 +1,4 @@
-import { logout } from "../actions";
+import { logout } from "@/controllers/auth-actions";
 export default function Logout() {
   return (
     <section className="auth card">

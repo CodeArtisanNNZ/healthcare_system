@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ActionForm } from "@/components/action-form";
+import { ActionForm } from "@/views/components/action-form";
 import { getLanguage } from "@/lib/language";
-import { localizedLogin } from "../auth-actions";
+import { localizedLogin } from "@/controllers/localized-auth-actions";
 
 export default async function Login({
   searchParams,

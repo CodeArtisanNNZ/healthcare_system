@@ -1,5 +1,5 @@
-import { ActionForm } from "@/components/action-form";
-import { resetPassword } from "../actions";
+import { ActionForm } from "@/views/components/action-form";
+import { resetPassword } from "@/controllers/auth-actions";
 export default function Forgot() {
   return (
     <section className="auth card">

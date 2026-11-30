@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { LanguageToggle } from "@/components/language-toggle";
+import { LanguageToggle } from "@/views/components/language-toggle";
 import styles from "@/app/layout.module.css";
 
 type LogoutAction = (formData: FormData) => void | Promise<void>;

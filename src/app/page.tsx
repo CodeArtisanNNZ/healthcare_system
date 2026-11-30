@@ -2,7 +2,7 @@ import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
 import styles from "./home.module.css";
-import { HeroImageRotator } from "@/components/hero-image-rotator";
+import { HeroImageRotator } from "@/views/components/hero-image-rotator";
 
 const serviceCards = [
   { href: "/doctors", icon: "✚", title: "Doctor consultation", bn: "ডাক্তার পরামর্শ", text: "Find the right specialist", bnText: "সঠিক বিশেষজ্ঞ খুঁজুন", tone: "mint" },

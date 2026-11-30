@@ -9,7 +9,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { healthcareLocations } from "@/lib/locations";
-import { ActionGlyph } from "@/components/action-glyph";
+import { ActionGlyph } from "@/views/components/action-glyph";
 import styles from "./healthcare-assistant.module.css";
 
 const categories = [

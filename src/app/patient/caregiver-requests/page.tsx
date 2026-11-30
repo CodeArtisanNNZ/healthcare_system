@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
-import { Empty, Heading } from "@/components/ui";
+import { Empty, Heading } from "@/views/components/ui";
 
 function formatDateTime(value: string | null) {
   if (!value) return "";

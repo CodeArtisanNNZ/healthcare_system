@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth";
-import { directory, queryParams, type Params } from "@/lib/data";
-import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
+import { directory, queryParams, type Params } from "@/models/directory";
+import { DirectoryCard, Empty, Heading, Pager, Search } from "@/views/components/ui";
 
 export default async function LabTestsPage({
   searchParams,

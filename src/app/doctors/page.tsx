@@ -1,7 +1,7 @@
 import { requireUser } from "@/lib/auth";
-import { directory, lookups, queryParams, type Params } from "@/lib/data";
+import { directory, lookups, queryParams, type Params } from "@/models/directory";
 import { healthcareLocations } from "@/lib/locations";
-import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
+import { DirectoryCard, Empty, Heading, Pager, Search } from "@/views/components/ui";
 
 export default async function DoctorsPage({
   searchParams,

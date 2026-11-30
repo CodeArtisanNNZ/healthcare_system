@@ -1,4 +1,4 @@
-import { LoadingExperience } from "@/components/loading-experience";
+import { LoadingExperience } from "@/views/components/loading-experience";
 
 export default function Loading() {
   return <LoadingExperience title="Loading" />;

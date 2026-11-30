@@ -1,14 +1,14 @@
 import { requireUser } from "@/lib/auth";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { entities, type Row } from "@/lib/entities";
-import { directory, lookups, queryParams, type Params } from "@/lib/data";
-import { Heading, Search, Fields, Empty, Pager } from "@/components/ui";
-import { ActionForm } from "@/components/action-form";
-import { saveEntity, deleteEntity, manageUser } from "@/app/actions";
+import { entities, type Row } from "@/models/entities";
+import { directory, lookups, queryParams, type Params } from "@/models/directory";
+import { Heading, Search, Fields, Empty, Pager } from "@/views/components/ui";
+import { ActionForm } from "@/views/components/action-form";
+import { saveEntity, deleteEntity, manageUser } from "@/controllers/admin-actions";
 import { supabase } from "@/lib/supabase/server";
 import { z } from "zod";
-import { DoctorAutofill } from "@/components/doctor-autofill";
+import { DoctorAutofill } from "@/views/components/doctor-autofill";
 export default async function AdminEntity({
   params,
   searchParams,

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getLanguage } from "@/lib/language";
-import { HealthcareAssistant } from "@/components/healthcare-assistant";
-import { NewConversationLink } from "@/components/new-conversation-link";
+import { HealthcareAssistant } from "@/views/components/healthcare-assistant";
+import { NewConversationLink } from "@/views/components/new-conversation-link";
 import { fileUrl } from "@/lib/storage";
 import styles from "./patient.module.css";
 

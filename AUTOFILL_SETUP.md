@@ -4,7 +4,7 @@ This ZIP is an update package, not the whole website. Copy its src and tests fil
 
 Files:
 - src/app/admin/[entity]/page.tsx (updated)
-- src/components/doctor-autofill.tsx (new)
+- src/views/components/doctor-autofill.tsx (new)
 - src/lib/doctor-autofill.ts (new)
 - tests/doctor-autofill.test.ts (new)
 

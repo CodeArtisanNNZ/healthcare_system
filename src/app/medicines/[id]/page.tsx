@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
-import { Heading, Empty } from "@/components/ui";
+import { Heading, Empty } from "@/views/components/ui";
 import styles from "./medicine.module.css";
 
 export default async function Medicine({
