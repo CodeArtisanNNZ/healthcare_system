@@ -9,7 +9,7 @@ export default async function Membership() {
  const m=await membership(user.id).catch(()=>null);
  const price=tariff(), ready=billingReady();
  const linked=m?.phase==="linked" && !!m.verified_at;
- const active=linked && m.status==="REGISTERED" && !!m.checked_at && Date.now()-Date.parse(m.checked_at)<120000;
+ const active=ready && linked && m.status==="REGISTERED" && !!m.checked_at && Date.now()-Date.parse(m.checked_at)<120000;
  const challenge=m?.phase==="challenged" && Date.parse(m.challenge_until)>Date.now();
  return <section className="auth card">
  <p className="eyebrow">HCCBD MEMBERSHIP · BANGLALINK APPLINK</p>
@@ -19,7 +19,7 @@ export default async function Membership() {
  <p>Membership price: <strong>{price||"Awaiting approved tariff"}</strong></p>
  <p className="muted">Recurring carrier billing. Consultation, lab and caregiver fees are separate. Cancel anytime. Existing records and requests remain accessible after cancellation.</p>
  {!ready && <p className="notice">Subscription billing is not available yet. No payment will be taken.</p>}
- {ready && !active && <ActionForm action={requestMembership} label="Send verification code">
+ {ready && !active && (!linked || m.status==="UNREGISTERED") && !challenge && <ActionForm action={requestMembership} label="Send verification code">
  <input type="hidden" name="tariff" value={price||""}/>
  <label>Banglalink mobile number<input name="phone" type="tel" required autoComplete="tel" maxLength={20} defaultValue={linked?m.subscriber_id.replace("tel:88",""):user.phone||""} readOnly={!!linked}/></label>
  <label><span><input type="checkbox" name="consent" value="yes" required/> I agree to recurring charges of {price} from my mobile balance until cancellation. Entering the verification code authorizes activation.</span></label>
@@ -28,7 +28,7 @@ export default async function Membership() {
  <label>Verification code<input name="otp" required inputMode="numeric" autoComplete="one-time-code" maxLength={8}/></label>
  </ActionForm>}
  {ready && linked && <>
- <ActionForm action={refreshSubscription} label="Refresh subscription status"/>
+ <ActionForm action={refreshSubscription} label="Refresh subscription status"><p className="muted">Check the current status directly with AppLink.</p></ActionForm>
  <ActionForm action={cancelMembership} label="Cancel subscription" confirm="Cancel recurring membership?">
  <input type="hidden" name="confirm" value="yes"/>
  </ActionForm></>}

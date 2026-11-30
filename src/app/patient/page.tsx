@@ -74,7 +74,7 @@ export default async function Patient({
 
   const language = await getLanguage(searchParams);
   const bn = language === "bn";
-  const active = await canBook(user.id);
+  const active = user.role === "admin" || await canBook(user.id);
   const avatar = await fileUrl("avatars", user.avatar_path);
 
   const navItems = [

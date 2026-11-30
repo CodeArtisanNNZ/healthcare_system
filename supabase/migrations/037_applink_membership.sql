@@ -16,7 +16,7 @@ returns boolean language plpgsql security definer set search_path = '' as $$
 begin
  perform pg_advisory_xact_lock(hashtextextended('applink-reservation',0));
  if not exists(select 1 from public.profiles where id=p_user and role='patient' and status='Active') then return false; end if;
- if exists(select 1 from public.applink_memberships where user_id=p_user and (last_requested_at > now()-interval '60 seconds' or (phase='verifying' and challenge_until>now()) or (verified_at is not null and subscriber_id<>p_subscriber))) then return false; end if;
+ if exists(select 1 from public.applink_memberships where user_id=p_user and (last_requested_at > now()-interval '60 seconds' or (phase='verifying' and challenge_until>now()) or (phase='linked' and status<>'UNREGISTERED') or (verified_at is not null and subscriber_id<>p_subscriber))) then return false; end if;
  delete from public.applink_memberships where verified_at is null and challenge_until<now() and subscriber_id=p_subscriber and user_id<>p_user;
  if exists(select 1 from public.applink_memberships where subscriber_id=p_subscriber and user_id<>p_user) then return false; end if;
  insert into public.applink_memberships(user_id,subscriber_id,tariff,challenge_until) values(p_user,p_subscriber,p_tariff,now()+interval '5 minutes')

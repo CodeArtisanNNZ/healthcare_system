@@ -21,7 +21,7 @@ export default async function Register({
 
       <p className="muted">
         {bn
-          ? "Healthcare Central ব্যবহার করতে একটি রোগী অ্যাকাউন্ট তৈরি করুন।"
+          ? "রোগী অ্যাকাউন্ট তৈরি করে Banglalink AppLink সাবস্ক্রিপশন চালু করুন।"
           : "Create your secure patient account, then activate your Banglalink AppLink membership."}
       </p>
 

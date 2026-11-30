@@ -38,7 +38,7 @@ export async function refreshMembership(userId:string):Promise<boolean> {
   const db=adminClient();
   // Only a direct authenticated provider query can grant access. Never trust the browser or a callback status alone.
   const started=new Date().toISOString();
-  const {error:clearError}=await db.from("applink_memberships").update({checked_at:null}).eq("user_id",userId).eq("phase","linked");
+  const {error:clearError}=await db.from("applink_memberships").update({checked_at:null,status:"UNKNOWN"}).eq("user_id",userId).eq("phase","linked");
   if(clearError) return false;
   const result=await provider("/subscription/getSubscriberChargingInfo",{subscriberIds:[m.subscriber_id]});
   const entry=Array.isArray(result.destinationResponses)?result.destinationResponses.find((x:Record<string,unknown>)=>x.subscriberId===m.subscriber_id):null;

@@ -39,7 +39,7 @@ export async function directory(
     // Guest browsing uses explicit public columns only; never expose private contacts or profile metadata.
     const columns:Record<string,string>={doctors:"id,full_name,specialty_id,specialization,sub_specialty,hospital_name,location,consultation_fee,experience",hospitals:"id,name,category,location,address,departments,phone,emergency_phone",lab_tests:"id,test_name,laboratory_name,category,description,price,location,address"};
     const names:Record<string,string>={doctors:"full_name",hospitals:"name",lab_tests:"test_name"};
-    const clean=(s:string)=>s.replace(/[%_(),.]/g," ").trim();
+    const clean=(s:string)=>s.replace(/[^\p{L}\p{N}\p{M}\s-]/gu," ").trim();
     let query=adminClient().from(entity).select(columns[entity]).eq("status","Active");
     if(q && clean(q)) {const keys=entity==="doctors"?["full_name","specialization","hospital_name"]:entity==="lab_tests"?["test_name","laboratory_name"]:["name","departments"];query=query.or(keys.map(k=>k+".ilike.%"+clean(q)+"%").join(","));}
     if(location && clean(location)) query=query.ilike("location","%"+clean(location)+"%");

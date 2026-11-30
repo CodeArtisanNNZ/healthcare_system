@@ -7,8 +7,9 @@ import { ActionForm } from "@/components/action-form";
 import { bookLab } from "./actions";
 export default async function LabRequest({searchParams}:{searchParams:Promise<{test?:string}>}){
  await requireMembership();
- const id=(await searchParams).test;
- if(!z.uuid().safeParse(id).success)notFound();
+ const parsed=z.uuid().safeParse((await searchParams).test);
+ if(!parsed.success)notFound();
+ const id=parsed.data;
  const db=await supabase();
  const {data}=await db.from("lab_tests").select("id,test_name,laboratory_name,price").eq("id",id).eq("status","Active").maybeSingle();
  if(!data)notFound();

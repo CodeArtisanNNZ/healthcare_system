@@ -11,7 +11,12 @@ export async function requestMembership(_:ActionState,form:FormData):Promise<Act
  if(!billingReady() || !price) return {error:"Subscription activation is not available yet."};
  if(form.get("consent")!=="yes" || form.get("tariff")!==price) return {error:"Review and accept the current recurring subscription price."};
  try {
-   if(await canBook(user.id)) return {success:"Your membership is already active."};
+   const existing=await membership(user.id);
+   if(existing?.phase==="linked") {
+     if(await canBook(user.id)) return {success:"Your membership is already active."};
+     const current=await membership(user.id);
+     if(current?.status!=="UNREGISTERED") return {error:"Existing subscription status is pending or unavailable. Refresh or contact support rather than activating again."};
+   }
    const number=subscriberId(String(form.get("phone")||""));
    const db=adminClient();
    const {data,error}=await db.rpc("reserve_applink",{p_user:user.id,p_subscriber:number,p_tariff:price});
@@ -39,8 +44,8 @@ export async function verifyMembership(_:ActionState,form:FormData):Promise<Acti
      return {error:"Verification failed. Request a new code after the current challenge expires."};
    }
    // OTP verification activates the provider subscription. Do not send a second activation request.
-   const {error:save}=await db.from("applink_memberships").update({phase:"linked",verified_at:new Date().toISOString(),reference_no:null,status:"UNKNOWN",checked_at:null}).eq("user_id",user.id).eq("phase","verifying").eq("reference_no",m.reference_no);
-   if(save) return {error:"Verification was received but linking failed. Contact support before retrying."};
+   const {data:saved,error:save}=await db.from("applink_memberships").update({phase:"linked",verified_at:new Date().toISOString(),reference_no:null,status:"UNKNOWN",checked_at:null}).eq("user_id",user.id).eq("phase","verifying").eq("reference_no",m.reference_no).select("user_id").maybeSingle();
+   if(save || !saved) return {error:"Verification was received but linking failed. Contact support before retrying."};
    const active=await canBook(user.id);
    revalidatePath("/membership");
    return {success:active?"Your membership is active.":"Number verified. Charging confirmation is pending; refresh your status."};
