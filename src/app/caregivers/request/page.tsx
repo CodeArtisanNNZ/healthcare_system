@@ -2,9 +2,9 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
 import { healthcareLocations } from "@/lib/locations";
-import { ActionForm } from "@/components/action-form";
-import { Heading } from "@/components/ui";
-import { requestCaregiver } from "@/app/actions";
+import { ActionForm } from "@/views/components/action-form";
+import { Heading } from "@/views/components/ui";
+import { requestCaregiver } from "@/controllers/caregiver-actions";
 
 const careTypes = [
   ["Home nursing", "হোম নার্সিং"],

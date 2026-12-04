@@ -1,6 +1,6 @@
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
-import { Empty, Heading } from "@/components/ui";
+import { Empty, Heading } from "@/views/components/ui";
 
 type PatientInfo = {
   full_name: string | null;

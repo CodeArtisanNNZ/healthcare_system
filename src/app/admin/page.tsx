@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
-import { entities } from "@/lib/entities";
+import { entities } from "@/models/entities";
 import { supabase } from "@/lib/supabase/server";
-import { Heading } from "@/components/ui";
+import { Heading } from "@/views/components/ui";
 
 export default async function Admin() {
   await requireUser("admin");

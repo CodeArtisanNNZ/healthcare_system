@@ -1,5 +1,5 @@
 import "server-only";
-import { supabase, configured } from "./supabase/server";
+import { supabase, configured } from "@/lib/supabase/server";
 import type { Row } from "./entities";
 
 export type Params = Record<string, string | string[] | undefined>;

@@ -1,8 +1,8 @@
-# Healthcare Central — Next.js + Supabase
+# Healthcare Central Bangladesh (HCCBD)
 
-Converted from the supplied `healthcare_system(5).zip` PHP/MySQL application.
+Healthcare Central Bangladesh helps patients find healthcare providers, request appointments, and manage personal prescriptions and lab reports. Administrators maintain the provider directory and review appointment requests.
 
-The application uses **Next.js App Router + TypeScript**, **Supabase PostgreSQL**, **Supabase Auth**, **Supabase Storage**, and a **Vercel deployment configuration**. Open this folder in VS Code.
+The application uses **Next.js App Router**, **TypeScript**, and **Supabase PostgreSQL, Auth, and Storage**, with configuration for **Vercel**. See the [architecture guide](docs/ARCHITECTURE.md) for the MVC structure and appointment workflow.
 
 ## What is included
 
@@ -10,6 +10,7 @@ The application uses **Next.js App Router + TypeScript**, **Supabase PostgreSQL*
 - Registration, email confirmation, login, logout, password recovery and confirmed email changes.
 - Separate patient, doctor and administrator access with server-side guards and database policies.
 - Searchable directories for doctors, hospitals, caregivers, ambulances and lab tests.
+- Patient appointment and caregiver requests, with administrator review and patient status pages.
 - Specialty and symptom keyword matching, including administrator-entered emergency notices.
 - Patient profiles, profile photos, prescriptions and lab report uploads/downloads/deletion.
 - Administrator create/edit/delete pages for directories, specialties, symptom rules, medicines and offers.
@@ -18,7 +19,7 @@ The application uses **Next.js App Router + TypeScript**, **Supabase PostgreSQL*
 - Private records and avatars; public directory images; short-lived private download URLs.
 - Legacy PHP URL redirects, SQL migration, data-import preparation scripts and automated tests.
 
-**Scope:** this is a reimplementation of the original workflows with shared React components and updated layouts, not a pixel-for-pixel conversion of every old HTML page. The original appointments page was informational, so this version provides doctor discovery and direct contact, not booking. The original doctor dashboard was minimal; this version adds an authenticated view of an administrator-linked doctor listing. It does not add appointment scheduling, clinical record sharing or online payments.
+**Appointment workflow:** Patients submit requests with preferences. Administrators review them and confirm a doctor, time, and contact details.
 
 **Existing data:** the uploaded ZIP contained no MySQL database export. No real users, directory records or medical files were invented. The schema is reconstructed from the PHP queries. The old hardcoded medicine prices were demonstration values and are not represented as verified/current prices in the new catalog.
 
@@ -139,8 +140,6 @@ Create specialties before doctors and symptom rules. Add medicines before medici
 
 Use a separate Supabase project for development/staging if those environments should not access production data. If using a Vercel preview domain, explicitly configure the corresponding callback URL and site URL for that environment.
 
-**Deployment status:** no Supabase project or Vercel deployment was created from this environment. Your account credentials and project choices were not provided. The source and deployment configuration are supplied; cloud integration must be connected and tested in your accounts.
-
 ## Validation
 
 ```bash
@@ -164,9 +163,11 @@ These tests use PGlite to exercise SQL, not a live Supabase Auth or Storage serv
 ## Project map
 
 ```text
-src/app/                   Next.js pages, server actions and route handlers
-src/components/            Shared forms, directory cards and navigation
-src/lib/                   Auth, Supabase clients, validation and medicine search
+src/app/                   Next.js pages, layouts and HTTP route entry points
+src/controllers/           Server actions and HTTP request handling by workflow
+src/models/                Directory schemas and appointment/record queries
+src/views/components/      Shared React forms, cards, navigation and styles
+src/lib/                   Auth, Supabase clients, storage and shared services
 src/proxy.ts               Cookie-session refresh
 supabase/migrations/       PostgreSQL schema, RLS and Storage policies
 scripts/                   Optional legacy data/file migration utilities
@@ -178,7 +179,7 @@ public/images/             Original brand illustrations
 
 - The frontend uses Server Components plus Client Components for forms and live search. Next.js Server Actions handle ordinary writes; `/api/medicines/search` handles live pharmacy search.
 - Auth cookies use `@supabase/ssr`. Server-side access checks call `auth.getUser()` and read the current profile from PostgreSQL.
-- Regular application operations use the signed-in user's Supabase session and are subject to RLS. Only administrator Auth operations use the server-side service key, after an administrator check.
+- Regular patient and directory operations use the signed-in user's Supabase session and are subject to row-level security. The service-role key stays in server-side modules.
 - Files are limited to 3 MB each in the form handlers and bucket settings. Patient records accept PDF, PNG and JPEG; avatars/directory images accept PNG and JPEG. The server also checks file signatures on application uploads.
 - Private links expire after five minutes. They are bearer links: anyone who receives a still-valid link can use it until expiry. Refresh the records page for a new link.
 - Deleting an account removes its private files first. If any file deletion fails, the account is retained for retry; already-removed files are not restored automatically. Accounts owning shared directory images must be deactivated or have their image ownership handled separately before deletion.

@@ -6,7 +6,7 @@ import {
   rankResult,
   extractProduct,
 } from "../src/lib/medicine-utils";
-import { entities, entitySchema } from "../src/lib/entities";
+import { entities, entitySchema } from "../src/models/entities";
 test("seller URL validation rejects alternate origins and credential tricks", () => {
   assert.equal(
     allowedUrl("https://www.arogga.com/product/1", "arogga.com"),

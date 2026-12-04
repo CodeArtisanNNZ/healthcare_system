@@ -1,7 +1,7 @@
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
-import { Heading, DirectoryCard, Empty } from "@/components/ui";
-import type { Row } from "@/lib/entities";
+import { Heading, DirectoryCard, Empty } from "@/views/components/ui";
+import type { Row } from "@/models/entities";
 export default async function Doctor() {
   const user = await requireUser("doctor");
   const db = await supabase();

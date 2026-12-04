@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
-import { ActionForm } from "@/components/action-form";
-import { Empty, Heading } from "@/components/ui";
-import { reviewCaregiverRequest } from "@/app/actions";
+import { ActionForm } from "@/views/components/action-form";
+import { Empty, Heading } from "@/views/components/ui";
+import { reviewCaregiverRequest } from "@/controllers/caregiver-actions";
 
 function normal(value: unknown) {
   return String(value || "")

@@ -1,9 +1,9 @@
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { healthcareLocations } from "@/lib/locations";
-import { ActionForm } from "@/components/action-form";
-import { Heading } from "@/components/ui";
-import { requestAppointment } from "@/app/actions";
+import { ActionForm } from "@/views/components/action-form";
+import { Heading } from "@/views/components/ui";
+import { requestAppointment } from "@/controllers/appointment-actions";
 import { z } from "zod";
 
 export default async function AppointmentRequest({

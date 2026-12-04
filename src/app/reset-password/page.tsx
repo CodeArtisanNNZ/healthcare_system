@@ -1,5 +1,5 @@
-import { ActionForm } from "@/components/action-form";
-import { updatePassword } from "../actions";
+import { ActionForm } from "@/views/components/action-form";
+import { updatePassword } from "@/controllers/auth-actions";
 import { requireUser } from "@/lib/auth";
 export default async function Reset() {
   await requireUser();

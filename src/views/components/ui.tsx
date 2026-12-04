@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { entities, type Row, type Entity } from "@/lib/entities";
+import { entities, type Row, type Entity } from "@/models/entities";
 import { fileUrl } from "@/lib/storage";
 
 export function Heading({

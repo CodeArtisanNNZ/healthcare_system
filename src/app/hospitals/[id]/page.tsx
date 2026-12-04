@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { fileUrl } from "@/lib/storage";
-import { Heading } from "@/components/ui";
+import { Heading } from "@/views/components/ui";
 
 function phoneHref(value: string) {
   return `tel:${value.replace(/[^+\d]/g, "")}`;

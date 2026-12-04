@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
-import { LiveMedicines } from "@/components/live-medicines";
+import { LiveMedicines } from "@/views/components/live-medicines";
 import styles from "./medicines.module.css";
 
 export default async function Medicines({
