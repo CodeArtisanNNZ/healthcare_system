@@ -49,7 +49,7 @@ export default async function PatientSection({
           Keep your personal details up to date.
         </Heading>
         <MyHealthSpace dob={user.date_of_birth} bloodGroup={user.blood_group} details={details} />
-        <div className="card section">
+        <div id="health-details" className="card section" style={{scrollMarginTop:100}}>
           <h2>Update my health details</h2>
           <p className="muted">Optional private entries. Leave fields blank when you do not know the information.</p>
           {healthError ? <p className="notice error">Health details are temporarily unavailable. You can still use your Life Clock and edit your basic profile below.</p> :
