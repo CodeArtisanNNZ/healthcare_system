@@ -193,3 +193,7 @@ public/images/             Original brand illustrations
 - [Supabase SSR clients and cookies](https://supabase.com/docs/guides/auth/server-side/creating-a-client)
 - [Supabase Storage access policies](https://supabase.com/docs/guides/storage/security/access-control)
 - [Next.js deployment on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+
+## Architecture
+
+[Components, data flow and maintenance notes](ARCHITECTURE.md)
