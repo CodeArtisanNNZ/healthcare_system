@@ -4,6 +4,8 @@ import { supabase } from "@/lib/supabase/server";
 import { fileUrl } from "@/lib/storage";
 import { Heading, Empty, Pager } from "@/components/ui";
 import { ActionForm } from "@/components/action-form";
+import { MyHealthSpace, type HealthDetails } from "@/components/my-health-space";
+import { saveHealthDetails } from "@/app/patient/health-details-actions";
 import {
   saveProfile,
   changeEmail,
@@ -34,11 +36,36 @@ export default async function PatientSection({
   }
   if (section === "profile") {
     const avatar = await fileUrl("avatars", user.avatar_path);
+    const db = await supabase();
+    const { data: healthData, error: healthError } = await db.from("patient_health_details").select("birth_time,birth_offset_minutes,height_cm,weight_kg,allergies,conditions,medications,family_history,vaccinations,body_notes").eq("user_id", user.id).maybeSingle();
+    const details: HealthDetails | null = healthData ? {
+      ...healthData,
+      birth_time: typeof healthData.birth_time === "string" ? healthData.birth_time.slice(0,5) : null,
+      body_notes: Object.fromEntries(Object.entries(healthData.body_notes || {}).filter((entry): entry is [string,string] => typeof entry[1] === "string")),
+    } as HealthDetails : null;
     return (
       <>
         <Heading title="My profile">
           Keep your personal details up to date.
         </Heading>
+        <MyHealthSpace dob={user.date_of_birth} bloodGroup={user.blood_group} details={details} />
+        <div className="card section">
+          <h2>Update my health details</h2>
+          <p className="muted">Optional private entries. Leave fields blank when you do not know the information.</p>
+          {healthError ? <p className="notice error">Health details are temporarily unavailable. You can still use your Life Clock and edit your basic profile below.</p> :
+          <ActionForm action={saveHealthDetails} label="Save health details">
+            <div className="form-grid">
+              <label>Birth time (optional)<input type="time" name="birth_time" defaultValue={details?.birth_time || ""} /></label>
+              <label>UTC offset at birth (minutes; Bangladesh usually +360)<input type="number" name="birth_offset_minutes" min={-720} max={840} step={1} defaultValue={details?.birth_offset_minutes ?? 360} required /></label>
+              <label>Height (cm)<input type="number" name="height_cm" min={20} max={300} step="0.1" defaultValue={details?.height_cm ?? ""} /></label>
+              <label>Weight (kg)<input type="number" name="weight_kg" min={0.2} max={700} step="0.1" defaultValue={details?.weight_kg ?? ""} /></label>
+              {([["allergies","Known allergies and reactions"],["conditions","Diagnosed conditions"],["medications","Current medications"],["family_history","Family medical history"],["vaccinations","Vaccinations"]] as const).map(([key,label]) => <label key={key}>{label}<textarea name={key} maxLength={2000} defaultValue={details?.[key] || ""} /></label>)}
+            </div>
+            <details><summary>Medical notes by body system</summary><div className="form-grid">
+              {([["brain","Brain & nerves"],["lungs","Lungs & breathing"],["heart","Heart & circulation"],["digestion","Digestive system"],["urinary","Kidneys & urinary"],["bones","Bones & muscles"],["skin","Skin & allergies"],["other","Other body systems"]] as const).map(([key,label]) => <label key={key}>{label}<textarea name={"body_"+key} maxLength={2000} defaultValue={details?.body_notes?.[key] || ""} /></label>)}
+            </div></details>
+          </ActionForm>}
+        </div>
         <div className="split">
           <div className="card">
             {avatar && (
