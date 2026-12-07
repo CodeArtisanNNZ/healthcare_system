@@ -14,3 +14,7 @@ Next.js App Router serves public directories, patient services and administrativ
 ## Maintenance
 
 Keep patient exports, uploaded records and migration inputs outside Git and `public/`. For changes to a patient workflow, check both the patient’s access and rejection of another account’s request.
+
+### Provider booking contacts
+
+Public migrations create the provider directory and the private contact tables. On a fresh database, an authorized administrator must populate booking numbers and email addresses separately in `doctor_private_contacts` and `caregiver_private_contacts`, using the matching provider IDs. Keep private import files under the ignored `migration-input/` directory. Existing databases retain their stored contacts.
