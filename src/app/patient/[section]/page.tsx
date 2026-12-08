@@ -1,5 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import Link from "next/link";
+import { canBook } from "@/lib/applink";
 import { supabase } from "@/lib/supabase/server";
 import { fileUrl } from "@/lib/storage";
 import { Heading, Empty, Pager } from "@/components/ui";
@@ -153,6 +155,7 @@ export default async function PatientSection({
     );
   }
   if (!["prescriptions", "reports"].includes(section)) notFound();
+  const active = await canBook(user.id);
   const kind = section === "prescriptions" ? "prescription" : "report";
   const { page } = queryParams(await searchParams);
   const db = await supabase();
@@ -179,7 +182,7 @@ export default async function PatientSection({
       </Heading>
       <div className="card">
         <h2>Upload a {kind}</h2>
-        <ActionForm action={uploadRecord} label="Upload file">
+        {active ? <ActionForm action={uploadRecord} label="Upload file">
           <input type="hidden" name="kind" value={kind} />
           <label>
             Description
@@ -194,7 +197,7 @@ export default async function PatientSection({
               required
             />
           </label>
-        </ActionForm>
+        </ActionForm> : <p>New uploads require membership. <Link href="/membership">Activate or renew</Link>. Existing records are still available.</p>}
       </div>
       <div className="cards section">
         {records.map((r) => (

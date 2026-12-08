@@ -1,4 +1,3 @@
-import { requireUser } from "@/lib/auth";
 import { directory, lookups, queryParams, type Params } from "@/lib/data";
 import { healthcareLocations } from "@/lib/locations";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
@@ -8,7 +7,6 @@ export default async function DoctorsPage({
 }: {
   searchParams: Promise<Params>;
 }) {
-  await requireUser("patient");
 
   const { q, location, specialty, page } = queryParams(await searchParams);
   const [rows, specialties] = await Promise.all([

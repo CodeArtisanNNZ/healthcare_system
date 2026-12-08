@@ -22,8 +22,8 @@ export default async function Login({
 
       <p className="muted">
         {bn
-          ? "রোগী, ডাক্তার ও অ্যাডমিন একই নিরাপদ লগইন ব্যবহার করেন।"
-          : "Patients, doctors and administrators use the same secure login."}
+          ? "নতুন বুকিং ও স্বাস্থ্যতথ্য আপলোডের জন্য রোগীর সক্রিয় সাবস্ক্রিপশন প্রয়োজন।"
+          : "Sign in securely. Active patient membership is required for new bookings and medical record uploads. Staff access is unchanged."}
       </p>
 
       {params.error && <p className="notice error">{params.error}</p>}

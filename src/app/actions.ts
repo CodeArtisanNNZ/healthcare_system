@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/membership-guard";
 import { entities, entitySchema } from "@/lib/entities";
 import { upload, removeFile } from "@/lib/storage";
 import type { ActionState } from "@/lib/form-state";
@@ -282,7 +283,7 @@ export async function deleteEntity(_: ActionState, form: FormData): Promise<Acti
 }
 
 export async function uploadRecord(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
   let path: string | undefined;
 
   try {
@@ -458,7 +459,7 @@ export async function manageUser(_: ActionState, form: FormData): Promise<Action
 }
 
 export async function requestAppointment(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
   try {
     const input = z.object({
       doctor_id: z.union([z.uuid(), z.literal("")]),
@@ -631,7 +632,7 @@ export async function requestCaregiver(
   _: ActionState,
   form: FormData,
 ): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
 
   try {
     const input = z
