@@ -185,14 +185,14 @@ function medicineFirstGuidance(
 
 function unclearSymptomReply(language: ConversationLanguage) {
   if (language === "bn") {
-    return "আপনার লেখা থেকে সমস্যাটি নিশ্চিতভাবে বুঝতে পারিনি, তাই ভুলভাবে কোনো বিশেষজ্ঞ সাজেস্ট করছি না। কোথায় সমস্যা হচ্ছে, কতদিন ধরে, এবং এটি হালকা না তীব্র—এগুলো লিখুন। হঠাৎ তীব্র বা দ্রুত খারাপ হওয়া উপসর্গ হলে সরাসরি জরুরি চিকিৎসা নিন।";
+    return "কী সমস্যা, কোথায় এবং কতদিন ধরে হচ্ছে? হঠাৎ তীব্র বা দ্রুত খারাপ হলে জরুরি চিকিৎসা নিন।";
   }
 
   if (language === "banglish") {
-    return "Apnar lekha theke problem-ta nischit vabe bujhte parini, tai vul specialist suggest korchi na. Kothay problem hocche, koto din dhore, ebong halka na tibro—egulo bolun. Hotat tibro ba rapidly worse symptom hole direct emergency care nin.";
+    return "Ki problem, kothay ebong koto din dhore? Hotat tibro ba rapidly worse hole emergency care nin.";
   }
 
-  return "I am not confident that I understood the symptom, so I will not guess a specialist. Please say where the problem is, how long it has been happening, and whether it is mild or severe. Seek emergency care for symptoms that are sudden, severe, or rapidly worsening.";
+  return "What is the symptom, where is it, and when did it start? Seek emergency care if it is sudden and severe or rapidly worsening.";
 }
 
 const entityByCategory: Record<Category, string> = {
@@ -260,7 +260,20 @@ function normalizeConversationalText(value: string) {
     .replace(/\bdoc\b/gi, "doctor")
     .replace(/\bsymtom\b/gi, "symptom")
     .replace(/\bsymtoms\b/gi, "symptoms")
-    .replace(/\bmatha\s*beta\b/gi, "matha betha")
+    .normalize("NFC")
+    .replace(/[\u200B-\u200D\uFEFF]/g, "")
+    .replace(/[’‘]/g, "'")
+    .replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)))
+    .replace(/\b(?:matha\s*(?:beta|byatha|batha|bethaa)|mathabetha)\b/gi, "matha betha")
+    .replace(/\b(?:shash\s*(?:koshto|kosto)|shashkoshto|shashkosto|sas\s*kosto)\b/gi, "shash kosto")
+    .replace(/\b(?:matha\s*(?:ghurtese|ghurtesey|ghurche|ghuray)|mathaghora)\b/gi, "matha ghora")
+    .replace(/\b(?:gola\s*(?:beta|byatha|batha)|golabetha)\b/gi, "gola betha")
+    .replace(/\b(?:buk\s*(?:byatha|batha)|bukbetha)\b/gi, "buk betha")
+    .replace(/\b(?:pet\s*(?:byatha|batha)|petbetha)\b/gi, "pet betha")
+    .replace(/\b(?:head\s*ache|headach|hedache)\b/gi, "headache")
+    .replace(/\b(?:dizzyness|dizzy spell)\b/gi, "dizziness")
+    .replace(/\b(?:sorethroat|sore\s*throt)\b/gi, "sore throat")
+    .replace(/\b(?:feaver|fevr)\b/gi, "fever")
     .replace(/\bpet\s*beta\b/gi, "pet betha")
     .replace(/\bbuk\s*beta\b/gi, "buk betha")
     .replace(/\s+/g, " ")
@@ -296,7 +309,7 @@ function detectLanguage(value: string): ConversationLanguage {
     "dhore",
   ];
 
-  return banglishSignals.some((item) => q.includes(item)) ? "banglish" : "en";
+  return banglishSignals.some((item) => (` ${q} `).includes(` ${item} `)) ? "banglish" : "en";
 }
 
 
@@ -338,21 +351,19 @@ function shouldUseClinicalLlmFastPath({
     return false;
   }
 
-  // Follow-up answers must remain instant. The deterministic parser already
-  // handles short answers, choices, durations and common red-flag wording.
-  if (pendingQuestion) return false;
+  // Only clear follow-up answers skip extraction.
 
   const q = normalizeConversationalText(message).toLowerCase();
   const topScore = Number(fastConceptMatches[0]?.score || 0);
   const confidentLocalMatch =
-    topScore >= 0.9 || Boolean(fastTriage?.primary_specialty_name);
+    topScore >= 0.9 && Boolean(fastTriage?.primary_specialty_name);
 
   // LLM extraction is a narrow fallback for a longer, unknown description.
   // Known Bangla/Banglish symptoms and emergency wording always stay local.
   return (
     !confidentLocalMatch &&
-    q.length >= 36 &&
-    q.length <= 300 &&
+    q.length >= 4 &&
+    q.length <= 500 &&
     !hasEmergencySignals(message)
   );
 }
@@ -377,7 +388,9 @@ function hasEmergencySignals(value: string) {
     /\bbuk(?:e)?\s+(?:e\s+)?(?:tibro\s+)?betha.{0,22}(shash|gham|ojnan)?\b/i,
 
     // Stroke / sudden neurologic deficit
-    /\b(face droop|one sided weakness|one-sided weakness|slurred speech|sudden weakness on one side|sudden vision loss.{0,20}weakness)\b/i,
+    /\b(face droop|one sided weakness|one-sided weakness|slurred speech|sudden weakness on one side|sudden vision loss|sudden severe headache|thunderclap headache|worst headache of my life)\b/i,
+    /হঠাৎ.{0,20}(তীব্র|প্রচণ্ড|ভয়ানক|ভয়ানক).{0,15}মাথা.{0,10}ব্যথা/i,
+    /\b(hotat|hothat).{0,20}(tibro|prochondo|khub).{0,18}matha.{0,10}betha\b/i,
     /মুখ.{0,12}বেঁকে|এক পাশ.{0,12}(দুর্বল|অবশ)|কথা.{0,12}জড়িয়ে/i,
     /\b(mukh beke|ek pashe (?:durbol|obosh)|kotha joriye).{0,28}/i,
 
@@ -721,38 +734,12 @@ function humanReply({
     const notice = triage?.emergency_notice?.trim();
 
     if (language === "bn") {
-      return [
-        "আপনার বর্ণনায় এমন কিছু লক্ষণ আছে যেগুলোর জন্য দ্রুত সরাসরি চিকিৎসা নেওয়া নিরাপদ।",
-        notice || "এখনই নিকটস্থ জরুরি বিভাগে যান বা জরুরি সহায়তা নিন।",
-        "স্বাস্থ্য বিষয়ে ২৪ ঘণ্টা সরকারি ডাক্তারি পরামর্শের জন্য স্বাস্থ্য বাতায়ন ১৬২৬৩-এ কল করুন। জীবন-হুমকির জরুরি অবস্থা বা তৎক্ষণাৎ অ্যাম্বুলেন্স দরকার হলে ৯৯৯-ও ব্যবহার করা যায়।",
-        location
-          ? `${location} ও কাছাকাছি এলাকার জরুরি হাসপাতাল এবং অ্যাম্বুলেন্স অপশন নিচে দেখানো হচ্ছে।`
-          : "নিচে জরুরি হাসপাতাল ও অ্যাম্বুলেন্স অপশন দেখানো হচ্ছে। Location বেছে নিলে কাছাকাছি ফলাফল আরও নির্দিষ্ট হবে।",
-        "শুধু অনলাইন উত্তর বা সাধারণ ডাক্তার সার্চের জন্য অপেক্ষা করবেন না।",
-      ].join(" ");
+      return ["এখনই নিকটস্থ জরুরি বিভাগে যান। জরুরি অ্যাম্বুলেন্সের জন্য ৯৯৯-এ কল করুন। অনলাইন উত্তরের জন্য অপেক্ষা করবেন না।", notice].filter(Boolean).join(" ");
     }
-
     if (language === "banglish") {
-      return [
-        "Apnar description-e emon symptom ache jeta urgent hote pare.",
-        notice || "Ekhon nearest emergency department-e jawa ba emergency help neya safer.",
-        "24 ghonta sorkarer health advice-er jonno Shasthyo Batayon 16263-e call korun. Life-threatening emergency ba immediate ambulance dorkar hole 999-o use kora jay.",
-        location
-          ? `${location} ebong kacher area-r emergency hospital o ambulance option niche dekhacchi.`
-          : "Niche emergency hospital o ambulance option dekhacchi. Location select korle kacher result aro specific hobe.",
-        "Sudhu online answer-er jonno wait korben na.",
-      ].join(" ");
+      return ["Ekhoni nearest emergency department-e jan. Ambulance-er jonno 999-e call korun. Online reply-er jonno wait korben na.", notice].filter(Boolean).join(" ");
     }
-
-    return [
-      "Some of the symptoms you described may need urgent in-person assessment.",
-      notice || "Please seek the nearest emergency department or emergency help now.",
-      "For 24-hour government health advice in Bangladesh, call Shasthyo Batayon 16263. For a life-threatening emergency or immediate ambulance dispatch, 999 is also available.",
-      location
-        ? `Emergency hospitals and ambulance options for ${location} and nearby areas are shown below.`
-        : "Emergency hospital and ambulance options are shown below. Choose a location to narrow them to your area.",
-      "Do not wait for an online answer if the symptoms are severe or worsening.",
-    ].join(" ");
+    return ["Go to the nearest emergency department now. Call 999 for an emergency ambulance. Do not wait for an online reply.", notice].filter(Boolean).join(" ");
   }
 
   if (requestedCategory === "doctor") {
@@ -761,65 +748,14 @@ function humanReply({
     const guidance = localGuidance || triage?.patient_guidance || "";
 
     if (specialty) {
-      const alternatives = (triage?.suggestions || [])
-        .map((item) => item.specialty_name)
-        .filter((item) => item && item !== specialty)
-        .slice(0, 2);
-
+      const nearby = usedNearby && matchedArea;
       if (language === "bn") {
-        return [
-          `আপনার লেখা উপসর্গ অনুযায়ী ${specialty} দেখানো সবচেয়ে relevant হতে পারে।`,
-          "প্রথমে এই ধরনের ডাক্তার দেখানো একটি যুক্তিসংগত next step হতে পারে।",
-          alternatives.length
-            ? `আরও সম্ভাব্য specialist: ${alternatives.join(", ")}।`
-            : "",
-          guidance,
-          resultCount
-            ? usedNearby && matchedArea
-              ? `${location}-এ এই specialist-এর exact match পাইনি। কাছের ${matchedArea} এলাকার ${resultCount} জন matching doctor দেখাচ্ছি।`
-              : `নিচে Healthcare Central-এর ${resultCount} জন matching doctor দেখাচ্ছি${location ? ` (${location})` : ""}।`
-            : "এই specialty-তে এখন matching doctor না থাকলে directory থেকে specialty দিয়ে খুঁজতে পারেন।",
-          "এটি diagnosis নয়—লক্ষণ বদলালে বা খারাপ হলে সরাসরি চিকিৎসা নিন।",
-        ]
-          .filter(Boolean)
-          .join(" ");
+        return [`পরামর্শ: ${specialty} দেখান।`, guidance, nearby ? `কাছের ${matchedArea} এলাকার ডাক্তার দেখানো হচ্ছে।` : !resultCount ? "তালিকায় ডাক্তার পাওয়া যায়নি।" : "", "এটি রোগ নির্ণয় নয়।"].filter(Boolean).join(" ");
       }
-
       if (language === "banglish") {
-        return [
-          `Apnar lekha symptom-gulo onujayi ${specialty} dekhano shobcheye relevant hote pare.`,
-          "Prothome ei type-er doctor dekhano reasonable next step hote pare.",
-          alternatives.length
-            ? `Onno possible specialist: ${alternatives.join(", ")}.`
-            : "",
-          guidance,
-          resultCount
-            ? usedNearby && matchedArea
-              ? `${location}-e ei specialist-er exact match paini. Kacher ${matchedArea} area-r ${resultCount} jon matching doctor dekhacchi.`
-              : `Niche Healthcare Central-er ${resultCount} jon matching doctor dekhacchi${location ? ` (${location})` : ""}.`
-            : "Ekhon matching doctor na thakle specialty diye directory-te search korte paren.",
-          "Eta diagnosis na; symptom beshi kharap hole in-person medical care nin.",
-        ]
-          .filter(Boolean)
-          .join(" ");
+        return [`Poramorsho: ${specialty} dekhan.`, guidance, nearby ? `Kacher ${matchedArea} area-r doctor dekhacchi.` : !resultCount ? "Listed doctor paini." : "", "Eta diagnosis na."].filter(Boolean).join(" ");
       }
-
-      return [
-        `Based on the symptoms you described, ${specialty} is the most relevant specialty to consider.`,
-        "Seeing this type of specialist first would be a reasonable next step.",
-        alternatives.length
-          ? `Other possible specialist routes: ${alternatives.join(", ")}.`
-          : "",
-        guidance,
-        resultCount
-          ? usedNearby && matchedArea
-            ? `I could not find an exact ${location} match for this specialist, so I am showing ${resultCount} matching doctor${resultCount === 1 ? "" : "s"} from nearby ${matchedArea}.`
-            : `I found ${resultCount} matching Healthcare Central doctor${resultCount === 1 ? "" : "s"}${location ? ` in ${location}` : ""} below.`
-          : "There is no matching listed doctor in this specialty right now, but you can open the directory and search by specialty.",
-        "This is symptom-to-specialist guidance, not a diagnosis.",
-      ]
-        .filter(Boolean)
-        .join(" ");
+      return [`Suggested care: ${specialty}.`, guidance, nearby ? `Showing doctors in nearby ${matchedArea}.` : !resultCount ? "No matching listed doctor." : "", "This is not a diagnosis."].filter(Boolean).join(" ");
     }
 
     if (resultCount > 0) {
@@ -1505,10 +1441,11 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      const hasAbsentSymptoms = clinicalEvidence.some(
-        (item) =>
-          item.key.startsWith("symptom:") && item.polarity === "absent",
-      );
+      const hasAbsentSymptoms = episodeMentions.some((item) => item.polarity === "absent");
+      // Re-evaluate remaining positive/uncertain text rather than disabling all emergency rules.
+      const safetyTriage = hasAbsentSymptoms && safetyText.trim()
+        ? await resolveDoctorTriage(db, safetyText)
+        : hasAbsentSymptoms ? null : resolvedTriage;
 
       const llmSafetyText = llmFacts.safetySignals
         .map((item) => item.canonical_signal)
@@ -1516,7 +1453,7 @@ export async function POST(request: NextRequest) {
 
       urgent =
         hasEmergencySignals([safetyText, llmSafetyText].filter(Boolean).join(" ")) ||
-        Boolean(resolvedTriage.urgent && !hasAbsentSymptoms);
+        Boolean(safetyTriage?.urgent);
 
       if (
         !resolvedTriage.primary_specialty_name &&
@@ -1607,7 +1544,7 @@ export async function POST(request: NextRequest) {
       requestedCategory === "doctor" &&
       !urgent &&
       !primaryConcept &&
-      llmFacts.symptoms.length === 0;
+      !llmFacts.symptoms.some((item) => item.polarity !== "absent");
     const needsGuidance = needsMoreInfo || needsClarification;
 
     const category: Category = urgent ? "hospital" : requestedCategory;
@@ -1859,7 +1796,7 @@ export async function POST(request: NextRequest) {
                 options: followUp.options,
               }
             : null,
-        emergencyNumber: urgent ? "16263" : null,
+        emergencyNumber: urgent ? "999" : null,
         emergencyHospitals,
         emergencyAmbulances,
         emergencyMatchedArea,
