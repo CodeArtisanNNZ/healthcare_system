@@ -131,7 +131,12 @@ export default async function AdminCaregiverRequests({ searchParams }: { searchP
   await requireUser("admin");
   const db = await supabase();
   const { status, page, offset } = queueFilters(await searchParams);
-  let requestsQuery = requestPage,
+  let requestsQuery = db.from("caregiver_requests").select("*,patient:profiles!caregiver_requests_patient_id_fkey(full_name,email,phone)", { count: "exact" });
+  if (status === "pending") requestsQuery = requestsQuery.in("status", ["Requested", "Reviewing"]);
+  else if (status !== "all") requestsQuery = requestsQuery.eq("status", status);
+  const requestPage = requestsQuery.order("created_at", { ascending: false }).order("id").range(offset, offset + 19);
+  const [{ data: requests, error: requestError, count: total }, { data: caregivers, error: caregiverError }, { data: contacts, error: contactError }] = await Promise.all([
+    requestPage,
     db
       .from("caregivers")
       .select(
