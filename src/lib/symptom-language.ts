@@ -1,7 +1,7 @@
 import type { ConversationLanguage } from "./clinical-reasoning";
 
 const symptomAliases = [
-  ["fever", "fever", "feaver|fevr|fiver|jor|jwr|jore|জ্বর|জর"],
+  ["fever", "fever", "feaver|fevr|jor|jwr|জ্বর|জর"],
   ["headache", "headache", "head ache|hedache|headach|matha betha|matha beta|matha byatha|mathabetha|মাথা ব্যথা|মাথাব্যথা"],
   ["dizziness", "dizziness", "dizzy|dizzyness|matha ghora|matha ghurtese|matha ghurtesey|matha ghurche|matha ghuray|মাথা ঘোরে|মাথা ঘুরছে|মাথা ঘোরা"],
   ["nausea", "nausea", "nauseous|bomi bomi|bomi bomi bhab|বমি বমি ভাব|বমি বমি"],
@@ -35,7 +35,7 @@ const aliasByPhrase = new Map(aliases.map(alias => [alias.phrase, alias]));
 const phrasePattern = new RegExp("(?<![\\p{L}\\p{M}\\p{N}])(?:" + aliases.map(alias => escapeRegex(alias.phrase)).join("|") + ")(?![\\p{L}\\p{M}\\p{N}])", "giu");
 
 const fuzzyWords = ["fever", "headache", "dizziness", "nausea", "vomiting", "cough", "diarrhea", "constipation", "palpitations", "itching", "weakness"];
-const commonWords = new Set(["never", "cover", "lever", "sever", "feverish", "lover", "power", "rough", "tough", "though", "thought", "coach", "couch"]);
+const commonWords = new Set(["never", "cover", "lever", "sever", "feverish", "lover", "power", "rough", "tough", "though", "thought", "coach", "couch", "fiver"]);
 function oneEditAway(a: string, b: string) {
   if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false;
   if (a.length > b.length) return oneEditAway(b, a);
