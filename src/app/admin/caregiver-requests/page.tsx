@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { queueFilters, QueueToolbar, QueuePager } from "@/components/admin/queue-toolbar";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { ActionForm } from "@/components/action-form";
@@ -126,21 +127,11 @@ function candidateMatch(caregiver: any, request: any) {
   return { score, reasons };
 }
 
-export default async function AdminCaregiverRequests() {
+export default async function AdminCaregiverRequests({ searchParams }: { searchParams: Promise<{ status?: string | string[]; page?: string | string[] }> }) {
   await requireUser("admin");
   const db = await supabase();
-
-  const [
-    { data: requests, error: requestError },
-    { data: caregivers, error: caregiverError },
-    { data: contacts, error: contactError },
-  ] = await Promise.all([
-    db
-      .from("caregiver_requests")
-      .select(
-        "*,patient:profiles!caregiver_requests_patient_id_fkey(full_name,email,phone)",
-      )
-      .order("created_at", { ascending: false }),
+  const { status, page, offset } = queueFilters(await searchParams);
+  let requestsQuery = requestPage,
     db
       .from("caregivers")
       .select(
@@ -181,6 +172,7 @@ export default async function AdminCaregiverRequests() {
         </Link>
       </p>
 
+      <QueueToolbar path="/admin/caregiver-requests" status={status} page={page} total={total} />
       <div className="stack">
         {requests?.map((request) => {
           const ranked = (caregivers || [])
@@ -203,7 +195,7 @@ export default async function AdminCaregiverRequests() {
             <details
               className="card"
               key={request.id}
-              open={request.status === "Requested"}
+
             >
               <summary>
                 <strong>
@@ -490,8 +482,9 @@ export default async function AdminCaregiverRequests() {
       </div>
 
       {!requests?.length && (
-        <Empty>No caregiver requests have been submitted yet.</Empty>
+        <Empty>No caregiver requests match this status.</Empty>
       )}
+      <QueuePager path="/admin/caregiver-requests" status={status} page={page} total={total} rows={requests?.length || 0} />
     </>
   );
 }
