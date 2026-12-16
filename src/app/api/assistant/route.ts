@@ -707,6 +707,55 @@ function resultFor(category: Category, row: Row): SearchResult {
   };
 }
 
+// Keep the conversation layer separate from medical routing: it can explain
+// the existing decision, but cannot change urgency or recommend medication.
+function symptomAcknowledgement(
+  concept: ClinicalConceptMatch | null,
+  language: ConversationLanguage,
+) {
+  if (!concept) return "";
+  const banglishNames: Record<string, string> = {
+    headache: "matha betha", dizziness: "matha ghora", fever: "jor",
+    cough: "kashi", nausea: "bomi bomi bhab", vomiting: "bomi",
+    diarrhea: "patla paykhana", chest_pain: "buke betha",
+    breathing_difficulty: "shashkosto", abdominal_pain: "pet betha",
+    general_weakness: "durbolota", sore_throat: "gola betha",
+    back_pain: "pithe betha", eye_problem: "chokher shomossha",
+  };
+  if (language === "bn") {
+    return concept.canonical_bn
+      ? `আপনি ${concept.canonical_bn} নিয়ে বলছেন।`
+      : "";
+  }
+  if (language === "banglish") {
+    const name = banglishNames[concept.code];
+    return name ? `Apni ${name} niye bolchen.` : "";
+  }
+  return `You're describing ${concept.canonical_name.toLowerCase()}.`;
+}
+
+function naturalFollowUp({
+  question, language, evidence, concept, firstTurn,
+}: {
+  question: FollowUpQuestion;
+  language: ConversationLanguage;
+  evidence: ClinicalEvidence[];
+  concept: ClinicalConceptMatch | null;
+  firstTurn: boolean;
+}) {
+  const prompt = conversationalFollowUpReply(question, language, evidence);
+  if (isRedFlagAttribute(question.attribute_key)) {
+    const lead = language === "bn"
+      ? "আগে একটি জরুরি বিষয় নিশ্চিত করি।"
+      : language === "banglish"
+        ? "Age ekta joruri bishoy nishchit kori."
+        : "First, I want to check for a warning sign.";
+    return [lead, prompt].join(" ");
+  }
+  return [firstTurn ? symptomAcknowledgement(concept, language) : "", prompt]
+    .filter(Boolean).join(" ");
+}
+
 function humanReply({
   language,
   requestedCategory,
@@ -718,6 +767,7 @@ function humanReply({
   usedNearby,
   matchedArea,
   primaryConceptCode,
+  primaryConcept,
 }: {
   language: ConversationLanguage;
   requestedCategory: Category;
@@ -729,6 +779,7 @@ function humanReply({
   usedNearby: boolean;
   matchedArea: string;
   primaryConceptCode: string | null;
+  primaryConcept: ClinicalConceptMatch | null;
 }) {
   if (urgent) {
     const notice = triage?.emergency_notice?.trim();
@@ -750,12 +801,12 @@ function humanReply({
     if (specialty) {
       const nearby = usedNearby && matchedArea;
       if (language === "bn") {
-        return [`পরামর্শ: ${specialty} দেখান।`, guidance, nearby ? `কাছের ${matchedArea} এলাকার ডাক্তার দেখানো হচ্ছে।` : !resultCount ? "তালিকায় ডাক্তার পাওয়া যায়নি।" : "", "এটি রোগ নির্ণয় নয়।"].filter(Boolean).join(" ");
+        return [guidance || symptomAcknowledgement(primaryConcept, language), localGuidance ? "" : `আপনার উপসর্গের জন্য ${specialty} দিয়ে শুরু করা যুক্তিসংগত হতে পারে।`, nearby ? `কাছের ${matchedArea} এলাকার ডাক্তার দেখাচ্ছি।` : !resultCount ? "এই মুহূর্তে তালিকায় সংশ্লিষ্ট ডাক্তার নেই।" : "", "শুধু এই তথ্য থেকে রোগ নিশ্চিত করা যায় না।"].filter(Boolean).join(" ");
       }
       if (language === "banglish") {
-        return [`Poramorsho: ${specialty} dekhan.`, guidance, nearby ? `Kacher ${matchedArea} area-r doctor dekhacchi.` : !resultCount ? "Listed doctor paini." : "", "Eta diagnosis na."].filter(Boolean).join(" ");
+        return [guidance || symptomAcknowledgement(primaryConcept, language), localGuidance ? "" : `Apnar symptom-er jonno ${specialty} diye shuru kora reasonable hote pare.`, nearby ? `Kacher ${matchedArea} area-r doctor dekhacchi.` : !resultCount ? "Ekhon talikay matching doctor nei." : "", "Shudhu ei information diye rog nishchit kora jay na."].filter(Boolean).join(" ");
       }
-      return [`Suggested care: ${specialty}.`, guidance, nearby ? `Showing doctors in nearby ${matchedArea}.` : !resultCount ? "No matching listed doctor." : "", "This is not a diagnosis."].filter(Boolean).join(" ");
+      return [guidance || symptomAcknowledgement(primaryConcept, language), localGuidance ? "" : `Based on what you described, a ${specialty} would be a reasonable starting point.`, nearby ? `I found doctors in nearby ${matchedArea}.` : !resultCount ? "There are no matching doctors in our directory right now." : "", "I can’t confirm a diagnosis from these symptoms alone."].filter(Boolean).join(" ");
     }
 
     if (resultCount > 0) {
@@ -1641,7 +1692,7 @@ export async function POST(request: NextRequest) {
 
     const fallbackReply =
       needsMoreInfo && followUp
-        ? conversationalFollowUpReply(followUp, language, clinicalEvidence)
+        ? naturalFollowUp({ question: followUp, language, evidence: clinicalEvidence, concept: primaryConcept, firstTurn: newEpisodeStarted })
         : needsClarification
           ? unclearSymptomReply(language)
           : humanReply({
@@ -1656,10 +1707,10 @@ export async function POST(request: NextRequest) {
             matchedArea,
             primaryConceptCode:
               primaryConcept?.code || episode?.primary_concept_code || null,
+            primaryConcept,
           });
 
-    // Speed-first v4: the clinical extraction may use one LLM call, but the
-    // patient-facing wording is generated locally so we never wait for a second model.
+    // Patient-facing wording stays local and grounded in clinical routing.
     const reply = fallbackReply;
 
     // Preserve the audit trail without holding the user-facing response open.
