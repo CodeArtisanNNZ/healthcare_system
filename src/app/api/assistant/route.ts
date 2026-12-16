@@ -297,7 +297,7 @@ function shouldUseClinicalLlmFastPath({
   const q = normalizeConversationalText(message).toLowerCase();
   const topScore = Number(fastConceptMatches[0]?.score || 0);
   const confidentLocalMatch =
-    topScore >= 0.9 && Boolean(fastTriage?.primary_specialty_name);
+    topScore >= 0.9 && Boolean(fastConceptMatches[0]?.default_specialty_name || fastTriage?.primary_specialty_name);
 
   // LLM extraction is a narrow fallback for a longer, unknown description.
   // Known Bangla/Banglish symptoms and emergency wording always stay local.
@@ -528,35 +528,36 @@ async function matchClinicalConcepts(
   query: string,
 ): Promise<ClinicalConceptMatch[]> {
   const known = recognizeKnownSymptoms(query);
-  const result = await db.rpc("match_symptom_concepts", { query_text: query });
-  let matches = (result.data || []) as ClinicalConceptMatch[];
-  if (result.error || !matches.length) {
-    // Server-only fallback reads the clinical dictionary, not patient records.
-    const retry = await stateDb.rpc("match_symptom_concepts", { query_text: query });
-    if (!retry.error) matches = (retry.data || []) as ClinicalConceptMatch[];
-    else console.error("Clinical dictionary lookup failed", retry.error.message);
-  }
-  const missing = known.filter(item => !matches.some(match => match.code === item.code));
-  if (!missing.length) return matches;
-  const { data, error } = await stateDb.from("symptom_concepts")
-    .select("id,code,canonical_name,canonical_bn,default_specialty_id")
-    .eq("active", true).in("code", missing.map(item => item.code));
-  if (error || !data) return matches;
-  const specialtyIds = [...new Set(data.map(row => row.default_specialty_id).filter(Boolean))];
-  const specialties = specialtyIds.length
-    ? await stateDb.from("specialties").select("id,name").in("id", specialtyIds)
-    : { data: [] };
-  const names = new Map((specialties.data || []).map(row => [row.id, row.name]));
-  const fallback = data.flatMap(row => {
-    const alias = missing.find(item => item.code === row.code)?.alias;
-    return alias ? [{
-      concept_id: row.id, code: row.code, canonical_name: row.canonical_name,
-      canonical_bn: row.canonical_bn, matched_alias: alias, score: 0.95,
-      normalized_query: query.toLowerCase(), default_specialty_id: row.default_specialty_id,
-      default_specialty_name: names.get(row.default_specialty_id) || null,
-    }] : [];
-  });
-  return [...matches, ...fallback];
+  const dictionaryLookup = async (): Promise<ClinicalConceptMatch[]> => {
+    if (!known.length) return [];
+    // Only the non-patient clinical reference dictionary is read here.
+    const { data, error } = await stateDb.from("symptom_concepts")
+      .select("id,code,canonical_name,canonical_bn,default_specialty_id")
+      .eq("active", true).in("code", known.map(item => item.code));
+    if (error || !data) return [];
+    const specialtyIds = [...new Set(data.map(row => row.default_specialty_id).filter(Boolean))];
+    const specialties = specialtyIds.length
+      ? await stateDb.from("specialties").select("id,name").in("id", specialtyIds)
+      : { data: [] };
+    const names = new Map((specialties.data || []).map(row => [row.id, row.name]));
+    return known.flatMap(item => {
+      const row = data.find(entry => entry.code === item.code);
+      return row ? [{
+        concept_id: row.id, code: row.code, canonical_name: row.canonical_name,
+        canonical_bn: row.canonical_bn, matched_alias: item.alias, score: 0.95,
+        normalized_query: query.toLowerCase(), default_specialty_id: row.default_specialty_id,
+        default_specialty_name: names.get(row.default_specialty_id) || null,
+      }] : [];
+    });
+  };
+  // A bounded RPC supplements the direct lookup with less common concepts.
+  const [direct, rpc] = await Promise.all([
+    dictionaryLookup(),
+    db.rpc("match_symptom_concepts", { query_text: query })
+      .abortSignal(AbortSignal.timeout(1800)),
+  ]);
+  const additional = rpc.error ? [] : (rpc.data || []) as ClinicalConceptMatch[];
+  return [...direct, ...additional.filter(item => !direct.some(match => match.code === item.code))];
 }
 
 async function resolveDoctorTriage(
@@ -565,7 +566,7 @@ async function resolveDoctorTriage(
 ): Promise<DoctorTriage> {
   const { data, error } = await db.rpc("resolve_doctor_triage_multi", {
     query_text: query.slice(-500),
-  });
+  }).abortSignal(AbortSignal.timeout(2200));
 
   if (error) {
     console.error("Doctor triage resolver unavailable", error.message);
