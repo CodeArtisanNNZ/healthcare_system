@@ -20,7 +20,12 @@ export default async function AdminAppointments({ searchParams }: { searchParams
   await requireUser("admin");
   const db = await supabase();
   const { status, page, offset } = queueFilters(await searchParams);
-  let requestsQuery = requestPage,
+  let requestsQuery = db.from("appointment_requests").select("*,patient:profiles!appointment_requests_patient_id_fkey(full_name,email,phone),appointment_request_candidates(preference_rank,doctor:doctors(id,full_name,location,hospital_name,specialization))", { count: "exact" });
+  if (status === "pending") requestsQuery = requestsQuery.in("status", ["Requested", "Reviewing"]);
+  else if (status !== "all") requestsQuery = requestsQuery.eq("status", status);
+  const requestPage = requestsQuery.order("created_at", { ascending: false }).order("id").range(offset, offset + 19);
+  const [{ data: requests, error, count: total }, { data: doctors, error: doctorError }] = await Promise.all([
+    requestPage,
       db
         .from("doctors")
         .select(
