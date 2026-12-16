@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { healthcareLocations } from "@/lib/locations";
 import type { Row } from "@/lib/entities";
+import { normalizeConversationalText, detectLanguage, recognizeKnownSymptoms } from "@/lib/symptom-language";
 import {
   answerEvidence,
   chooseNextQuestion,
@@ -252,66 +253,6 @@ function normalize(value: string) {
     .replace(/\s+/g, " ")
     .trim();
 }
-
-function normalizeConversationalText(value: string) {
-  return value
-    .replace(/(?<=[a-zA-Z])9(?=[a-zA-Z])/g, "o")
-    .replace(/(?<=[a-zA-Z])0(?=[a-zA-Z])/g, "o")
-    .replace(/\bdoc\b/gi, "doctor")
-    .replace(/\bsymtom\b/gi, "symptom")
-    .replace(/\bsymtoms\b/gi, "symptoms")
-    .normalize("NFC")
-    .replace(/[\u200B-\u200D\uFEFF]/g, "")
-    .replace(/[’‘]/g, "'")
-    .replace(/[০-৯]/g, (digit) => String("০১২৩৪৫৬৭৮৯".indexOf(digit)))
-    .replace(/\b(?:matha\s*(?:beta|byatha|batha|bethaa)|mathabetha)\b/gi, "matha betha")
-    .replace(/\b(?:shash\s*(?:koshto|kosto)|shashkoshto|shashkosto|sas\s*kosto)\b/gi, "shash kosto")
-    .replace(/\b(?:matha\s*(?:ghurtese|ghurtesey|ghurche|ghuray)|mathaghora)\b/gi, "matha ghora")
-    .replace(/\b(?:gola\s*(?:beta|byatha|batha)|golabetha)\b/gi, "gola betha")
-    .replace(/\b(?:buk\s*(?:byatha|batha)|bukbetha)\b/gi, "buk betha")
-    .replace(/\b(?:pet\s*(?:byatha|batha)|petbetha)\b/gi, "pet betha")
-    .replace(/\b(?:head\s*ache|headach|hedache)\b/gi, "headache")
-    .replace(/\b(?:dizzyness|dizzy spell)\b/gi, "dizziness")
-    .replace(/\b(?:sorethroat|sore\s*throt)\b/gi, "sore throat")
-    .replace(/\b(?:feaver|fevr)\b/gi, "fever")
-    .replace(/\bpet\s*beta\b/gi, "pet betha")
-    .replace(/\bbuk\s*beta\b/gi, "buk betha")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function detectLanguage(value: string): ConversationLanguage {
-  if (/[\u0980-\u09FF]/.test(value)) return "bn";
-
-  const q = normalize(value);
-  const banglishSignals = [
-    "amar",
-    "ami",
-    "amr",
-    "ki korbo",
-    "ki kora uchit",
-    "kon doctor",
-    "doctor dekhabo",
-    "betha",
-    "jor",
-    "kashi",
-    "bomi",
-    "matha",
-    "pet",
-    "buk",
-    "chokh",
-    "ghum",
-    "somossa",
-    "somossha",
-    "hocche",
-    "hoitese",
-    "lagche",
-    "dhore",
-  ];
-
-  return banglishSignals.some((item) => (` ${q} `).includes(` ${item} `)) ? "banglish" : "en";
-}
-
 
 function shouldCarryRecentSymptomHistory(value: string) {
   const q = normalizeConversationalText(value).toLowerCase().trim();
@@ -579,6 +520,43 @@ async function emergencyResources(
     ambulances: dedupe(ambulances).slice(0, 4),
     matchedArea,
   };
+}
+
+async function matchClinicalConcepts(
+  db: Awaited<ReturnType<typeof supabase>>,
+  stateDb: ReturnType<typeof adminClient>,
+  query: string,
+): Promise<ClinicalConceptMatch[]> {
+  const known = recognizeKnownSymptoms(query);
+  const result = await db.rpc("match_symptom_concepts", { query_text: query });
+  let matches = (result.data || []) as ClinicalConceptMatch[];
+  if (result.error || !matches.length) {
+    // Server-only fallback reads the clinical dictionary, not patient records.
+    const retry = await stateDb.rpc("match_symptom_concepts", { query_text: query });
+    if (!retry.error) matches = (retry.data || []) as ClinicalConceptMatch[];
+    else console.error("Clinical dictionary lookup failed", retry.error.message);
+  }
+  const missing = known.filter(item => !matches.some(match => match.code === item.code));
+  if (!missing.length) return matches;
+  const { data, error } = await stateDb.from("symptom_concepts")
+    .select("id,code,canonical_name,canonical_bn,default_specialty_id")
+    .eq("active", true).in("code", missing.map(item => item.code));
+  if (error || !data) return matches;
+  const specialtyIds = [...new Set(data.map(row => row.default_specialty_id).filter(Boolean))];
+  const specialties = specialtyIds.length
+    ? await stateDb.from("specialties").select("id,name").in("id", specialtyIds)
+    : { data: [] };
+  const names = new Map((specialties.data || []).map(row => [row.id, row.name]));
+  const fallback = data.flatMap(row => {
+    const alias = missing.find(item => item.code === row.code)?.alias;
+    return alias ? [{
+      concept_id: row.id, code: row.code, canonical_name: row.canonical_name,
+      canonical_bn: row.canonical_bn, matched_alias: alias, score: 0.95,
+      normalized_query: query.toLowerCase(), default_specialty_id: row.default_specialty_id,
+      default_specialty_name: names.get(row.default_specialty_id) || null,
+    }] : [];
+  });
+  return [...matches, ...fallback];
 }
 
 async function resolveDoctorTriage(
@@ -938,9 +916,7 @@ export async function POST(request: NextRequest) {
       const [activeEpisodeResult, fastConceptResult, fastTriageResult] =
         await Promise.all([
           activeEpisodeLookup,
-          db.rpc("match_symptom_concepts", {
-            query_text: normalizedCurrent,
-          }),
+          matchClinicalConcepts(db, stateDb, normalizedCurrent),
           resolveDoctorTriage(db, normalizedCurrent),
         ]);
 
@@ -954,15 +930,7 @@ export async function POST(request: NextRequest) {
           (activeEpisodeResult.data as ClinicalEpisodeRow | null) || null;
       }
 
-      if (!fastConceptResult.error) {
-        fastConceptMatches =
-          (fastConceptResult.data || []) as ClinicalConceptMatch[];
-      } else {
-        console.error(
-          "Fast clinical concept probe failed",
-          fastConceptResult.error.message,
-        );
-      }
+      fastConceptMatches = fastConceptResult;
 
       fastTriage = fastTriageResult;
 
@@ -1032,8 +1000,8 @@ export async function POST(request: NextRequest) {
       : null;
     const llmFacts = validatedLlmFacts(originalQuery, llmExtraction);
     const llmUsed = Boolean(llmExtraction);
-    const language: ConversationLanguage =
-      llmExtraction?.language || detectLanguage(originalQuery);
+    const detectedLanguage = detectLanguage(originalQuery);
+    const language: ConversationLanguage = detectedLanguage !== "en" ? detectedLanguage : llmExtraction?.language || detectedLanguage;
     const currentClinicalQuery = [
       normalizedCurrent,
       llmFacts.canonicalQuery,
@@ -1059,21 +1027,11 @@ export async function POST(request: NextRequest) {
     if (requestedCategory === "doctor") {
       if (llmUsed) {
         const [conceptResult, triageResult] = await Promise.all([
-          db.rpc("match_symptom_concepts", {
-            query_text: currentClinicalQuery,
-          }),
+          matchClinicalConcepts(db, stateDb, currentClinicalQuery),
           resolveDoctorTriage(db, currentClinicalQuery),
         ]);
 
-        if (!conceptResult.error) {
-          currentConceptMatches =
-            (conceptResult.data || []) as ClinicalConceptMatch[];
-        } else {
-          console.error(
-            "Clinical concept matcher unavailable",
-            conceptResult.error.message,
-          );
-        }
+        currentConceptMatches = conceptResult;
 
         currentTriage = triageResult;
       } else {
@@ -1269,16 +1227,8 @@ export async function POST(request: NextRequest) {
       if (canReuseFastClinicalLookup) {
         conceptMatches = currentConceptMatches;
       } else {
-        const episodeConceptResult = await db.rpc("match_symptom_concepts", {
-          query_text: episodeContext,
-        });
+        conceptMatches = await matchClinicalConcepts(db, stateDb, episodeContext);
 
-        if (!episodeConceptResult.error) {
-          conceptMatches =
-            (episodeConceptResult.data || []) as ClinicalConceptMatch[];
-        } else {
-          conceptMatches = currentConceptMatches;
-        }
       }
 
       const episodeMentions = classifyConceptMatches(
@@ -1433,7 +1383,7 @@ export async function POST(request: NextRequest) {
         episode.primary_concept_id || primaryConcept?.concept_id || null;
 
       if (primaryConceptId) {
-        const questionResult = await db
+        const questionResult = await stateDb
           .from("symptom_followup_questions")
           .select(
             "id,concept_id,attribute_key,question_en,question_bn,question_banglish,answer_type,options,priority,required",
