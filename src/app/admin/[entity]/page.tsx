@@ -136,7 +136,7 @@ export default async function AdminEntity({
           ))}
         </div>
         {!users?.length && <Empty />}
-        <Pager q={q} page={page} hasNext={users?.length === 24} />
+        <Pager q={q} page={page} hasNext={users?.length === 24} filters={{ role: String(filters.role || ""), status: String(filters.status || "") }} />
       </>
     );
   }
@@ -278,7 +278,9 @@ export default async function AdminEntity({
       doctorQuery = doctorQuery.eq("specialty_id", doctorFilters.specialty);
     }
 
-    if (["Verified", "Needs review", "Unverified"].includes(doctorFilters.verification)) {
+    if (doctorFilters.verification === "pending") {
+      doctorQuery = doctorQuery.in("verification_status", ["Needs review", "Unverified"]);
+    } else if (["Verified", "Needs review", "Unverified"].includes(doctorFilters.verification)) {
       doctorQuery = doctorQuery.eq("verification_status", doctorFilters.verification);
     }
 
@@ -378,7 +380,7 @@ export default async function AdminEntity({
   return (
     <>
       <Heading title={entity.title}>{entity.description}</Heading>
-      <details className="card editor" open={!!edit}>
+      <details id="record-editor" className="card editor" open={!!edit || filters.add === "1"}>
         <summary>
           {edit ? "Edit " + entity.singular : "Add " + entity.singular}
         </summary>
@@ -472,6 +474,7 @@ export default async function AdminEntity({
                 Verification
                 <select name="verification" defaultValue={doctorFilters.verification}>
                   <option value="">All verification states</option>
+                  <option value="pending">Needs verification</option>
                   <option value="Verified">Verified</option>
                   <option value="Needs review">Needs review</option>
                   <option value="Unverified">Unverified</option>
@@ -549,6 +552,7 @@ export default async function AdminEntity({
                     "—";
                   const currentParams = new URLSearchParams();
                   if (q) currentParams.set("q", q);
+                  if (page > 1) currentParams.set("page", String(page));
                   for (const [name, value] of Object.entries(doctorFilters)) {
                     if (value && !(name === "sort" && value === "name")) {
                       currentParams.set(name, value);
@@ -584,7 +588,7 @@ export default async function AdminEntity({
                         <div className="actions">
                           <Link
                             className="button secondary"
-                            href={`/admin/doctors?${currentParams.toString()}`}
+                            href={`/admin/doctors?${currentParams.toString()}#record-editor`}
                           >
                             Edit
                           </Link>
