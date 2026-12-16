@@ -28,7 +28,7 @@ export default async function Admin() {
   const tasks = [
     { label: "Appointment requests", description: "Requested or under review", href: "/admin/appointments?status=pending", count: appointments.error ? null : appointments.count },
     { label: "Caregiver requests", description: "Waiting for a match or review", href: "/admin/caregiver-requests?status=pending", count: caregivers.error ? null : caregivers.count },
-    { label: "Doctor verification", description: "Profiles requiring verification", href: "/admin/doctors?verification=Needs+review", count: verification.error ? null : verification.count },
+    { label: "Doctor verification", description: "Profiles requiring verification", href: "/admin/doctors?verification=pending", count: verification.error ? null : verification.count },
   ];
   return (
     <div className={styles.dashboard}>
