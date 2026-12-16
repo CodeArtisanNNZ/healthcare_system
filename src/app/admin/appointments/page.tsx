@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { queueFilters, QueueToolbar, QueuePager } from "@/components/admin/queue-toolbar";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { Heading, Empty } from "@/components/ui";
@@ -15,18 +16,11 @@ function money(value: unknown) {
   return `৳${value}`;
 }
 
-export default async function AdminAppointments() {
+export default async function AdminAppointments({ searchParams }: { searchParams: Promise<{ status?: string | string[]; page?: string | string[] }> }) {
   await requireUser("admin");
   const db = await supabase();
-
-  const [{ data: requests, error }, { data: doctors, error: doctorError }] =
-    await Promise.all([
-      db
-        .from("appointment_requests")
-        .select(
-          "*,patient:profiles!appointment_requests_patient_id_fkey(full_name,email,phone),appointment_request_candidates(preference_rank,doctor:doctors(id,full_name,location,hospital_name,specialization))",
-        )
-        .order("created_at", { ascending: false }),
+  const { status, page, offset } = queueFilters(await searchParams);
+  let requestsQuery = requestPage,
       db
         .from("doctors")
         .select(
@@ -131,6 +125,7 @@ export default async function AdminAppointments() {
         appointment.
       </Heading>
 
+      <QueueToolbar path="/admin/appointments" status={status} page={page} total={total} />
       <div className="stack">
         {requests?.map((request) => {
           const localDoctors =
@@ -170,7 +165,7 @@ export default async function AdminAppointments() {
             <details
               className="card"
               key={request.id}
-              open={request.status === "Requested"}
+
             >
               <summary>
                 <strong>
@@ -561,7 +556,8 @@ export default async function AdminAppointments() {
         })}
       </div>
 
-      {!requests?.length && <Empty />}
+      {!requests?.length && <Empty>No requests match this status.</Empty>}
+      <QueuePager path="/admin/appointments" status={status} page={page} total={total} rows={requests?.length || 0} />
     </>
   );
 }
