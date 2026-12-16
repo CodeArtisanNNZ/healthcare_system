@@ -310,7 +310,7 @@ function shouldUseClinicalLlmFastPath({
 }
 
 function hasEmergencySignals(value: string) {
-  const q = normalizeConversationalText(value);
+  const q = value.normalize("NFC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim();
 
   return [
     // Breathing / choking / severe allergic reaction
@@ -1454,6 +1454,7 @@ export async function POST(request: NextRequest) {
 
       urgent =
         hasEmergencySignals([safetyText, llmSafetyText].filter(Boolean).join(" ")) ||
+        (!hasAbsentSymptoms && hasEmergencySignals(originalQuery)) ||
         Boolean(safetyTriage?.urgent);
 
       if (
