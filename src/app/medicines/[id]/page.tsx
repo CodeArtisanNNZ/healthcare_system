@@ -23,7 +23,7 @@ export default async function Medicine({
     .eq("id", id)
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
   if (!medicine) notFound();
 
   const { data: offers, error: offerError } = await db

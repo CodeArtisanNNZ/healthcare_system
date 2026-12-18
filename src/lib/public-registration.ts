@@ -52,7 +52,7 @@ export async function createPatientAccount(
   );
 
   if (quotaError) {
-    console.error("Signup quota check failed", quotaError.message);
+    console.error("Signup quota check failed");
     throw new Error("Registration is temporarily unavailable. Please try again.");
   }
 
@@ -78,8 +78,8 @@ export async function createPatientAccount(
       return { status: "exists" };
     }
 
-    console.error("Patient account creation failed", error.message);
-    throw new Error(error.message);
+    console.error("Patient account creation failed");
+    throw new Error("Registration is temporarily unavailable.");
   }
 
   if (!data.user) {
@@ -93,10 +93,7 @@ export async function createPatientAccount(
   });
 
   if (signInError) {
-    console.error(
-      "Account created but automatic sign-in failed",
-      signInError.message,
-    );
+    console.error("Account created but automatic sign-in failed");
     return { status: "created" };
   }
 

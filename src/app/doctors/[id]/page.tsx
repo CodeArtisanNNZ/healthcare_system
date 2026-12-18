@@ -23,7 +23,7 @@ export default async function DoctorProfile({
     .eq("status", "Active")
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
   if (!doctor) notFound();
 
   let specialty = doctor.specialization || "Doctor";

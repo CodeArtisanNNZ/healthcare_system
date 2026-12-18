@@ -46,7 +46,7 @@ export default async function AdminPatientChats() {
     .order("created_at", { ascending: false })
     .limit(1500);
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
 
   const rows = ((data || []) as ChatRow[]).filter(
     (row) => patientFrom(row)?.role === "patient",

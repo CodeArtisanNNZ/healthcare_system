@@ -72,50 +72,6 @@ where not exists (
   where lower(trim(c.full_name)) = lower(trim(p.full_name))
 );
 
-with contacts(full_name, phone, email, internal_notes) as (
-  values
-  ('ACRO Medical Limited','01315635325 / 09666740074',null,'Public booking/contact lines from ACRO Medical official website, checked 2026-09-19. Provider identity/source checked; verify the assigned individual caregiver credentials and current availability before confirmation.'),
-  ('Patient Care Home BD','01315092095 / 01739508350','caregiveragencybd@gmail.com','Public booking contacts from official website, checked 2026-09-19. Confirm current staffing, pricing and worker credentials before assignment.'),
-  ('Nursing Home Care Service','01712639669','nursinghomecareservice.com@gmail.com','Public booking contacts from official website, checked 2026-09-19. Verify the assigned nurse/caregiver and current availability before confirmation.'),
-  ('Safwan Home Care','01711759612 / 01711759613','info@safwanhomecare.com','Public booking contacts from official website, checked 2026-09-19. Background-check claims are provider statements; verify worker credentials independently before assignment.'),
-  ('Maisha Care','01315092095 / 01718930914','info@maishacare.com','Public booking contacts from official website, checked 2026-09-19. Confirm assigned worker identity and current service area before assignment.'),
-  ('Saleha Care','01947911345','salehacare24@gmail.com','Public booking contacts from official website, checked 2026-09-19. Confirm current pricing, shift and individual caregiver credentials before assignment.'),
-  ('Universal Services BD','01750536605','info@universalservices.com','Public booking contacts from official website, checked 2026-09-19. Confirm individual caregiver/nurse credentials before assignment.'),
-  ('Caregiver Connection Ltd.','01750907182',null,'Public business contact from current local-business listing checked 2026-09-19. Service details are directory-level only; confirm exact caregiver scope and credentials before assignment.'),
-  ('Home Care Service Bangladesh Ltd','01321081941',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm current caregiver services and worker credentials before assignment.'),
-  ('Health Asia Ltd','01829282228',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm exact caregiver service and credentials before assignment.'),
-  ('Farhan Caregiver & Medical Equipment Home Service','01680055030',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm exact staffing and individual worker credentials before assignment.'),
-  ('Patient Home Care','01716157621',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm caregiver availability and worker credentials before assignment.'),
-  ('Home Patient Care BD','01568400418',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm exact service scope and worker credentials before assignment.'),
-  ('Patient Care BD','01517112167',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm whether a trained caregiver is available for the requested case before assignment.'),
-  ('My Nursing Services - Patient Care & Caregiver Services','01712676055',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm exact shift, fees and individual caregiver credentials before assignment.'),
-  ('Patient Home Service','01926105715',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm trained caregiver availability and credentials before assignment.'),
-  ('Homepital - Doctor Home Visit Dhaka','01704525408',null,'Public business contact from current local-business listing checked 2026-09-19. Home-help category is listed, but confirm caregiver availability specifically before assignment.'),
-  ('Caregiver Home Services','01729775689',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm exact care scope, fees and caregiver credentials before assignment.'),
-  ('Sheba Lagbe','01335065187',null,'Public business contact from current local-business listing checked 2026-09-19. Confirm caregiver availability and worker credentials before assignment.'),
-  ('Teresa Healthcare Services','01711458600',null,'Public hotline from official website, checked 2026-09-19. Confirm individual attendant/nurse credentials and availability before assignment.'),
-  ('Well-Being Health Care','01701055655','services@wellbeingbd.com','Public contacts from official website, checked 2026-09-19. Confirm current worker credentials and availability before assignment.'),
-  ('eSastho','01994032367','info@esastho.com','Official site checked 2026-09-19 lists Nurse Home Services. Confirm whether the requested case needs a nurse versus non-clinical caregiver before assignment.'),
-  ('Seba Nursing Home Care Ltd.','01710296622','sebanhcbd44@gmail.com','Public contacts from provider website, checked 2026-09-19. Confirm current operation, staffing and individual caregiver credentials before assignment.'),
-  ('Hospice Bangladesh','09606788889','care@hospicebangladesh.com','Official site checked 2026-09-19 states DGHS registration and home-based nurse/caregiver services. Confirm the specific worker and care plan before assignment.'),
-  ('HealthCo','01708122391','info@healthco.care','Public contact from official website, checked 2026-09-19. Confirm whether the requested case needs skilled nursing or non-clinical caregiver support before assignment.')
-)
-insert into public.caregiver_private_contacts (
-  caregiver_id, phone, email, internal_notes, updated_at
-)
-select
-  c.id,
-  x.phone,
-  x.email,
-  x.internal_notes,
-  now()
-from contacts x
-join public.caregivers c
-  on lower(trim(c.full_name)) = lower(trim(x.full_name))
-on conflict (caregiver_id) do update
-set phone = excluded.phone,
-    email = coalesce(excluded.email, public.caregiver_private_contacts.email),
-    internal_notes = excluded.internal_notes,
-    updated_at = now();
+-- Admin-only booking contacts are provisioned separately through the private import process.
 
 commit;

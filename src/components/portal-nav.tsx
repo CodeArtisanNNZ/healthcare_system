@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { entities } from "@/lib/entities";
+import { entities } from "@/models/entities";
 
 export function PortalNav({ admin = false }: { admin?: boolean }) {
   const links = admin

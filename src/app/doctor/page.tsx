@@ -1,7 +1,7 @@
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { Heading, DirectoryCard, Empty } from "@/components/ui";
-import type { Row } from "@/lib/entities";
+import type { Row } from "@/models/entities";
 export default async function Doctor() {
   const user = await requireUser("doctor");
   const db = await supabase();
@@ -10,7 +10,7 @@ export default async function Doctor() {
     .select("*")
     .eq("user_id", user.id)
     .maybeSingle();
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
   return (
     <div className="container section">
       <Heading eyebrow="DOCTOR PORTAL" title={`Welcome, ${user.full_name}.`}>

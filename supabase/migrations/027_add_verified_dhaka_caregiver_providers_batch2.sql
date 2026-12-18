@@ -4,7 +4,7 @@ begin;
 with new_providers (
   full_name, provider_address, location, service_areas, care_type, patient_types,
   services, shift_types, availability, supplied_genders, fee_per_day,
-  qualification, source_or_agency, verification_status, verified_on, phone, email
+  qualification, source_or_agency, verification_status, verified_on
 ) as (
   values
   (
@@ -22,9 +22,7 @@ with new_providers (
     'Home healthcare organization',
     'Official website checked 2026-09-19: https://waada.care/',
     'Verified',
-    '2026-09-19'::date,
-    '+8801928484828',
-    'info@waada.care'
+    '2026-09-19'::date
   ),
   (
     'BD Home Care',
@@ -41,9 +39,7 @@ with new_providers (
     'Caregiver and home-care agency',
     'Official website checked 2026-09-19: https://bdhomecare.com/',
     'Verified',
-    '2026-09-19'::date,
-    '01779076677 / 01611977881',
-    'mail@bdhomecare.com'
+    '2026-09-19'::date
   ),
   (
     'Care Excellence',
@@ -60,9 +56,7 @@ with new_providers (
     'Home care service',
     'Official website checked 2026-09-19: https://care-excellence.com/services/elderly-care',
     'Verified',
-    '2026-09-19'::date,
-    '+8801339929496 / +8801332859355',
-    'info@care-excellence.com'
+    '2026-09-19'::date
   ),
   (
     'Alok Service',
@@ -79,9 +73,7 @@ with new_providers (
     'Home care and nursing service',
     'Official website checked 2026-09-19: https://alokservice.com/services/nursing/',
     'Verified',
-    '2026-09-19'::date,
-    '+8801601701865',
-    'info@alokservice.com'
+    '2026-09-19'::date
   ),
   (
     'Health Home Care Services BD',
@@ -98,9 +90,7 @@ with new_providers (
     'Home healthcare service organization',
     'Official website checked 2026-09-19: https://healthhomecareservicesbd.com/',
     'Verified',
-    '2026-09-19'::date,
-    '01930355045 / 01304457650',
-    'healthhomecareservices18@gmail.com'
+    '2026-09-19'::date
   ),
   (
     'Dhaka Home Care BD',
@@ -117,13 +107,10 @@ with new_providers (
     'Nursing and home-care agency',
     'Official website checked 2026-09-19: https://dhakahomecarebd.com/',
     'Verified',
-    '2026-09-19'::date,
-    '+8801766149264 / +8801601112245',
-    'info@dhakahomecare.com.bd'
+    '2026-09-19'::date
   )
-),
-ins as (
-  insert into public.caregivers (
+)
+insert into public.caregivers (
     full_name, provider_type, provider_address, location, service_areas, care_type,
     patient_types, services, shift_types, availability, supplied_genders,
     fee_per_day, qualification, source_or_agency, verification_status,
@@ -138,17 +125,8 @@ ins as (
   where not exists (
     select 1 from public.caregivers c
     where lower(trim(c.full_name)) = lower(trim(n.full_name))
-  )
-  returning id, full_name
-)
-insert into public.caregiver_private_contacts (caregiver_id, phone, email, updated_at, internal_notes)
-select c.id, n.phone, n.email, now(), 'Booking contact from official provider website; checked 2026-09-19.'
-from new_providers n
-join public.caregivers c on lower(trim(c.full_name)) = lower(trim(n.full_name))
-on conflict (caregiver_id) do update
-set phone = excluded.phone,
-    email = excluded.email,
-    updated_at = now(),
-    internal_notes = excluded.internal_notes;
+  );
+
+-- Admin-only booking contacts are provisioned separately through the private import process.
 
 commit;

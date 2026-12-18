@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { directory, queryParams, type Params } from "@/lib/data";
+import { directory, queryParams, type Params } from "@/models/directory";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
 
 export default async function LabTestsPage({

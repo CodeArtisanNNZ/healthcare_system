@@ -82,9 +82,9 @@ function conceptPolarity(normalizedQuery: string, alias: string) {
   const a = clean(alias);
   if (!q || !a) return "uncertain" as const;
 
-  const clauses = q
-    .split(/(?:\\b(?:but|however|kintu|tobe|and|also|ar)\\b|কিন্তু|তবে|আর|,|;)/i)
-    .map((item) => item.trim())
+  const clauses = normalizedQuery.toLowerCase()
+    .split(/(?:\b(?:but|however|kintu|tobe|and|also|ar)\b|(?:^|\s)(?:কিন্তু|তবে|আর|এবং)(?=\s|$)|[,;।.!?])/i)
+    .map((item) => clean(item))
     .filter(Boolean);
   const scope =
     clauses.find((item) => item.includes(a)) ||
@@ -321,28 +321,9 @@ export function redFlagAnswerIsPositive(answer: string) {
 export function conversationalFollowUpReply(
   question: FollowUpQuestion,
   language: ConversationLanguage,
-  evidence: ClinicalEvidence[],
+  _evidence: ClinicalEvidence[],
 ) {
-  const askedSomethingAlready = evidence.some(
-    (item) => item.source === "follow-up" || item.polarity === "answer",
-  );
-  const q = questionText(question, language);
-
-  if (language === "bn") {
-    return askedSomethingAlready
-      ? `বুঝলাম। আর একটি বিষয় জানতে চাই—${q}`
-      : `বুঝলাম। কোথায় দেখানো উচিত বলার আগে একটি গুরুত্বপূর্ণ বিষয় জানতে চাই—${q}`;
-  }
-
-  if (language === "banglish") {
-    return askedSomethingAlready
-      ? `Bujhlam. Aro ekta jinis jante chai—${q}`
-      : `Bujhlam. Kothay dekhano uchit bolar age ekta important jinis jante chai—${q}`;
-  }
-
-  return askedSomethingAlready
-    ? `Got it. One more thing I want to understand: ${q}`
-    : `Got it. Before I suggest where to go, I want to check one important thing: ${q}`;
+  return questionText(question, language);
 }
 
 export function redFlagNotice(

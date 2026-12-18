@@ -36,7 +36,7 @@ export default async function PatientCaregiverRequests() {
     .eq("patient_id", user.id)
     .order("created_at", { ascending: false });
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
 
   return (
     <>

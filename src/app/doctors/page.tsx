@@ -1,4 +1,4 @@
-import { directory, lookups, queryParams, type Params } from "@/lib/data";
+import { directory, lookups, queryParams, type Params } from "@/models/directory";
 import { healthcareLocations } from "@/lib/locations";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
 
@@ -20,7 +20,7 @@ export default async function DoctorsPage({
   return (
     <div className="container section">
       <Heading title="Doctors" eyebrow="HEALTHCARE DIRECTORY">
-        Search by doctor name, specialty, symptom or Dhaka area. Exact names are ranked first and close spellings are matched automatically.
+        Search by doctor name, specialty or Dhaka area. Sign in for symptom and spelling suggestions.
       </Heading>
 
       <Search

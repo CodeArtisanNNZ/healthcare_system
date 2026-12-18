@@ -26,7 +26,7 @@ export default async function AppointmentRequest({
         .maybeSingle()
     : { data: null, error: null };
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
 
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
