@@ -1,7 +1,21 @@
-# Healthcare Central — Next.js + Supabase
+# Healthcare Central Bangladesh | AppQuest 2.0
 
-Converted from the supplied `healthcare_system(5).zip` PHP/MySQL application.
+**Aware Minds · Community & Industry**
 
+Patients can browse care options, request services and manage their own records. This branch adds an AppLink membership check for new requests and uploads. A request still needs provider confirmation. Existing documents remain accessible after cancellation.
+
+## Review the integration
+
+Run `node scripts/check-applink.mjs` with Node 24 from the repository root. No credentials or package installation are required for this check. It runs the server actions and provider client with synthetic authentication, database and HTTP responses. It never contacts the operator. This checks application logic only. Live provisioning, Next.js rendering and database policies require separate staging tests.
+
+1. [Membership screen](src/app/membership/page.tsx) displays the recurring tariff and collects explicit consent.
+2. [Server actions](src/app/membership/actions.ts) request and verify an OTP, refresh status and handle cancellation.
+3. [Provider client](src/lib/applink.ts) checks for a matching subscriber and REGISTERED status. Provider errors deny access.
+4. [Migration 037](supabase/migrations/037_applink_membership.sql) restricts writes. Read the [staging instructions](docs/applink-membership.md) before enabling billing.
+
+The public site runs separately from this review branch. Operator approval and a live transaction remain unverified.
+
+## Core platform
 The application uses **Next.js App Router + TypeScript**, **Supabase PostgreSQL**, **Supabase Auth**, **Supabase Storage**, and a **Vercel deployment configuration**. Open this folder in VS Code.
 
 ## What is included
@@ -18,7 +32,6 @@ The application uses **Next.js App Router + TypeScript**, **Supabase PostgreSQL*
 - Private records and avatars; public directory images; short-lived private download URLs.
 - Legacy PHP URL redirects, SQL migration, data-import preparation scripts and automated tests.
 
-**Scope:** this is a reimplementation of the original workflows with shared React components and updated layouts, not a pixel-for-pixel conversion of every old HTML page. The original appointments page was informational, so this version provides doctor discovery and direct contact, not booking. The original doctor dashboard was minimal; this version adds an authenticated view of an administrator-linked doctor listing. It does not add appointment scheduling, clinical record sharing or online payments.
 
 **Existing data:** the uploaded ZIP contained no MySQL database export. No real users, directory records or medical files were invented. The schema is reconstructed from the PHP queries. The old hardcoded medicine prices were demonstration values and are not represented as verified/current prices in the new catalog.
 
