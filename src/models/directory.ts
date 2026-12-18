@@ -158,15 +158,22 @@ export async function lookups(
   const {
     data: { user },
   } = await db.auth.getUser();
-  const source = !user && table === "specialties" ? adminClient() : db;
+
   const rows: Row[] = [];
 
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await source
-      .from(table)
-      .select(table === "specialties" ? "id,name" : "*")
-      .order("name")
-      .range(from, from + 999);
+    const { data, error } =
+      table === "specialties"
+        ? await (user ? db : adminClient())
+            .from("specialties")
+            .select("id,name")
+            .order("name")
+            .range(from, from + 999)
+        : await db
+            .from("medicines")
+            .select("*")
+            .order("name")
+            .range(from, from + 999);
 
     if (error) throw new Error("Directory unavailable.");
     rows.push(...(data as Row[]));
