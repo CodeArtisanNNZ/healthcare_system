@@ -41,8 +41,8 @@ export async function refreshMembership(userId:string):Promise<boolean> {
   const {error:clearError}=await db.from("applink_memberships").update({checked_at:null,status:"UNKNOWN"}).eq("user_id",userId).eq("phase","linked");
   if(clearError) return false;
   const result=await provider("/subscription/getSubscriberChargingInfo",{subscriberIds:[m.subscriber_id]});
-  const entry=Array.isArray(result.destinationResponses)?result.destinationResponses.find((x:Record<string,unknown>)=>x.subscriberId===m.subscriber_id):null;
-  if(result.statusCode!=="S1000" || !entry || entry.statusCode!=="S1000") return false;
+  const entry=Array.isArray(result.destinationResponses)?result.destinationResponses.find((x:Record<string,unknown>)=>x?.subscriberId===m.subscriber_id):null;
+  if(result.statusCode!=="S1000" || !entry || (entry.statusCode !== undefined && entry.statusCode !== "S1000")) return false;
   const status=String(entry.subscriptionStatus||"UNKNOWN");
   const {data,error}=await db.from("applink_memberships").update({status,checked_at:started}).eq("user_id",userId).eq("subscriber_id",m.subscriber_id).eq("phase","linked").select("status").maybeSingle();
   return !error && data?.status==="REGISTERED";
@@ -56,3 +56,4 @@ export function callbackAuthorized(body:Record<string,unknown>) {
   const a=Buffer.from(expected),b=Buffer.from(body.password);
   return a.length===b.length && timingSafeEqual(a,b);
 }
+
