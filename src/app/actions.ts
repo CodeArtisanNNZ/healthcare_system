@@ -602,9 +602,9 @@ export async function reviewAppointment(_: ActionState, form: FormData): Promise
     check(error);
     const { error: eventError } = await db.from("appointment_request_events").insert({ request_id: input.id, actor_id: admin.id, from_status: current!.status, to_status: input.status, note: input.admin_note || null });
     check(eventError);
-    if (confirmed && current!.status !== "Confirmed") {
+    if (input.status === "Confirmed" && current!.status !== "Confirmed") {
       await queueAppointmentSms({ appointmentId: input.id, kind: "appointment_confirmation" }).catch(() => undefined);
-    } else if (!confirmed && input.status !== current!.status) {
+    } else if (input.status !== "Confirmed" && input.status !== current!.status) {
       await queueAppointmentSms({ appointmentId: input.id, kind: "appointment_status_update", targetStatus: input.status }).catch(() => undefined);
     }
     if (confirmed) {

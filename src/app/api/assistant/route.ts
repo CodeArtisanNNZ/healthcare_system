@@ -853,7 +853,7 @@ async function publicSpecialtyHint(message: string): Promise<DoctorTriage> {
   const ids = [...new Set(data.map(row => row.default_specialty_id))].filter(Boolean);
   if (ids.length !== 1 || data.some(row => !row.default_specialty_id)) return emptyTriage;
   const { data: specialty } = await reference.from("specialties").select("id,name")
-    .eq("id", ids[0]).maybeSingle().abortSignal(AbortSignal.timeout(1800));
+    .eq("id", ids[0]).abortSignal(AbortSignal.timeout(1800)).maybeSingle();
   return specialty
     ? { ...emptyTriage, primary_specialty_id: specialty.id, primary_specialty_name: specialty.name }
     : emptyTriage;
