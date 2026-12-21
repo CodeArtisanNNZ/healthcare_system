@@ -1,4 +1,5 @@
-import { requireUser } from "@/lib/auth";
+import { currentUser } from "@/lib/auth";
+import { browsePublicDirectory } from "@/lib/public-directory";
 import { directory, queryParams, type Params } from "@/lib/data";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
 
@@ -7,10 +8,9 @@ export default async function LabTestsPage({
 }: {
   searchParams: Promise<Params>;
 }) {
-  await requireUser("patient");
-
+  const signedIn = (await currentUser())?.status === "Active";
   const { q, location, page } = queryParams(await searchParams);
-  const rows = await directory("lab_tests", q, page, location);
+  const rows = await (signedIn ? directory : browsePublicDirectory)("lab_tests", q, page, location);
 
   return (
     <div className="container section">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/applink/guard";
 import { supabase } from "@/lib/supabase/server";
 import { Empty, Heading } from "@/components/ui";
 
@@ -25,7 +25,7 @@ function shiftLabel(value: string) {
 }
 
 export default async function PatientCaregiverRequests() {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
   const db = await supabase();
 
   const { data: requests, error } = await db

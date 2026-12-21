@@ -1,6 +1,8 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { currentUser } from "@/lib/auth";
+import { checkMembership } from "@/lib/applink/service";
+import { browsePublicDirectory, publicDirectoryKinds } from "@/lib/public-directory";
 import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { healthcareLocations } from "@/lib/locations";
@@ -53,6 +55,7 @@ const requestSchema = z
     category: categorySchema.default("doctor"),
     location: z.string().trim().max(100).default(""),
     conversationId: z.string().uuid().optional(),
+    privateSession: z.boolean().optional().default(false),
     history: z.array(historyItemSchema).max(10).optional().default([]),
   })
   .strict();
@@ -836,6 +839,97 @@ function humanReply({
     : "I could not find a matching result. Try giving me a more specific name, service, or location.";
 }
 
+// Unsubscribed visitors can use the directory and existing deterministic triage.
+// No conversation/history lookup, AI provider, patient-table write, or user
+// identifiers are used by this branch.
+async function publicSpecialtyHint(message: string): Promise<DoctorTriage> {
+  const codes = [...new Set(recognizeKnownSymptoms(message).map(item => item.code))].slice(0, 8);
+  if (!codes.length) return emptyTriage;
+  const reference = adminClient(); // Non-patient reference rows only.
+  const { data, error } = await reference.from("symptom_concepts")
+    .select("default_specialty_id").in("code", codes).eq("active", true)
+    .limit(codes.length).abortSignal(AbortSignal.timeout(1800));
+  if (error || !data?.length) return emptyTriage;
+  const ids = [...new Set(data.map(row => row.default_specialty_id))].filter(Boolean);
+  if (ids.length !== 1 || data.some(row => !row.default_specialty_id)) return emptyTriage;
+  const { data: specialty } = await reference.from("specialties").select("id,name")
+    .eq("id", ids[0]).abortSignal(AbortSignal.timeout(1800)).maybeSingle();
+  return specialty
+    ? { ...emptyTriage, primary_specialty_id: specialty.id, primary_specialty_name: specialty.name }
+    : emptyTriage;
+}
+
+async function publicSearch(
+  db: Awaited<ReturnType<typeof supabase>>,
+  entry: z.infer<typeof requestSchema>,
+  selectedLocation: string,
+) {
+  const language = detectLanguage(entry.message);
+  const normalized = normalizeConversationalText(entry.message);
+  const requestedCategory = entry.category;
+  const symptomSearch = requestedCategory === "doctor";
+  const isUrgentWording = symptomSearch && hasEmergencySignals(entry.message);
+  const triage = symptomSearch && !isUrgentWording ? await publicSpecialtyHint(normalized).catch(() => emptyTriage) : null;
+  const urgent = Boolean(triage?.urgent || isUrgentWording);
+  const category: Category = urgent ? "hospital" : requestedCategory;
+  const needsGuidance = symptomSearch && !urgent && !triage?.primary_specialty_name;
+  const resources = urgent ? await emergencyResources(db, selectedLocation).catch(() => null) : null;
+  const term = triage?.primary_specialty_name || normalized.slice(0, 160);
+  const kind = entityByCategory[category];
+  const rows = resources?.hospitals ?? (urgent || needsGuidance ? [] : publicDirectoryKinds.has(kind)
+    ? await browsePublicDirectory(kind, term, 1, selectedLocation)
+    : await searchDirectory(db, category, term, selectedLocation));
+  const results = rows.slice(0, 6).map((row) => resultFor(category, row));
+  const params = new URLSearchParams();
+  // Never copy a visitor's symptom wording into the directory URL.
+  if (!urgent && triage?.primary_specialty_name) params.set("q", triage.primary_specialty_name);
+  if (selectedLocation && category !== "medicine") params.set("location", selectedLocation);
+  const reply = needsGuidance ? unclearSymptomReply(language) : humanReply({
+    language, requestedCategory, category, urgent, triage, resultCount: results.length,
+    location: selectedLocation, usedNearby: false, matchedArea: "",
+    primaryConceptCode: null, primaryConcept: null,
+  });
+  return NextResponse.json({
+    category, requestedCategory, language, location: selectedLocation, urgent,
+    title: categoryTitle[category], reply, triage, results,
+    clinicalState: { engine: "public-directory", llmUsed: false, needsMoreInfo: needsGuidance },
+    emergencyNumber: urgent ? "999" : null,
+    emergencyHospitals: urgent ? results.slice(0, 4) : [],
+    emergencyAmbulances: resources?.ambulances.map(row => resultFor("ambulance", row)) || [],
+    emergencyMatchedArea: resources?.matchedArea || "",
+    directoryUrl: pathByCategory[category] + (params.size ? "?" + params.toString() : ""),
+    directoryLabel: `View all ${categoryTitle[category].toLowerCase()}`,
+  }, { headers: { "Cache-Control": "private, no-store" } });
+}
+
+async function readAssistantPayload(request: NextRequest): Promise<unknown> {
+  const limit = 16_384;
+  if (Number(request.headers.get("content-length") || 0) > limit) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let value = "";
+  try {
+    for (;;) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      bytes += chunk.value.byteLength;
+      if (bytes > limit) {
+        await reader.cancel();
+        return null;
+      }
+      value += decoder.decode(chunk.value, { stream: true });
+    }
+    value += decoder.decode();
+    return JSON.parse(value) as unknown;
+  } catch {
+    return null;
+  } finally {
+    reader.releaseLock();
+  }
+}
+
 export async function POST(request: NextRequest) {
   const origin = request.headers.get("origin");
 
@@ -846,24 +940,9 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  let publicLookup = true;
   try {
-    const user = await currentUser();
-
-    if (!user) {
-      return NextResponse.json(
-        { error: "Sign in to use Healthcare Central Assistant." },
-        { status: 401 },
-      );
-    }
-
-    if (user.status !== "Active" || !["patient", "admin"].includes(user.role)) {
-      return NextResponse.json(
-        { error: "This account cannot use the Assistant." },
-        { status: 403 },
-      );
-    }
-
-    const parsed = requestSchema.safeParse(await request.json());
+    const parsed = requestSchema.safeParse(await readAssistantPayload(request));
 
     if (!parsed.success) {
       return NextResponse.json(
@@ -882,6 +961,11 @@ export async function POST(request: NextRequest) {
     }
 
     const db = await supabase();
+    const user = parsed.data.privateSession ? null : await currentUser();
+    if (!user || user.status !== "Active" || !(user.role === "admin" || (user.role === "patient" && await checkMembership(user.id)))) {
+      return publicSearch(db, parsed.data, selectedLocation);
+    }
+    publicLookup = false;
     const stateDb = adminClient();
     const originalQuery = parsed.data.message.trim();
     const requestedCategory = parsed.data.category;
@@ -1813,7 +1897,7 @@ export async function POST(request: NextRequest) {
       },
     );
   } catch (error) {
-    console.error("Healthcare Central Assistant error", error);
+    if (!publicLookup) console.error("Healthcare Central Assistant error", error);
 
     return NextResponse.json(
       {

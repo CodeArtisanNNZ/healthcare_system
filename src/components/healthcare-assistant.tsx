@@ -115,8 +115,10 @@ function messageId(prefix: string) {
 
 export function HealthcareAssistant({
   language = "en",
+  privateSession = false,
 }: {
   language?: "en" | "bn";
+  privateSession?: boolean;
 }) {
   const bn = language === "bn";
   const [category, setCategory] = useState<Category>("doctor");
@@ -174,7 +176,8 @@ export function HealthcareAssistant({
           category,
           location,
           conversationId: conversationIdRef.current,
-          history,
+          history: privateSession ? [] : history,
+          privateSession,
         }),
       });
 
@@ -648,7 +651,9 @@ export function HealthcareAssistant({
       </form>
 
       <p className={styles.disclaimer}>
-        {bn
+        {privateSession
+          ? (bn ? "এই অনুসন্ধান আপনার অ্যাকাউন্টে সংরক্ষণ করা হয় না। এটি রোগ নির্ণয় নয়। জরুরি উপসর্গে জরুরি সেবা নিন।" : "This search is not saved to your account. It helps find care, not diagnose conditions. For urgent symptoms, seek emergency care.")
+          : bn
           ? "Healthcare Central উপসর্গ থেকে উপযুক্ত সেবার ধরন খুঁজতে সাহায্য করে। এটি রোগ নির্ণয় করে না এবং চিকিৎসকের বিকল্প নয়। জরুরি লক্ষণ হলে সরাসরি জরুরি চিকিৎসা নিন। AI language understanding চালু থাকলে আপনার লেখা বোঝার জন্য বার্তার একটি সীমিত অংশ configured AI provider-এর মাধ্যমে server-side process হতে পারে। আপনার chat account-এর সাথে সংরক্ষিত হয় এবং support-এর প্রয়োজনে Healthcare Central administrator দেখতে পারেন।"
           : "Healthcare Central helps route symptoms to an appropriate type of care. It does not diagnose conditions or replace a clinician. Seek emergency care for urgent symptoms. When AI language understanding is enabled, a limited portion of your message may be processed server-side by the configured AI provider to understand your wording. Your chat is saved to your account and may be reviewed by Healthcare Central administrators for support."}
       </p>

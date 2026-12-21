@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
+import { checkMembership } from "@/lib/applink/service";
 import { redirect } from "next/navigation";
 import { getLanguage } from "@/lib/language";
 import { HealthcareAssistant } from "@/components/healthcare-assistant";
@@ -73,7 +74,8 @@ export default async function Patient({
 
   const language = await getLanguage(searchParams);
   const bn = language === "bn";
-  const avatar = await fileUrl("avatars", user.avatar_path);
+  const subscribed = user.role === "admin" || await checkMembership(user.id);
+  const avatar = subscribed ? await fileUrl("avatars", user.avatar_path) : null;
 
   const navItems = [
     {
@@ -105,6 +107,16 @@ export default async function Patient({
     {
       href: "/patient/reports",
       label: bn ? "ল্যাব রিপোর্ট" : "Lab reports",
+      icon: "file" as const,
+    },
+    {
+      href: "/membership",
+      label: bn ? "সাবস্ক্রিপশন" : "Membership",
+      icon: "profile" as const,
+    },
+    {
+      href: "/patient/lab-bookings",
+      label: bn ? "ল্যাব বুকিং" : "Lab bookings",
       icon: "file" as const,
     },
     {
@@ -182,7 +194,7 @@ export default async function Patient({
           </header>
 
           <div className={styles.assistantWrap}>
-            <HealthcareAssistant language={language} />
+            <HealthcareAssistant language={language} privateSession={!subscribed} />
           </div>
         </main>
       </div>

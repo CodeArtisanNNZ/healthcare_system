@@ -5,9 +5,9 @@ import { useState } from "react";
 import styles from "./admin-shell.module.css";
 
 const groups = [
-  { title: "Workspace", links: [["/admin", "Overview", "▦"], ["/admin/appointments", "Appointments", "▤"], ["/admin/caregiver-requests", "Care requests", "♡"], ["/admin/chats", "Patient chats", "▢"]] },
+  { title: "Workspace", links: [["/admin", "Overview", "▦"], ["/admin/appointments", "Appointments", "▤"], ["/admin/caregiver-requests", "Care requests", "♡"], ["/admin/chats", "Patient chats", "▢"], ["/admin/lab-bookings", "Lab bookings", "◉"]] },
   { title: "Healthcare directory", links: [["/admin/doctors", "Doctors", "✚"], ["/admin/hospitals", "Hospitals", "▥"], ["/admin/caregivers", "Caregivers", "♡"], ["/admin/ambulances", "Ambulances", "✚"], ["/admin/lab_tests", "Lab tests", "◉"], ["/admin/medicines", "Medicines", "◈"], ["/admin/medicine_offers", "Medicine offers", "◇"]] },
-  { title: "Administration", links: [["/admin/users", "User accounts", "◎"], ["/admin/specialties", "Specialties", "▦"], ["/admin/symptom_rules", "Symptom rules", "≡"]] },
+  { title: "Administration", links: [["/admin/users", "User accounts", "◎"], ["/admin/applink", "AppLink monitoring", "▥"], ["/admin/specialties", "Specialties", "▦"], ["/admin/symptom_rules", "Symptom rules", "≡"]] },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
