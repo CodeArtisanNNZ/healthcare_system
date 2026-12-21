@@ -79,7 +79,7 @@ export default async function MembershipPage() {
               <input type="hidden" name="tariff" value={tariff.label} />
               <label>Bangladesh mobile number<input required name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" pattern={"(?:\\+?88)?01[3-9][0-9]{8}"} maxLength={14} defaultValue={linked ? membership?.phone.replace("tel:", "+") : undefined} readOnly={linked} /></label>
               <label className={styles.checkbox}><input required type="checkbox" name="consent" value="yes" /> I understand the recurring tariff above and want to request an AppLink code for this number.</label>
-              <label className={styles.checkbox}><input type="checkbox" name="smsConsent" value="yes" /> Send me optional booking updates by SMS. No medical details will be included.</label>
+              <label className={styles.checkbox}><input type="checkbox" name="smsConsent" value="bdt2-per-sms" /> I opt in to optional booking updates charged to my mobile balance at BDT 2 per SMS (applicable taxes may apply). No medical details will be included.</label>
             </ActionForm>
           ) : null}
           {tariff && linked && !waitForProvider && membership?.status !== "UNREGISTERED" && (
@@ -90,7 +90,7 @@ export default async function MembershipPage() {
           )}
           {linked && (
             <ActionForm action={saveSmsConsent} label="Save SMS preference">
-              <label>Optional booking notifications<select name="smsConsent" defaultValue={membership?.sms_consent_at ? "yes" : "no"}><option value="no">Off</option><option value="yes" disabled={!tariff || phase !== "linked"}>On (booking updates only)</option></select></label>
+              <label>Optional booking notifications<select name="smsConsent" defaultValue={membership?.sms_consent_at ? "bdt2-per-sms" : "no"}><option value="no">Off</option><option value="bdt2-per-sms" disabled={!tariff || phase !== "linked"}>On — BDT 2 per SMS, charged to my mobile balance (taxes may apply)</option></select></label>
             </ActionForm>
           )}
           {!tariff && <p>Subscription testing and enrollment are not available yet.</p>}
