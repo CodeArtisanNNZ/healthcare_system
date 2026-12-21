@@ -103,11 +103,11 @@ export default async function Home({
                 : "Find a doctor, request an appointment, and keep your prescriptions and lab reports together."}
             </p>
             <div className={styles.heroActions}>
-              <Link href="/doctors" className={styles.solidCta}>
+              <Link href="/doctors" className={styles.solidCta} data-hc-tactile="prominent">
                 {bn ? "ডাক্তার খুঁজুন" : "Find a doctor"}
                 <span aria-hidden="true">→</span>
               </Link>
-              <Link href="/appointments/request" className={styles.outlineCta}>
+              <Link href="/appointments/request" className={styles.outlineCta} data-hc-tactile="prominent">
                 {bn ? "অ্যাপয়েন্টমেন্টের অনুরোধ" : "Request an appointment"}
               </Link>
             </div>
@@ -139,7 +139,7 @@ export default async function Home({
       </section>
 
       <div className={`${styles.container} ${styles.emergencyWrap}`}>
-        <Link href="/emergency" className={styles.emergency}>
+        <Link href="/emergency" className={`${styles.emergency} hc-emergency-control`} data-hc-tactile="prominent">
           <span className={styles.emergencyIcon} aria-hidden="true">
             +
           </span>
@@ -215,7 +215,7 @@ export default async function Home({
                 ? "ব্যক্তিগত অ্যাকাউন্টে প্রেসক্রিপশন ও ল্যাব রিপোর্ট আপলোড করুন এবং প্রয়োজনের সময় আবার দেখুন।"
                 : "Upload prescriptions and lab reports to your private account and find them again when you need them."}
             </p>
-            <Link href={recordsHref} className={styles.recordsCta}>
+            <Link href={recordsHref} className={styles.recordsCta} data-hc-tactile="prominent">
               {patient
                 ? bn
                   ? "প্রেসক্রিপশন দেখুন"
