@@ -558,7 +558,13 @@ export function HealthcareAssistant({
 
       <form className={styles.composer} data-hc-composer="true" onSubmit={submit}>
         <div className={styles.modeRow}>
-          <div className={styles.categoryRow} data-hc-categories="true" aria-label="Service type">
+          <div
+            className={`${styles.categoryRow} hc-segmented`}
+            data-hc-categories="true"
+            data-selection={category === "doctor" ? "first" : category === "medicine" ? "second" : undefined}
+            role="group"
+            aria-label={bn ? "সেবার ধরন" : "Service type"}
+          >
             {categories.map(([id, label]) => (
               <button
                 key={id}

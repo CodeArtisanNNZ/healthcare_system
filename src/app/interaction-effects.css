@@ -135,10 +135,6 @@
   transform-origin: center;
 }
 
-.hc-action-button[data-action="emergency"]:hover .hc-glyph-pulse {
-  animation: hc-emergency-pulse 720ms ease-in-out infinite alternate;
-}
-
 .hc-button-pending {
   gap: 10px;
   overflow: hidden;
@@ -204,11 +200,6 @@
   to { transform: rotate(12deg) scale(1.14); opacity: 1; }
 }
 
-@keyframes hc-emergency-pulse {
-  from { transform: translateX(-0.8px) scaleY(0.96); }
-  to { transform: translateX(0.8px) scaleY(1.08); }
-}
-
 @keyframes hc-mini-spin {
   to { transform: rotate(360deg); }
 }
@@ -233,5 +224,106 @@
   .hc-button-pending::after {
     animation: none !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Intentional, input-driven motion for non-urgent choices; no timers or layout reads. */
+.hc-segmented[data-selection] {
+  --hc-segment-pad: 3px;
+  --hc-segment-gap: 4px;
+  --hc-segment-radius: 8px;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  min-width: 0;
+  gap: var(--hc-segment-gap);
+  padding: var(--hc-segment-pad);
+  border-radius: calc(var(--hc-segment-radius) + var(--hc-segment-pad));
+}
+
+.hc-segmented[data-selection]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--hc-segment-pad);
+  inset-inline-start: var(--hc-segment-pad);
+  inline-size: calc((100% - var(--hc-segment-pad) * 2 - var(--hc-segment-gap)) / 2);
+  pointer-events: none;
+  z-index: 0;
+  border: 1px solid #a8d4ca;
+  border-radius: var(--hc-segment-radius);
+  background: #dff2ee;
+  transition: transform 320ms cubic-bezier(.22,.85,.3,1.04), scale 150ms ease-out;
+}
+
+.hc-segmented[data-selection="second"]::before {
+  transform: translateX(calc(100% + var(--hc-segment-gap)));
+}
+
+.hc-segmented[data-selection] > button[aria-pressed] {
+  position: relative;
+  z-index: 1;
+  min-height: var(--hc-segment-height, 42px) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--hc-segment-radius) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none;
+  will-change: auto;
+  animation: none;
+  transition: color 150ms ease, scale 180ms cubic-bezier(.22,.85,.3,1.04);
+}
+
+.hc-segmented[data-selection] > button[aria-pressed="true"] {
+  color: #0a645e !important;
+}
+
+.hc-segmented[data-selection] > button:focus-visible {
+  outline: 2px solid #0b7772;
+  outline-offset: -3px;
+}
+
+.hc-segmented[data-selection] > button:not(:disabled):active {
+  scale: .97;
+}
+
+.hc-segmented[data-selection]:has(> button:not(:disabled):active)::before {
+  scale: .97 .92;
+}
+
+.hc-result-reveal {
+  animation: hc-result-reveal 220ms ease-out both;
+}
+
+@keyframes hc-result-reveal {
+  from { opacity: .68; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Emergency links stay visually steady and respond immediately. */
+.hc-action-button[data-action="emergency"],
+.hc-action-button[data-action="emergency"] .hc-action-glyph,
+.hc-action-button[data-action="emergency"] .hc-action-glyph * {
+  transform: none;
+  animation: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hc-segmented[data-selection]::before,
+  .hc-segmented[data-selection] > button[aria-pressed],
+  .hc-result-reveal {
+    transition: none !important;
+    animation: none !important;
+    scale: 1 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .hc-segmented[data-selection] > button[aria-pressed="true"] {
+    border-color: Highlight !important;
+    color: Highlight !important;
   }
 }

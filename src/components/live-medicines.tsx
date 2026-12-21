@@ -228,7 +228,7 @@ export function LiveMedicines({
       )}
 
       {bundles && !busy && (
-        <div className={styles.resultsSection} aria-live="polite">
+        <div className={`${styles.resultsSection} hc-result-reveal`} aria-live="polite">
           <div className={styles.resultsHeading}>
             <p className={styles.kicker}>
               {bn ? "মূল্য তুলনা" : "PRICE COMPARISON"}

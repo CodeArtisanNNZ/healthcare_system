@@ -5,31 +5,19 @@ import styles from "./language-toggle.module.css";
 
 type Language = "en" | "bn";
 
-function cookieLanguage(): Language {
-  if (typeof document === "undefined") return "en";
-  return document.cookie
-    .split(";")
-    .map((part) => part.trim())
-    .some((part) => part === "hc_lang=bn")
-    ? "bn"
-    : "en";
-}
-
-export function LanguageToggle() {
-  const [language, setLanguage] = useState<Language>("en");
+export function LanguageToggle({ language: initialLanguage }: { language: Language }) {
+  const [language, setLanguage] = useState(initialLanguage);
 
   useEffect(() => {
-    const url = new URL(window.location.href);
-    const fromUrl = url.searchParams.get("lang");
-    const current: Language =
-      fromUrl === "bn" || fromUrl === "en" ? fromUrl : cookieLanguage();
-
-    setLanguage(current);
-    document.documentElement.lang = current;
-    document.cookie = `hc_lang=${current}; Path=/; Max-Age=31536000; SameSite=Lax`;
-  }, []);
-
+    const fromUrl = new URLSearchParams(window.location.search).get("lang");
+    const next = fromUrl === "bn" || fromUrl === "en" ? fromUrl : initialLanguage;
+    setLanguage(next);
+    document.documentElement.lang = next;
+    document.cookie = `hc_lang=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  }, [initialLanguage]);
   function choose(next: Language) {
+    if (next === language) return;
+    setLanguage(next);
     document.cookie = `hc_lang=${next}; Path=/; Max-Age=31536000; SameSite=Lax`;
 
     const url = new URL(window.location.href);
@@ -38,19 +26,18 @@ export function LanguageToggle() {
   }
 
   return (
-    <div className={styles.switcher} aria-label="Language">
+    <div className={`${styles.switcher} hc-segmented`} role="group" aria-label={language === "bn" ? "ভাষা" : "Language"} data-selection={language === "en" ? "first" : "second"}>
       <button
         type="button"
-        className={language === "en" ? styles.active : ""}
+        lang="en"
         onClick={() => choose("en")}
         aria-pressed={language === "en"}
       >
         EN
       </button>
-      <span aria-hidden="true">|</span>
       <button
         type="button"
-        className={language === "bn" ? styles.active : ""}
+        lang="bn"
         onClick={() => choose("bn")}
         aria-pressed={language === "bn"}
       >

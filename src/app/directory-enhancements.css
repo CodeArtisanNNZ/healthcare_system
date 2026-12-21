@@ -187,11 +187,12 @@
   main [data-hc-categories="true"] {
     display: grid !important;
     grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    --hc-segment-gap: 7px;
     gap: 7px !important;
     margin: 0 !important;
   }
 
-  main [data-hc-categories="true"] > button {
+  main [data-hc-categories="true"]:not([data-selection]) > button {
     width: 100% !important;
     min-height: 42px !important;
     margin: 0 !important;
@@ -204,13 +205,13 @@
     line-height: 1.3 !important;
   }
 
-  main [data-hc-categories="true"] > button[aria-pressed="true"] {
+  main [data-hc-categories="true"]:not([data-selection]) > button[aria-pressed="true"] {
     border-color: #9ecfc9 !important;
     background: #dff2ee !important;
     color: #0a6d67 !important;
   }
 
-  main [data-hc-categories="true"] > button[aria-pressed="false"] {
+  main [data-hc-categories="true"]:not([data-selection]) > button[aria-pressed="false"] {
     background: #f7fbfa !important;
     color: #405e5b !important;
   }

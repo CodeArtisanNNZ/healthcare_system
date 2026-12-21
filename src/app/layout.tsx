@@ -77,7 +77,7 @@ export default async function Layout({
                   </span>
                 </Link>
 
-                <LanguageToggle />
+                <LanguageToggle language={language} />
 
                 <Link
                   className={`${styles.accountButton} hc-action-button`}

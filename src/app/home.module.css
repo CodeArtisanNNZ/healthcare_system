@@ -232,17 +232,41 @@
   color: var(--ink);
   text-decoration: none;
   transition:
-    background-color 150ms ease,
-    box-shadow 150ms ease;
+    background-color 170ms ease,
+    border-color 170ms ease,
+    box-shadow 170ms ease,
+    scale 200ms cubic-bezier(.22,.85,.3,1.04);
 }
 
 .serviceCard:nth-child(even) {
   transform: translateY(20px);
 }
 
-.serviceCard:hover {
-  background: #f1f8f4;
-  box-shadow: 0 10px 21px #185f5029;
+.serviceCard:focus-visible {
+  outline: 2px solid #0b7772;
+  outline-offset: 3px;
+}
+
+.serviceCard:active {
+  scale: .986;
+}
+
+@media (hover: hover) {
+  .serviceCard:hover {
+    background: #f1f8f4;
+    border-color: #afd4c9;
+    box-shadow: 0 10px 21px #185f5029;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard {
+    transition: none;
+  }
+
+  .serviceCard:active {
+    scale: 1;
+  }
 }
 
 .serviceMark {
