@@ -13,7 +13,7 @@ HCC_BD is APP_019329; the server rejects any other application ID, including the
 
 The configured incoming SMS URL is https://healthcare-system-m5q5.vercel.app/api/applink/sms/receive. This branch does not yet implement incoming SMS ingestion: AppLink must confirm a trusted callback authentication mechanism and payload for this app before accepting incoming traffic. Do not create a publicly accessible route that trusts a caller-supplied application ID alone. Do not enable automated SMS replies or paid operations during this verification.
 
-Subscription price/frequency, API password, authorized test-number operation, provider egress-IP acceptance and isolated staging database are still required. Vercel preview feature switches remain off until verified.
+Subscription portal screenshots confirm charging is enabled for the subscriber at BDT 1/day, with free trial disabled. This differs from the originally planned BDT 70/month tariff: obtain the owner’s pricing decision and provider confirmation before enabling billing. Subscription notifications are enabled and point to https://healthcare-system-m5q5.vercel.app/api/applink/subscription. OTP API-based subscription requests are explicitly disabled in the portal, as is USSD subscription. Request operator enablement of OTP subscriptions before using the existing OTP enrollment flow; do not bypass this restriction with direct paid subscription requests. API password, authorized test-number operation, provider egress-IP acceptance and isolated staging database remain required. Vercel preview feature switches remain off until verified.
 
 ## Official references
 
