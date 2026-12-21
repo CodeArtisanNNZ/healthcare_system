@@ -125,7 +125,7 @@ export default async function EmergencyPage({
             </select>
           </label>
 
-          <button type="submit">{bn ? "যোগাযোগ খুঁজুন" : "Find contacts"}</button>
+          <button className="hc-emergency-control" type="submit">{bn ? "যোগাযোগ খুঁজুন" : "Find contacts"}</button>
         </form>
 
         {location && !lookupAvailable && (

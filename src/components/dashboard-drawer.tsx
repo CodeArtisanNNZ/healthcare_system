@@ -126,7 +126,7 @@ export function DashboardDrawer({
             <PhoneIcon />
             {bn ? "জরুরি সহায়তা" : "Emergency Help"}
           </Link>
-          <LanguageToggle />
+          <LanguageToggle language={bn ? "bn" : "en"} />
         </div>
 
         <nav className={styles.drawerNav} aria-label={bn ? "ড্যাশবোর্ড নেভিগেশন" : "Dashboard navigation"}>
