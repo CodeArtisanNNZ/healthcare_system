@@ -2,7 +2,7 @@
 
 ## Current release status
 
-- Use the approved AppLink application **HCC_BD** (expected ID: `APP_019329`). Match the app name and ID in the signed-in **API → Applications** screen and the approval record before saving any Vercel environment settings. Do not reuse credentials for the similarly named HCCBD app.
+- Use the approved AppLink application **HCC_BD**. Match the app name and ID in the signed-in **API → Applications** screen and the approval record before saving any Vercel environment settings. Do not reuse credentials for the similarly named HCCBD app.
 - App and SP approval are confirmed. The test number was submitted to AppLink; **whitelist activation, whether the test is unbilled, approved tariff and billing cycle, separately enabled APIs, and the production callback/egress configuration remain unverified**.
 - No real SMS, OTP verification, subscription, cancellation, database migration, or production deployment is authorized by a dry-run result. Read-only status calls also stay off until the correct ID and test-number activation are confirmed.
 - The contest submission has already been received and locked. Preserve any submitted repo, demo, and site links; use a replacement link only if the organizer accepts it.
@@ -54,7 +54,7 @@ Use the active PR's `.env.example` as the exact list of implemented variable nam
 | --- | --- |
 | `APPLINK_MODE` | `staging` initially. Use a separate, reviewed production configuration only after the release gate. |
 | `APPLINK_APP_NAME` | `HCC_BD` for this project. |
-| `APPLINK_APP_ID` | Enter the confirmed `APP_019329` in the intended environment after checking the approved dashboard entry. Leave examples unpopulated. |
+| `APPLINK_APP_ID` | Enter the ID shown for the approved app in the intended environment after checking the approved dashboard entry. Leave examples unpopulated. |
 | `APPLINK_PASSWORD` | App-specific API password sent to the registered address by AppLink. In the [HCCBD Vercel project settings](https://vercel.com/healthcarecentral/healthcare-system-m5q5/settings/environment-variables), add as a **Secret** scoped to the intended environment. Never copy a different app's password. [Vercel Secret variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables) |
 | `APPLINK_STAGING_NUMBERS` | Owner-entered, provider-activated and authorized test numbers only. No real test number in the repository. |
 | `APPLINK_TARIFF_BDT`, `APPLINK_BILLING_CYCLE` | Exact approved price/period for HCC_BD. Do not infer from the public pricing page. Confirm whether tax is included and what the user will actually be billed. |
