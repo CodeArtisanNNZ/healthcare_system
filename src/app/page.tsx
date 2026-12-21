@@ -62,30 +62,6 @@ const services = [
   },
 ] as const;
 
-const appointmentSteps = [
-  {
-    title: ["Send a request", "অনুরোধ পাঠান"],
-    description: [
-      "Choose a doctor or specialty, then share your preferred date and area.",
-      "ডাক্তার বা বিশেষত্ব বেছে নিন। তারপর পছন্দের তারিখ ও এলাকা জানান।",
-    ],
-  },
-  {
-    title: ["We review it", "আমরা পর্যালোচনা করি"],
-    description: [
-      "An administrator reviews your preferences and checks the available options.",
-      "অ্যাডমিন আপনার পছন্দ অনুযায়ী সম্ভাব্য অপশনগুলো পর্যালোচনা করেন।",
-    ],
-  },
-  {
-    title: ["Check your status", "অনুরোধের অবস্থা দেখুন"],
-    description: [
-      "Once confirmed, you’ll see the doctor, time and contact details in your account.",
-      "নিশ্চিত হলে আপনার অ্যাকাউন্টে ডাক্তার, সময় ও যোগাযোগের তথ্য দেখতে পাবেন।",
-    ],
-  },
-] as const;
-
 export default async function Home({
   searchParams,
 }: {
@@ -277,28 +253,6 @@ export default async function Home({
             </li>
           </ul>
         </div>
-      </section>
-
-      <section
-        className={`${styles.container} ${styles.section}`}
-        aria-labelledby="appointments-title"
-      >
-        <h2 id="appointments-title">
-          {bn
-            ? "অ্যাপয়েন্টমেন্টের অনুরোধ যেভাবে কাজ করে"
-            : "How appointment requests work"}
-        </h2>
-        <ol className={styles.steps}>
-          {appointmentSteps.map(({ title, description }, index) => (
-            <li key={title[0]}>
-              <span className={styles.stepNumber} aria-hidden="true">
-                {index + 1}
-              </span>
-              <h3>{localized(title)}</h3>
-              <p>{localized(description)}</p>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <section
