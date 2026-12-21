@@ -1,7 +1,7 @@
 /* Shared tactile surface for app-owned buttons; no layout shifts. Keep the
    component's own fill, text, size and radius. Native fields, embeds and map
    hotspots are deliberately outside the effect. */
-:is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]) {
+:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]) {
   --hc-button-highlight: rgb(255 255 255 / .35);
   --hc-button-depth: rgb(26 61 57 / .21);
   --hc-button-near: rgb(15 58 54 / .12);
@@ -21,24 +21,41 @@
 }
 
 @media (hover: hover) {
-  :is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):hover {
+  :is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):hover {
     filter: brightness(.98);
   }
 }
 
-:is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):active {
+:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):active {
   box-shadow: var(--hc-button-recessed) !important;
   filter: brightness(.96);
 }
 
-:is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):is(:disabled, [aria-disabled="true"]) {
+:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):is(:disabled, [aria-disabled="true"]) {
   box-shadow: inset 0 1px 0 var(--hc-button-highlight) !important;
   filter: none;
 }
 
-:where(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):focus-visible {
+:where(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):focus-visible {
   outline: 2px solid #08756d;
   outline-offset: 3px;
+}
+
+/* Primary homepage actions use a more visible top edge and close shadow.
+   The button's own teal, outline, or emergency color stays unchanged. */
+a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
+  --hc-button-highlight: rgb(255 255 255 / .5);
+  --hc-button-depth: rgb(17 64 52 / .37);
+  --hc-button-near: rgb(13 53 44 / .28);
+  --hc-button-rim: rgb(232 255 244 / .79);
+  --hc-button-raised:
+    inset 0 2px 0 var(--hc-button-highlight),
+    inset 0 -1px 0 var(--hc-button-near),
+    0 3px 0 var(--hc-button-depth),
+    0 5px 8px -4px var(--hc-button-depth);
+  --hc-button-recessed:
+    inset 0 3px 6px var(--hc-button-depth),
+    inset 0 -2px 0 var(--hc-button-rim);
 }
 
 /* No idle motion or moving glyphs on ordinary buttons. */
@@ -111,7 +128,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]),
+  :is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]),
   .hc-mini-spinner,
   .hc-button-pending::after {
     animation: none !important;
@@ -217,7 +234,7 @@
 }
 
 @media (forced-colors: active) {
-  :where(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):focus-visible {
+  :where(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):focus-visible {
     outline-color: Highlight;
   }
 
