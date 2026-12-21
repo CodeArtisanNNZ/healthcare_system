@@ -1,5 +1,6 @@
-import { requireUser } from "@/lib/auth";
+import { currentUser } from "@/lib/auth";
 import { directory, queryParams, type Params } from "@/lib/data";
+import { browsePublicDirectory } from "@/lib/public-directory";
 import { healthcareLocations } from "@/lib/locations";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
 
@@ -25,15 +26,15 @@ export default async function HospitalsPage({
 }: {
   searchParams: Promise<Params>;
 }) {
-  await requireUser("patient");
+  const signedIn = (await currentUser())?.status === "Active";
 
   const { q, location, category, page } = queryParams(await searchParams);
-  const rows = await directory("hospitals", q, page, location, { category });
+  const rows = await (signedIn ? directory : browsePublicDirectory)("hospitals", q, page, location, { category });
 
   return (
     <div className="container section">
       <Heading title="Hospitals" eyebrow="HEALTHCARE DIRECTORY">
-        Hospitals are listed A–Z by default. Search by hospital name, category, department or Dhaka area; close spellings are matched automatically.
+        Hospitals are listed A–Z by default. Search by hospital name, category, department or Dhaka area.
       </Heading>
 
       <Search

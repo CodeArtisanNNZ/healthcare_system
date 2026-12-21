@@ -118,6 +118,7 @@ export default async function Layout({
           <nav aria-label={bn ? "ফুটার নেভিগেশন" : "Footer navigation"}>
             <Link href="/">{bn ? "হোম" : "Home"}</Link>
             <Link href="/about">{bn ? "আমাদের সম্পর্কে" : "About"}</Link>
+            <Link href="/symptoms">{bn ? "উপসর্গ খুঁজুন" : "Search symptoms"}</Link>
             <Link href={user ? "/patient" : "/login"}>
               {bn ? "সহকারী" : "Assistant"}
             </Link>

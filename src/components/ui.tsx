@@ -211,6 +211,7 @@ export async function DirectoryCard({
             )}
         </dl>
         <div className="directory-actions">
+          {kind === "lab_tests" && <Link className="button secondary hc-action-button" data-action="appointment" href={"/lab-tests/request?test=" + encodeURIComponent(String(row.id))}>Request lab booking</Link>}
           {profileHref && (
             <Link className="button secondary hc-action-button" data-action="open" href={profileHref}>
               View profile

@@ -1,5 +1,6 @@
-import { requireUser } from "@/lib/auth";
+import { currentUser } from "@/lib/auth";
 import { directory, lookups, queryParams, type Params } from "@/lib/data";
+import { browsePublicDirectory, listPublicSpecialties } from "@/lib/public-directory";
 import { healthcareLocations } from "@/lib/locations";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
 
@@ -8,12 +9,12 @@ export default async function DoctorsPage({
 }: {
   searchParams: Promise<Params>;
 }) {
-  await requireUser("patient");
+  const signedIn = (await currentUser())?.status === "Active";
 
   const { q, location, specialty, page } = queryParams(await searchParams);
   const [rows, specialties] = await Promise.all([
-    directory("doctors", q, page, location, { specialty }),
-    lookups("specialties"),
+    (signedIn ? directory : browsePublicDirectory)("doctors", q, page, location, { specialty }),
+    signedIn ? lookups("specialties") : listPublicSpecialties(),
   ]);
   const specialtyNames = new Map(
     specialties.map((item) => [String(item.id), String(item.name)]),
@@ -22,7 +23,7 @@ export default async function DoctorsPage({
   return (
     <div className="container section">
       <Heading title="Doctors" eyebrow="HEALTHCARE DIRECTORY">
-        Search by doctor name, specialty, symptom or Dhaka area. Exact names are ranked first and close spellings are matched automatically.
+        Search by doctor name, specialty or Dhaka area. To search by symptoms, use the <a href="/symptoms">public symptom assistant</a>.
       </Heading>
 
       <Search

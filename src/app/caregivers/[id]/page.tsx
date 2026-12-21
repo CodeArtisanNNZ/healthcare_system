@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requireUser } from "@/lib/auth";
-import { supabase } from "@/lib/supabase/server";
+import { adminClient } from "@/lib/supabase/admin";
 import { fileUrl } from "@/lib/storage";
 import { Heading } from "@/components/ui";
 
@@ -11,19 +10,18 @@ export default async function CaregiverProfile({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireUser("patient");
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
 
-  const db = await supabase();
+  const db = adminClient(); // This page returns only explicitly public directory fields.
   const { data: caregiver, error } = await db
     .from("caregivers")
-    .select("*")
+    .select("id,full_name,provider_type,gender,qualification,care_type,patient_types,services,experience,location,shift_types,availability,fee_per_day,languages,verification_status,image_path")
     .eq("id", id)
     .eq("status", "Active")
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("The directory profile is temporarily unavailable.");
   if (!caregiver) notFound();
 
   const image = await fileUrl("directory-images", caregiver.image_path);
