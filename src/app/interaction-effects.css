@@ -245,6 +245,7 @@
 
 .hc-segmented[data-selection]::before {
   content: "";
+  box-sizing: border-box;
   position: absolute;
   inset-block: var(--hc-segment-pad);
   inset-inline-start: var(--hc-segment-pad);
