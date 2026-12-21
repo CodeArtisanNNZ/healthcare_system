@@ -48,6 +48,21 @@ Use the active PR's `.env.example` as the exact list of implemented variable nam
 | Egress/HTTPS ingress | Confirm outbound IP accepted by AppLink; dynamic Vercel addresses may not satisfy provisioning. Confirm the provider's inbound callback authentication and HTTPS URL settings independently. |
 | Feature switches | Keep billing and SMS disabled by default and in unverified deployments. Preview/staging and production settings are separate. |
 
+### Subscription keys in this implementation
+
+| Server-only key | Staging configuration and availability |
+| --- | --- |
+| `APPLINK_MODE` | `staging` initially. Use a separate, reviewed production configuration only after the release gate. |
+| `APPLINK_APP_NAME` | `HCC_BD` for this project. |
+| `APPLINK_APP_ID` | Enter the confirmed `APP_019329` in the intended environment after checking the approved dashboard entry. Leave examples unpopulated. |
+| `APPLINK_PASSWORD` | App-specific API password sent to the registered address by AppLink. In the [HCCBD Vercel project settings](https://vercel.com/healthcarecentral/healthcare-system-m5q5/settings/environment-variables), add as a **Secret** scoped to the intended environment. Never copy a different app's password. [Vercel Secret variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables) |
+| `APPLINK_STAGING_NUMBERS` | Owner-entered, provider-activated and authorized test numbers only. No real test number in the repository. |
+| `APPLINK_TARIFF_BDT`, `APPLINK_BILLING_CYCLE` | Exact approved price/period for HCC_BD. Do not infer from the public pricing page. Confirm whether tax is included and what the user will actually be billed. |
+| `APPLINK_BILLING_ENABLED` | `false` by default. Turn on only in the scoped environment after the named prerequisites are met. |
+| `APPLINK_SUBSCRIPTION_WEBHOOK_ENABLED` | `false` until the operator confirms notification provisioning, app/password validation, HTTPS URL and staging tests. The receiving endpoint is `/api/applink/subscription`. |
+
+The app considers a linked, server-verified `REGISTERED` response current for 30 seconds. Other provider states and stale or unavailable status do not automatically grant paid access. AppLink requires a provisioned outbound IP; default Vercel egress is dynamic. Confirm a supported egress plan with AppLink before spending money or changing networking. [Vercel outbound networking](https://vercel.com/docs/networking/static-ips)
+
 ## Subscription workflow
 
 1. Normalize and validate the Bangladesh mobile input. Render the approved recurring total and period and require explicit consent before starting the provider flow.
@@ -62,9 +77,16 @@ Use the active PR's `.env.example` as the exact list of implemented variable nam
 - The public SMS delivery report example contains no independently verifiable embedded signature. Do not accept arbitrary reports as proof of delivery. Configure it only after AppLink confirms a verifiable authentication/ingress mechanism and how the report correlates to the request/message ID. Retain each provider ID actually returned; do not guess.
 - Send generic opt-in notifications without names of symptoms, diagnoses, prescriptions, labs, or other clinical data. A provider accepting an SMS is not equivalent to a handset delivery. Never send to a broadcast recipient. Reminders require a genuinely scheduled job, idempotency, eligible recipients and consent; a UI label alone does not schedule anything.
 
+### SMS implementation and remaining gates
+
+- `APPLINK_SMS_ENABLED=false` and `APPLINK_SMS_APPROVED=false` are independent server-side gates. The subscription configuration and staging number restrictions must also pass. Do not turn either on without provider SMS entitlement, approved billing/consent and test verification.
+- The appointment outbox permits three intent types: confirmation, reminder and status update. Each job uses a fixed no-medical-detail template. Before dispatch, recheck consent, active membership, appointment ownership and the business state. A stale or ambiguous send attempt becomes unknown without an automatic resend.
+- The admin dispatch hook is explicit and restricted. No automated reminder worker, trusted delivery report handler, or live subscription, lab, and caregiver SMS was implemented by this first outbox.
+- SMS migration: `supabase/migrations/20261221121000_applink_sms_outbox.sql`, after the membership migration. More detail: [appointment SMS outbox](docs/applink-appointment-sms.md).
+
 ## Database, tests and deployment
 
-- Review the new forward-only migration against the current database and a private staging database. Never drop, reset, or backfill production data unsafely. Validate private records and new provider tables with RLS (including direct API attempts) and redact or aggregate admin information.
+- The core schema lives in `supabase/migrations/20261221120000_applink_membership.sql`. Review the new forward-only migration against the current database and a private staging database. Never drop, reset, or backfill production data unsafely. Validate private records and new provider tables with RLS (including direct API attempts) and redact or aggregate admin information.
 - Run lint (where the repo provides a script), type checking, unit/integration suites and production build. Staging tests must include public paths, active and inactive access, invalid number, duplicate requests, unknown/transport failures, cancellation, callback auth/replay, disabled SMS and SMS pending vs delivered. Use synthetic accounts and fixture data.
 - **Live gate:** require exact app confirmation, activated test number, approved test mode, supported APIs, tariff, HTTPS callback config, authenticated ingress, and provisioned egress; obtain explicit authorization for chargeable operations rather than testing against a normal subscriber.
 - Run a controlled staging session with the confirmed test number, then a provider check for the same subscriber; verify one authorized booking, outcome and cleanup. Verify SMS delivery only when enabled and proven beyond acceptance. Log redacted results without phone numbers or OTPs.
