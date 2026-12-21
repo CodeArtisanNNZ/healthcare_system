@@ -1,11 +1,11 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/applink/guard";
 import { supabase } from "@/lib/supabase/server";
 import type { ActionState } from "@/lib/form-state";
 
 export async function saveHealthDetails(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
   const read = (key: string) => String(form.get(key) ?? "").trim();
   const birthTime = read("birth_time");
   const offset = Number(read("birth_offset_minutes") || "360");

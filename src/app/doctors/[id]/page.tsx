@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requireUser } from "@/lib/auth";
-import { supabase } from "@/lib/supabase/server";
+import { adminClient } from "@/lib/supabase/admin";
 import { fileUrl } from "@/lib/storage";
 import { Heading } from "@/components/ui";
 
@@ -11,19 +10,18 @@ export default async function DoctorProfile({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireUser("patient");
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
 
-  const db = await supabase();
+  const db = adminClient(); // This page returns only explicitly public directory fields.
   const { data: doctor, error } = await db
     .from("doctors")
-    .select("*")
+    .select("id,full_name,specialty_id,specialization,qualification,hospital_name,location,experience,consultation_fee,image_path,gender,sub_specialty,chamber_name,chamber_address,area,district,consultation_type,follow_up_fee,available_days,available_time,conditions_treated,registration_no,bio,verification_status,verified_on,source_url")
     .eq("id", id)
     .eq("status", "Active")
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("The directory profile is temporarily unavailable.");
   if (!doctor) notFound();
 
   let specialty = doctor.specialization || "Doctor";

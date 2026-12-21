@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
-import { requireUser } from "@/lib/auth";
-import { supabase } from "@/lib/supabase/server";
+import { adminClient } from "@/lib/supabase/admin";
 import { fileUrl } from "@/lib/storage";
 import { Heading } from "@/components/ui";
 
@@ -15,19 +14,18 @@ export default async function HospitalProfile({
 }: {
   params: Promise<{ id: string }>;
 }) {
-  await requireUser("patient");
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) notFound();
 
-  const db = await supabase();
+  const db = adminClient(); // This page returns only explicitly public directory fields.
   const { data: hospital, error } = await db
     .from("hospitals")
-    .select("*")
+    .select("id,name,category,location,address,departments,phone,emergency_phone,email,description,image_path")
     .eq("id", id)
     .eq("status", "Active")
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("The directory profile is temporarily unavailable.");
   if (!hospital) notFound();
 
   const image = await fileUrl("directory-images", hospital.image_path);

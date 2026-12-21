@@ -1,5 +1,5 @@
 import { notFound, redirect } from "next/navigation";
-import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/applink/guard";
 import { supabase } from "@/lib/supabase/server";
 import { fileUrl } from "@/lib/storage";
 import { Heading, Empty, Pager } from "@/components/ui";
@@ -20,7 +20,6 @@ export default async function PatientSection({
   params: Promise<{ section: string }>;
   searchParams: Promise<Params>;
 }) {
-  const user = await requireUser("patient");
   const { section } = await params;
   const routes: Record<string, string> = {
     search: "/doctors",
@@ -34,6 +33,8 @@ export default async function PatientSection({
     const { q } = queryParams(await searchParams);
     redirect(routes[section] + (q ? "?q=" + encodeURIComponent(q) : ""));
   }
+  if (!["profile", "prescriptions", "reports"].includes(section)) notFound();
+  const user = await requireMembership();
   if (section === "profile") {
     const avatar = await fileUrl("avatars", user.avatar_path);
     const db = await supabase();
@@ -152,7 +153,6 @@ export default async function PatientSection({
       </>
     );
   }
-  if (!["prescriptions", "reports"].includes(section)) notFound();
   const kind = section === "prescriptions" ? "prescription" : "report";
   const { page } = queryParams(await searchParams);
   const db = await supabase();

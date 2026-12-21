@@ -5,6 +5,9 @@ import { revalidatePath } from "next/cache";
 import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/applink/guard";
+import { checkMembership } from "@/lib/applink/service";
+import { queueAppointmentSms } from "@/lib/applink/sms-outbox";
 import { entities, entitySchema } from "@/lib/entities";
 import { upload, removeFile } from "@/lib/storage";
 import type { ActionState } from "@/lib/form-state";
@@ -79,6 +82,9 @@ export async function updatePassword(_: ActionState, form: FormData): Promise<Ac
 
 export async function saveProfile(_: ActionState, form: FormData): Promise<ActionState> {
   const user = await requireUser();
+  if (user.role === "patient" && !await checkMembership(user.id)) {
+    return { error: "A verified active membership is required to change your healthcare profile." };
+  }
   let newPath: string | undefined;
 
   try {
@@ -282,7 +288,7 @@ export async function deleteEntity(_: ActionState, form: FormData): Promise<Acti
 }
 
 export async function uploadRecord(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
   let path: string | undefined;
 
   try {
@@ -319,7 +325,7 @@ export async function uploadRecord(_: ActionState, form: FormData): Promise<Acti
 }
 
 export async function deleteRecord(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
 
   try {
     const id = z.uuid().parse(form.get("id"));
@@ -458,7 +464,7 @@ export async function manageUser(_: ActionState, form: FormData): Promise<Action
 }
 
 export async function requestAppointment(_: ActionState, form: FormData): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
   try {
     const input = z.object({
       doctor_id: z.union([z.uuid(), z.literal("")]),
@@ -553,6 +559,7 @@ export async function requestAppointment(_: ActionState, form: FormData): Promis
     }
     const { error: eventError } = await db.from("appointment_request_events").insert({ request_id: request!.id, actor_id: user.id, to_status: "Requested", note: "Appointment requested by patient." });
     check(eventError);
+    await queueAppointmentSms({ appointmentId: request!.id, kind: "appointment_status_update", targetStatus: "Requested" }).catch(() => undefined);
     revalidatePath("/patient/appointments");
     return { success: "Appointment request sent. An administrator will confirm the doctor, time and contact details." };
   } catch (e) { return failure(e); }
@@ -595,6 +602,14 @@ export async function reviewAppointment(_: ActionState, form: FormData): Promise
     check(error);
     const { error: eventError } = await db.from("appointment_request_events").insert({ request_id: input.id, actor_id: admin.id, from_status: current!.status, to_status: input.status, note: input.admin_note || null });
     check(eventError);
+    if (confirmed && current!.status !== "Confirmed") {
+      await queueAppointmentSms({ appointmentId: input.id, kind: "appointment_confirmation" }).catch(() => undefined);
+    } else if (!confirmed && input.status !== current!.status) {
+      await queueAppointmentSms({ appointmentId: input.id, kind: "appointment_status_update", targetStatus: input.status }).catch(() => undefined);
+    }
+    if (confirmed) {
+      await queueAppointmentSms({ appointmentId: input.id, kind: "appointment_reminder" }).catch(() => undefined);
+    }
     revalidatePath("/admin/appointments"); revalidatePath("/patient/appointments");
     return { success: "Appointment request updated." };
   } catch (e) { return failure(e); }
@@ -631,7 +646,7 @@ export async function requestCaregiver(
   _: ActionState,
   form: FormData,
 ): Promise<ActionState> {
-  const user = await requireUser("patient");
+  const user = await requireMembership();
 
   try {
     const input = z
