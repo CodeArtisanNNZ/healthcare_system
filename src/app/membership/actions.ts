@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
 import { adminClient } from "@/lib/supabase/admin";
 import type { ActionState } from "@/lib/form-state";
-import { allowedNumber, billingConfig } from "@/lib/applink/config";
+import { allowedNumber, billingConfig, otpEnrollmentApproved } from "@/lib/applink/config";
 import {
   code, confirmedCancellation, normalizePhone, status, validOtp, validReference,
   verifiedProviderId,
@@ -21,6 +21,7 @@ export async function requestMembership(_: ActionState, form: FormData): Promise
   const user = await requireUser("patient");
   const config = billingConfig();
   if (!config) return disabled;
+  if (!otpEnrollmentApproved()) return { error: "AppLink OTP subscription is not yet enabled. No charge was attempted." };
   if (!consented(form, config.tariff.label)) return { error: "Review and accept the current recurring subscription rate." };
   const input = form.get("phone");
   const phone = typeof input === "string" && input.length <= 30 ? normalizePhone(input) : null;
@@ -64,6 +65,7 @@ export async function verifyMembership(_: ActionState, form: FormData): Promise<
   const user = await requireUser("patient");
   const config = billingConfig();
   if (!config) return disabled;
+  if (!otpEnrollmentApproved()) return { error: "AppLink OTP subscription is not yet enabled. No charge was attempted." };
   if (!consented(form, config.tariff.label)) return { error: "Confirm that you accept the current recurring charge before entering the code." };
   const input = form.get("otp");
   const otp = typeof input === "string" ? input.trim() : "";
