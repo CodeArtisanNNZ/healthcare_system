@@ -10,7 +10,7 @@ export function billingConfig() {
   if (
     process.env.APPLINK_BILLING_ENABLED !== "true" ||
     process.env.APPLINK_APP_NAME !== approvedAppName ||
-    typeof appId !== "string" || !/^APP_[0-9]{6}$/.test(appId) || appId !== expectedId ||
+    appId !== "APP_019329" || appId !== expectedId ||
     typeof password !== "string" || password.length < 12 ||
     !amount || !/^\d{1,5}(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0 ||
     !cycle || !["daily", "weekly", "monthly", "yearly"].includes(cycle) ||
