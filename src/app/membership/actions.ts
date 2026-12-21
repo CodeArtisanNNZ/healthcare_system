@@ -27,7 +27,7 @@ export async function requestMembership(_: ActionState, form: FormData): Promise
   if (!phone || !allowedNumber(phone)) return { error: "This Bangladeshi number cannot be used for the current AppLink mode." };
   try {
     const { data: reserved, error } = await adminClient().rpc("applink_reserve_otp", {
-      p_user: user.id, p_phone: phone, p_tariff: config.tariff.label, p_sms: form.get("smsConsent") === "yes",
+      p_user: user.id, p_phone: phone, p_tariff: config.tariff.label, p_sms: form.get("smsConsent") === "bdt2-per-sms",
     });
     if (error || !reserved) return { error: "An existing request, membership or number restriction prevents a new code. Check status before trying again." };
     const m = await getMembership(user.id);
@@ -173,20 +173,20 @@ export async function cancelMembership(_: ActionState, form: FormData): Promise<
 export async function saveSmsConsent(_: ActionState, form: FormData): Promise<ActionState> {
   const user = await requireUser("patient");
   const accepted = form.get("smsConsent");
-  if (accepted !== "yes" && accepted !== "no") return { error: "Select an SMS preference." };
+  if (accepted !== "bdt2-per-sms" && accepted !== "no") return { error: "Select an SMS preference." };
   try {
     const m = await getMembership(user.id);
     if (!m?.verified_at || !m.provider_subscriber_id) return { error: "Verify your number first." };
-    if (accepted === "yes" && m.phase !== "linked") return { error: "Link your membership before enabling SMS." };
+    if (accepted === "bdt2-per-sms" && m.phase !== "linked") return { error: "Link your membership before enabling SMS." };
     // Don't change lifecycle version: this preference is independent from an
     // in-flight status probe. The SMS worker re-checks immediately before send.
     const { data, error } = await adminClient().from("applink_memberships")
-      .update({ sms_consent_at: accepted === "yes" ? new Date().toISOString() : null })
+      .update({ sms_consent_at: accepted === "bdt2-per-sms" ? new Date().toISOString() : null })
       .eq("user_id", user.id).eq("provider_subscriber_id", m.provider_subscriber_id)
       .eq("phase", m.phase).select("user_id").maybeSingle();
     if (error || !data) return unavailable;
-    await event(user.id, "sms_consent", accepted === "yes" ? "opted_in" : "opted_out");
+    await event(user.id, "sms_consent", accepted === "bdt2-per-sms" ? "opted_in" : "opted_out");
     updated();
-    return { success: accepted === "yes" ? "SMS preference saved. Delivery depends on provider activation." : "Your optional SMS preference is off." };
+    return { success: accepted === "bdt2-per-sms" ? "SMS preference saved. Delivery depends on provider activation." : "Your optional SMS preference is off." };
   } catch { return unavailable; }
 }
