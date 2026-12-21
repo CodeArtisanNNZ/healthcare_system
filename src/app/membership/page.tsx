@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
 import { Heading } from "@/components/ui";
 import { requireUser } from "@/lib/auth";
-import { billingConfig } from "@/lib/applink/config";
+import { billingConfig, otpEnrollmentApproved } from "@/lib/applink/config";
 import { checkMembership, getMembership } from "@/lib/applink/service";
 import {
   requestMembership, verifyMembership, refreshSubscription, cancelMembership, saveSmsConsent,
@@ -23,6 +23,7 @@ const formatDate = (value?: string | null) => value && Number.isFinite(Date.pars
 export default async function MembershipPage() {
   const user = await requireUser("patient");
   const tariff = billingConfig()?.tariff;
+  const enrollmentEnabled = Boolean(tariff) && otpEnrollmentApproved();
   const active = tariff ? await checkMembership(user.id) : false;
   let available = true;
   const membership = await getMembership(user.id).catch(() => {
@@ -67,14 +68,14 @@ export default async function MembershipPage() {
         <article className="card">
           <h2>{awaitingOtp ? "Confirm subscription" : linked ? "Manage subscription" : "Subscribe with Banglalink"}</h2>
           {tariff && <p className={styles.price}>Approved recurring tariff: <strong>{tariff.label}</strong></p>}
-          {tariff && awaitingOtp ? (
+          {tariff && enrollmentEnabled && awaitingOtp ? (
             <ActionForm action={verifyMembership} label="Confirm and subscribe" pendingLabel="Verifying…">
               <input type="hidden" name="tariff" value={tariff.label} />
               <label>AppLink verification code<input required name="otp" type="text" inputMode="numeric" pattern="[0-9]{4,8}" maxLength={8} autoComplete="one-time-code" /></label>
               <label className={styles.checkbox}><input required type="checkbox" name="consent" value="yes" /> I consent to starting a recurring subscription at {tariff.label}. Confirming this AppLink code may activate billing.</label>
               <p className="muted">Code expires: {formatDate(membership?.otp_expires_at)}. Only enter the code on this page.</p>
             </ActionForm>
-          ) : tariff && canRequest ? (
+          ) : tariff && enrollmentEnabled && canRequest ? (
             <ActionForm action={requestMembership} label="Request verification code" pendingLabel="Requesting…">
               <input type="hidden" name="tariff" value={tariff.label} />
               <label>Bangladesh mobile number<input required name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="01XXXXXXXXX" pattern={"(?:\\+?88)?01[3-9][0-9]{8}"} maxLength={14} defaultValue={linked ? membership?.phone.replace("tel:", "+") : undefined} readOnly={linked} /></label>
@@ -93,7 +94,7 @@ export default async function MembershipPage() {
               <label>Optional booking notifications<select name="smsConsent" defaultValue={membership?.sms_consent_at ? "bdt2-per-sms" : "no"}><option value="no">Off</option><option value="bdt2-per-sms" disabled={!tariff || phase !== "linked"}>On — BDT 2 per SMS, charged to my mobile balance (taxes may apply)</option></select></label>
             </ActionForm>
           )}
-          {!tariff && <p>Subscription testing and enrollment are not available yet.</p>}
+          {!enrollmentEnabled && <p>New subscription enrollment is unavailable until AppLink OTP access is confirmed.</p>}
         </article>
       </div>
       <nav aria-label="Public resources" className={styles.links}><Link href="/symptoms">Search symptoms</Link><Link href="/doctors">Browse doctors</Link><Link href="/emergency">Emergency help</Link><Link href="/patient">Return to dashboard</Link></nav>
