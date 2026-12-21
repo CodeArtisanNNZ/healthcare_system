@@ -1,59 +1,47 @@
-/* Shared tactile feedback for Healthcare Central controls.
-   Buttons float gently, respond physically to touch, and semantic action glyphs
-   preview what the control will do. */
-
-:where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button) {
-  --hc-button-shadow: rgba(16, 72, 68, 0.18);
+/* Shared tactile surface for app-owned buttons; no layout shifts. Keep the
+   component's own fill, text, size and radius. Native fields, embeds and map
+   hotspots are deliberately outside the effect. */
+:is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]) {
+  --hc-button-highlight: rgb(255 255 255 / .35);
+  --hc-button-depth: rgb(26 61 57 / .21);
+  --hc-button-near: rgb(15 58 54 / .12);
+  --hc-button-rim: rgb(227 249 243 / .58);
+  --hc-button-raised:
+    inset 0 1px 0 var(--hc-button-highlight),
+    inset 0 -1px 0 var(--hc-button-near),
+    0 2px 0 var(--hc-button-depth),
+    0 4px 7px -4px var(--hc-button-depth);
+  --hc-button-recessed:
+    inset 0 2px 4px var(--hc-button-depth),
+    inset 0 -2px 0 var(--hc-button-rim);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  position: relative;
-  transform: translateZ(0);
-  transform-style: preserve-3d;
-  will-change: transform, box-shadow;
-  box-shadow:
-    0 8px 0 rgba(8, 82, 77, 0.08),
-    0 13px 24px var(--hc-button-shadow),
-    inset 0 1px rgba(255, 255, 255, 0.26);
-  transition:
-    transform 170ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 170ms ease,
-    filter 170ms ease,
-    background-color 170ms ease,
-    border-color 170ms ease;
-  animation: hc-button-float 4.4s ease-in-out infinite;
+  box-shadow: var(--hc-button-raised) !important;
+  transition: box-shadow 150ms ease-out, filter 130ms ease, background-color 150ms ease;
 }
 
-:where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button):nth-of-type(2n) {
-  animation-delay: -1.15s;
+@media (hover: hover) {
+  :is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):hover {
+    filter: brightness(.98);
+  }
 }
 
-:where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button):nth-of-type(3n) {
-  animation-delay: -2.25s;
+:is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):active {
+  box-shadow: var(--hc-button-recessed) !important;
+  filter: brightness(.96);
 }
 
-:where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button):not(:disabled):hover {
-  transform: translateY(-3px) scale(1.018);
-  box-shadow:
-    0 10px 0 rgba(8, 82, 77, 0.09),
-    0 18px 30px rgba(16, 72, 68, 0.21),
-    inset 0 1px rgba(255, 255, 255, 0.3);
-  filter: saturate(1.02);
+:is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):is(:disabled, [aria-disabled="true"]) {
+  box-shadow: inset 0 1px 0 var(--hc-button-highlight) !important;
+  filter: none;
 }
 
-:where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button):not(:disabled):active {
-  transform: translateY(3px) scale(0.965);
-  box-shadow:
-    0 2px 0 rgba(8, 82, 77, 0.08),
-    0 5px 10px rgba(16, 72, 68, 0.13),
-    inset 0 2px 4px rgba(7, 70, 66, 0.09);
-  filter: brightness(0.97) saturate(1.04);
-  transition-duration: 70ms;
+:where(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):focus-visible {
+  outline: 2px solid #08756d;
+  outline-offset: 3px;
 }
 
-:where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button):focus-visible {
-  filter: brightness(1.015);
-}
-
+/* No idle motion or moving glyphs on ordinary buttons. */
 .hc-action-button {
   display: inline-flex;
   align-items: center;
@@ -75,10 +63,6 @@
   place-items: center;
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.14);
-  transform: translateZ(8px);
-  transition:
-    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background 180ms ease;
 }
 
 .hc-action-glyph svg {
@@ -91,51 +75,8 @@
   stroke-linejoin: round;
 }
 
-.hc-action-button:hover .hc-action-glyph {
-  transform: translateZ(12px) scale(1.08);
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.hc-action-button:active .hc-action-glyph {
-  transform: translateZ(2px) scale(0.92);
-}
-
-.hc-action-button[data-action="search"]:hover .hc-glyph-lens {
-  animation: hc-search-lens 820ms ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
-.hc-action-button[data-action="search"]:hover .hc-glyph-handle {
-  animation: hc-search-handle 820ms ease-in-out infinite alternate;
-}
-
-.hc-action-button[data-action="dashboard"]:hover .hc-glyph-panel {
-  animation: hc-panel-open 900ms ease-in-out infinite alternate;
-  transform-origin: center bottom;
-}
-
-.hc-action-button[data-action="dashboard"]:hover .hc-glyph-arrow,
-.hc-action-button[data-action="login"]:hover .hc-glyph-arrow,
-.hc-action-button[data-action="arrow"]:hover .hc-glyph-arrow {
-  animation: hc-arrow-go 720ms ease-in-out infinite alternate;
-}
-
-.hc-action-button[data-action="login"]:hover .hc-glyph-door {
-  animation: hc-door-open 900ms ease-in-out infinite alternate;
-  transform-origin: left center;
-}
-
-.hc-action-button[data-action="assistant"]:hover .hc-glyph-chat {
-  animation: hc-chat-breathe 900ms ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
-.hc-action-button[data-action="assistant"]:hover .hc-glyph-spark {
-  animation: hc-spark 650ms ease-in-out infinite alternate;
-  transform-origin: center;
-}
-
 .hc-button-pending {
+  position: relative;
   gap: 10px;
   overflow: hidden;
   cursor: wait;
@@ -160,46 +101,6 @@
   animation: hc-mini-spin .72s linear infinite;
 }
 
-@keyframes hc-button-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
-}
-
-@keyframes hc-search-lens {
-  from { transform: translate(-0.5px, 0.3px) scale(0.96); }
-  to { transform: translate(1px, -0.8px) scale(1.08); }
-}
-
-@keyframes hc-search-handle {
-  from { transform: translate(0, 0); }
-  to { transform: translate(1.2px, 1.2px); }
-}
-
-@keyframes hc-panel-open {
-  from { transform: translateY(1px) scaleY(0.94); }
-  to { transform: translateY(-1.5px) scaleY(1.04); }
-}
-
-@keyframes hc-arrow-go {
-  from { transform: translateX(-1px); }
-  to { transform: translateX(2.5px); }
-}
-
-@keyframes hc-door-open {
-  from { transform: perspective(30px) rotateY(0deg); }
-  to { transform: perspective(30px) rotateY(-14deg); }
-}
-
-@keyframes hc-chat-breathe {
-  from { transform: translateY(1px) scale(0.97); }
-  to { transform: translateY(-1px) scale(1.04); }
-}
-
-@keyframes hc-spark {
-  from { transform: rotate(0deg) scale(0.88); opacity: 0.74; }
-  to { transform: rotate(12deg) scale(1.14); opacity: 1; }
-}
-
 @keyframes hc-mini-spin {
   to { transform: rotate(360deg); }
 }
@@ -209,21 +110,12 @@
   55%, 100% { transform: translateX(115%); }
 }
 
-@media (hover: none) {
-  :where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button):not(:disabled):hover {
-    transform: translateY(0);
-    filter: none;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  :where(button:not([class*="card"]):not([class*="Card"]), .button, a[class*="Button"], a[class*="button"], .hc-action-button),
-  .hc-action-glyph,
-  .hc-action-glyph *,
+  :is(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]),
   .hc-mini-spinner,
   .hc-button-pending::after {
     animation: none !important;
-    transition-duration: 0.01ms !important;
+    transition: none !important;
   }
 }
 
@@ -255,7 +147,8 @@
   border: 1px solid #a8d4ca;
   border-radius: var(--hc-segment-radius);
   background: #dff2ee;
-  transition: transform 320ms cubic-bezier(.22,.85,.3,1.04), scale 150ms ease-out;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), 0 2px 3px rgb(14 85 76 / .19);
+  transition: box-shadow 150ms ease, transform 320ms cubic-bezier(.22,.85,.3,1.04), scale 150ms ease-out;
 }
 
 .hc-segmented[data-selection="second"]::before {
@@ -287,10 +180,12 @@
 }
 
 .hc-segmented[data-selection] > button:not(:disabled):active {
+  box-shadow: var(--hc-button-recessed) !important;
   scale: .97;
 }
 
 .hc-segmented[data-selection]:has(> button:not(:disabled):active)::before {
+  box-shadow: inset 0 2px 4px rgb(14 85 76 / .18), inset 0 -2px 0 rgb(245 255 252 / .72);
   scale: .97 .92;
 }
 
@@ -304,9 +199,8 @@
 }
 
 /* Emergency links stay visually steady and respond immediately. */
-.hc-action-button[data-action="emergency"],
-.hc-action-button[data-action="emergency"] .hc-action-glyph,
-.hc-action-button[data-action="emergency"] .hc-action-glyph * {
+:is(.hc-action-button[data-action="emergency"], a[href^="tel:"], .hc-emergency-control):not([data-hc-native-control]) {
+  --hc-button-rim: rgb(255 228 235 / .5);
   transform: none;
   animation: none;
   transition: none;
@@ -323,6 +217,10 @@
 }
 
 @media (forced-colors: active) {
+  :where(button, a:is(.button, .hc-action-button, [class*="Button"], [class*="button"])):not([data-hc-native-control]):focus-visible {
+    outline-color: Highlight;
+  }
+
   .hc-segmented[data-selection] > button[aria-pressed="true"] {
     border-color: Highlight !important;
     color: Highlight !important;
