@@ -25,3 +25,20 @@ legacy-data.sql
 storage-manifest.json
 *.dump
 *.sql.gz
+
+
+# Local exports and signing material
+.envrc
+*.har
+*.jks
+*.keystore
+*.sqlite*
+*.backup
+*.sql.zip
+/.supabase/
+/supabase/.temp/
+/private/
+/exports/
+/secrets/
+service-account*.json
+credentials*.json

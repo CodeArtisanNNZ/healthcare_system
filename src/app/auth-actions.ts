@@ -33,7 +33,13 @@ function humanError(message: string, bn: boolean) {
       : "The server account-creation configuration is incomplete.";
   }
 
-  return message;
+  if (normalized.includes("invalid login"))
+    return bn ? "ইমেইল অথবা পাসওয়ার্ড ভুল।" : "Incorrect email or password.";
+  if (normalized.includes("email not confirmed"))
+    return bn ? "আগে ইমেইল যাচাই করুন।" : "Verify your email before signing in.";
+  return bn
+    ? "অনুরোধটি সম্পন্ন হয়নি। আবার চেষ্টা করুন।"
+    : "Unable to complete the request. Please try again.";
 }
 
 function failure(error: unknown, bn: boolean): ActionState {
@@ -143,8 +149,8 @@ export async function localizedRegister(
     if (result.status === "created") {
       return {
         success: bn
-          ? "অ্যাকাউন্ট তৈরি হয়েছে। এখন একই ইমেইল ও পাসওয়ার্ড দিয়ে লগ ইন করুন।"
-          : "Account created. Sign in with the same email and password.",
+          ? "অ্যাকাউন্ট তৈরি হয়েছে। লগ ইন করে সাবস্ক্রিপশন চালু করুন।"
+          : "Account created. Sign in to activate your membership.",
       };
     }
   } catch (error) {

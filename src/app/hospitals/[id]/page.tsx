@@ -27,7 +27,7 @@ export default async function HospitalProfile({
     .eq("status", "Active")
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
   if (!hospital) notFound();
 
   const image = await fileUrl("directory-images", hospital.image_path);

@@ -1,20 +1,26 @@
-# Healthcare Central architecture
+# Architecture
 
-Next.js App Router serves public directories, patient services and administrative pages. A booking starts in the relevant service page and crosses into server-side code before it can be stored.
+Healthcare Central uses a Model–View–Controller structure within Next.js App Router. The framework owns URL routing. Server actions handle submissions and server components render views.
 
-## Components
-
-| Component | Source | Responsibility |
+| Responsibility | Location | Example |
 | --- | --- | --- |
-| User experience | `src/app/`, `src/components/` | Service pages, patient dashboard and admin screens. |
-| Request handling | `src/app/actions.ts`, `src/app/api/`, `src/lib/auth.ts` | Form actions, HTTP endpoints and identity checks. |
-| Data and storage | `src/lib/supabase/`, `src/lib/storage.ts`, `supabase/migrations/` | Database clients, upload handling and schema changes. |
-| Symptom routing | `src/lib/clinical-reasoning.ts`, `src/lib/clinical-llm.ts` | Clinical logic and model integration. |
+| Models | [src/models](src/models) and [Supabase](supabase/migrations) | Entity validation, guest column selection, directory queries and database policies |
+| Views | [src/views](src/views), [components](src/components) and [pages](src/app) | Directory cards, forms and dashboards |
+| Controllers | [src/controllers](src/controllers) and route-specific server actions | Validate input, check the caller, request a write and refresh the view |
+| Services | [Assistant](src/services/assistant) and [AppLink](src/lib/applink.ts) | Route a query, compose a reply and check membership |
+| Infrastructure | [Supabase clients](src/lib/supabase) and [storage](src/lib/storage.ts) | Sessions, privileged server operations and signed file URLs |
+
+## Appointment request
+
+1. The [request page](src/app/appointments/request/page.tsx) checks membership and displays active provider choices.
+2. The [controller](src/controllers/appointments.ts) repeats the membership check before processing form input. It validates the requested time, area and provider.
+3. The patient session writes the request under database access policies. An administrator reviews it through a separate action.
+4. The patient can check the outcome in [appointment history](src/app/patient/appointments/page.tsx).
+
+## Assistant
+
+The [HTTP route](src/app/api/assistant/route.ts) delegates to the [controller](src/controllers/assistant.ts). The [request schema](src/models/assistant/contracts.ts) limits input. [Search](src/models/assistant/search.ts) retrieves results. [Routing](src/services/assistant/routing.ts) and [replies](src/services/assistant/replies.ts) separate clinical routing from wording.
 
 ## Maintenance
 
-Keep patient exports, uploaded records and migration inputs outside Git and `public/`. For changes to a patient workflow, check both the patient’s access and rejection of another account’s request.
-
-### Provider booking contacts
-
-Public migrations create the provider directory and the private contact tables. On a fresh database, an authorized administrator must populate booking numbers and email addresses separately in `doctor_private_contacts` and `caregiver_private_contacts`, using the matching provider IDs. Keep private import files under the ignored `migration-input/` directory. Existing databases retain their stored contacts.
+Keep page URLs and existing action imports stable. The [action index](src/app/actions.ts) forwards named exports. Use the relevant controller for new behavior. Keep framework entry points small. Test access rules with two separate patient accounts and an administrator in staging.

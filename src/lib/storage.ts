@@ -31,14 +31,14 @@ export async function upload(
   const db = await supabase();
   const { error } = await db.storage.from(bucket).upload(path, bytes, { contentType: file.type, upsert: false });
 
-  if (error) throw new Error("Upload failed: " + error.message);
+  if (error) throw new Error("Upload failed. Please try again.");
   return path;
 }
 
 export async function removeFile(bucket: string, path: string) {
   const db = await supabase();
   const { error } = await db.storage.from(bucket).remove([path]);
-  if (error) throw new Error("File removal failed: " + error.message);
+  if (error) throw new Error("File removal failed. Please try again.");
 }
 
 export async function fileUrl(bucket: string, path: string | null | undefined) {

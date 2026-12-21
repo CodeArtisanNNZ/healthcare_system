@@ -3,7 +3,13 @@ const config: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async redirects() {
+    const legacyAnatomy = ["", "-v2", "-v4", "-v5", "-v6", "-v7", "-v8", "-v9", "-v10", "-v11", "-v12"];
     return [
+      ...legacyAnatomy.map((suffix) => ({
+        source: "/anatomy-explorer" + suffix + ".html",
+        destination: "/anatomy-explorer-v13.html",
+        permanent: false,
+      })),
       {
         source: "/index.php",
         destination: "/",

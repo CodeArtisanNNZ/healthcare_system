@@ -158,7 +158,7 @@ export default async function AdminCaregiverRequests({ searchParams }: { searchP
     );
   }
 
-  const contactById = new Map(
+  const contactById = new Map<string,{phone:string|null;email:string|null;internal_notes:string|null}>(
     (contacts || []).map((contact) => [contact.caregiver_id, contact]),
   );
 

@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
 import styles from "./caregivers.module.css";
 
@@ -113,7 +112,6 @@ export default async function CaregiversPage({
 }: {
   searchParams: Promise<{ lang?: string }>;
 }) {
-  await requireUser("patient");
   const language = await getLanguage(searchParams);
   const bn = language === "bn";
   const requestHref = (careType?: string, patientType?: string) => {

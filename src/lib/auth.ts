@@ -24,7 +24,9 @@ export async function currentUser() {
   if (!user) return null;
   const { data, error } = await db
     .from("profiles")
-    .select("*")
+    .select(
+      "id,full_name,email,role,status,phone,address,date_of_birth,gender,blood_group,avatar_path,created_at",
+    )
     .eq("id", user.id)
     .single();
   if (error)

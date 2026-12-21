@@ -23,7 +23,7 @@ export default async function CaregiverProfile({
     .eq("status", "Active")
     .maybeSingle();
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
   if (!caregiver) notFound();
 
   const image = await fileUrl("directory-images", caregiver.image_path);

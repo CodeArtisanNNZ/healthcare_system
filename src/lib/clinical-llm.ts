@@ -253,11 +253,7 @@ async function openAiStructured<T>({
     const payload = (await response.json()) as ResponsePayload;
 
     if (!response.ok) {
-      console.error(
-        "Clinical LLM request failed",
-        response.status,
-        payload.error?.message || "Unknown OpenAI API error",
-      );
+      console.error("Clinical LLM request failed");
       return null;
     }
 
@@ -266,7 +262,7 @@ async function openAiStructured<T>({
 
     return JSON.parse(text) as T;
   } catch (error) {
-    console.error("Clinical LLM request error", error);
+    console.error("Clinical LLM request error");
     return null;
   }
 }

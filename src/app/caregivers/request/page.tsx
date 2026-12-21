@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/membership-guard";
 import { getLanguage } from "@/lib/language";
 import { healthcareLocations } from "@/lib/locations";
 import { ActionForm } from "@/components/action-form";
@@ -41,7 +41,7 @@ export default async function CaregiverRequestPage({
     lang?: string;
   }>;
 }) {
-  await requireUser("patient");
+  await requireMembership();
 
   const params = await searchParams;
   const language = await getLanguage(params);

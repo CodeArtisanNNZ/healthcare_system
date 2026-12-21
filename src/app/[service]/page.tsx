@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { currentUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
 import styles from "./service.module.css";
 
@@ -179,10 +178,7 @@ export default async function ServiceDetails({
     notFound();
   }
 
-  const [user, language] = await Promise.all([
-    currentUser(),
-    getLanguage(searchParams),
-  ]);
+  const language = await getLanguage(searchParams);
 
   const bn = language === "bn";
   const key = bn ? "bn" : "en";
@@ -211,22 +207,14 @@ export default async function ServiceDetails({
             href={
               emergency
                 ? "/emergency"
-                : user
-                  ? servicePath[service]
-                  : "/login"
+                : servicePath[service]
             }
           >
             {emergency
               ? bn
                 ? "জরুরি সহায়তা"
                 : "Emergency Help"
-              : user
-                ? bn
-                  ? "সেবা খুলুন"
-                  : "Open service"
-                : bn
-                  ? "ব্যবহার করতে লগ ইন করুন"
-                  : "Log in to access"}
+              : bn ? "সেবা খুলুন" : "Open service"}
           </Link>
         </div>
       </section>

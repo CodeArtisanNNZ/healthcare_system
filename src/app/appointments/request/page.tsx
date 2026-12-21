@@ -1,4 +1,4 @@
-import { requireUser } from "@/lib/auth";
+import { requireMembership } from "@/lib/membership-guard";
 import { supabase } from "@/lib/supabase/server";
 import { healthcareLocations } from "@/lib/locations";
 import { ActionForm } from "@/components/action-form";
@@ -11,7 +11,7 @@ export default async function AppointmentRequest({
 }: {
   searchParams: Promise<{ doctor?: string }>;
 }) {
-  await requireUser("patient");
+  await requireMembership();
 
   const selected = (await searchParams).doctor || "";
   const doctorId = z.uuid().safeParse(selected).success ? selected : "";
@@ -26,7 +26,7 @@ export default async function AppointmentRequest({
         .maybeSingle()
     : { data: null, error: null };
 
-  if (error) throw new Error(error.message);
+  if (error) throw new Error("Unable to load the requested information.");
 
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 

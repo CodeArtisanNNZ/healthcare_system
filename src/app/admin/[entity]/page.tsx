@@ -1,8 +1,8 @@
 import { requireUser } from "@/lib/auth";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { entities, type Row } from "@/lib/entities";
-import { directory, lookups, queryParams, type Params } from "@/lib/data";
+import { entities, type Row } from "@/models/entities";
+import { directory, lookups, queryParams, type Params } from "@/models/directory";
 import { Heading, Search, Fields, Empty, Pager } from "@/components/ui";
 import { ActionForm } from "@/components/action-form";
 import { saveEntity, deleteEntity, manageUser } from "@/app/actions";
@@ -42,7 +42,7 @@ export default async function AdminEntity({
     if (["Active", "Inactive"].includes(String(filters.status)))
       query = query.eq("status", String(filters.status));
     const { data: users, error } = await query;
-    if (error) throw new Error(error.message);
+    if (error) throw new Error("Unable to load the requested information.");
     return (
       <>
         <Heading title="User accounts">
@@ -316,7 +316,7 @@ export default async function AdminEntity({
         page * 24 - 1,
       );
 
-      if (error) throw new Error(error.message);
+      if (error) throw new Error("Unable to load the requested information.");
       rows = (data || []) as Row[];
       totalRows = count;
     }
