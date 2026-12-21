@@ -7,6 +7,14 @@
 - No real SMS, OTP verification, subscription, cancellation, database migration, or production deployment is authorized by a dry-run result. Read-only status calls also stay off until the correct ID and test-number activation are confirmed.
 - The contest submission has already been received and locked. Preserve any submitted repo, demo, and site links; use a replacement link only if the organizer accepts it.
 
+## Portal verification — 21 December 2026
+
+HCC_BD is APP_019329; the server rejects any other application ID, including the earlier HCCBD app. Portal screenshots confirm mobile-originated and mobile-terminated SMS are enabled, short code 21213, keyword hcc_bd, 5 messages/second and 20,000/day. Incoming SMS charging is disabled; outgoing SMS is configured at BDT 2 per SMS, payable by the subscriber. Optional booking SMS consent explicitly discloses this tariff. Confirm any taxes and OTP-specific charging before enablement.
+
+The configured incoming SMS URL is https://healthcare-system-m5q5.vercel.app/api/applink/sms/receive. This branch does not yet implement incoming SMS ingestion: AppLink must confirm a trusted callback authentication mechanism and payload for this app before accepting incoming traffic. Do not create a publicly accessible route that trusts a caller-supplied application ID alone. Do not enable automated SMS replies or paid operations during this verification.
+
+Subscription price/frequency, API password, authorized test-number operation, provider egress-IP acceptance and isolated staging database are still required. Vercel preview feature switches remain off until verified.
+
 ## Official references
 
 - [Application provisioning](https://dev.applink.com.bd/docs/provisioning)
