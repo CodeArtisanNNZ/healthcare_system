@@ -26,3 +26,8 @@ export function analyzeBundledSeed(input:unknown){
  // rules/specialties/templates. No patient identifiers or raw text returned.
  return {...analyzePilotDraft(snapshot,input),knowledge:bundledSeedInfo};
 }
+
+const catalogAliases = new Map<string,{locale:string;expression:string}[]>();
+for(const a of bundle.aliases){if(a.status==='inactive')continue;const rows=catalogAliases.get(a.symptom_id)??[];rows.push({locale:a.locale,expression:a.expression});catalogAliases.set(a.symptom_id,rows);}
+const lexicalCatalog=deepFreeze(bundle.symptoms.map(s=>({id:s.id,code:s.code,name_en:s.name_en,name_bn:s.name_bn,category:s.category,aliases:catalogAliases.get(s.id)??[]})));
+export function getBundledLexicalCatalog(){return lexicalCatalog;}

@@ -1,6 +1,8 @@
 "use client";
 import {useEffect,useRef,useState,type FormEvent,type KeyboardEvent} from "react";
 import {HealthcareAssistant} from "./healthcare-assistant";
+import {PrivateBrainSymptomPicker} from "./private-brain-symptom-picker";
+import type {LexicalOption} from "@/lib/hcc-brain/pilot/selection-search";
 import styles from "./healthcare-assistant.module.css";
 type Mention={id:string;name:string;assertion:string;temporal:string;subject:string;uncertain:boolean;alternatives?:{id:string;name:string}[];duration?:{kind:string;value?:number;unit?:string}};
 type Result={requestId:string;knowledgeVersion:string;language:string;status:"recognized"|"clarification";mentions:Mention[];clarificationReason?:"ambiguous-period-wording";clinicalEvaluation:"not_performed";recommendationsPermitted:false;knowledge:{source:"bundled-development-seed";persistedCustomKnowledge:false;concepts:number;aliases:number;sourceRevision:string}};
@@ -8,7 +10,7 @@ type Turn={id:string;text:string;result?:Result;error?:string};
 
 /** The normal Assistant is unchanged, mounted separately from synthetic chat.
  * The server page renders this wrapper only for the verified owner. */
-export function OwnerAssistantWorkspace({language}:{language:"en"|"bn"}){
+export function OwnerAssistantWorkspace({language,options}:{language:"en"|"bn";options:readonly LexicalOption[]}){
  const [brainMode,setBrainMode]=useState(false);
  return <>
   <div className={styles.privateBrainModes} aria-label="Assistant mode">
@@ -16,12 +18,13 @@ export function OwnerAssistantWorkspace({language}:{language:"en"|"bn"}){
    <button type="button" className={brainMode?"button":"button secondary"} aria-pressed={brainMode} onClick={()=>setBrainMode(true)}>Brain test (private, synthetic only)</button>
   </div>
   <div hidden={brainMode}><HealthcareAssistant language={language}/></div>
-  {brainMode&&<PrivateBrainTestChat language={language}/>}
+  {brainMode&&<PrivateBrainTestChat language={language} options={options}/>}
  </>;
 }
 
-function PrivateBrainTestChat({language}:{language:"en"|"bn"}){
+function PrivateBrainTestChat({language,options}:{language:"en"|"bn";options:readonly LexicalOption[]}){
  const bn=language==="bn";
+ const [picker,setPicker]=useState(false);
  const [query,setQuery]=useState(""),[synthetic,setSynthetic]=useState(false),[busy,setBusy]=useState(false),[turns,setTurns]=useState<Turn[]>([]),[notice,setNotice]=useState("");
  const latest=useRef<HTMLDivElement|null>(null),active=useRef<AbortController|null>(null);
  useEffect(()=>()=>active.current?.abort(),[]);
@@ -47,6 +50,12 @@ function PrivateBrainTestChat({language}:{language:"en"|"bn"}){
    <p className={styles.headingCopy}>English, বাংলা and Banglish vocabulary matching only. Use invented examples, never personal medical information.</p>
    <p className={styles.privateBrainSource}><strong>Knowledge source:</strong> Expanded bundled lexical training set (unreviewed). Saved Brain Studio edits are not connected to this test. Clinical evaluation is disabled.</p>
   </div>
+  <div className={styles.pickerMode} aria-label="Private input format">
+   <button type="button" className={picker?"button secondary":"button"} aria-pressed={!picker} disabled={busy} onClick={()=>{setPicker(false);setSynthetic(false);}}>Type wording</button>
+   <button type="button" className={picker?"button":"button secondary"} aria-pressed={picker} disabled={busy} onClick={()=>{setPicker(true);setSynthetic(false);}}>Choose symptoms</button>
+  </div>
+  {picker&&<PrivateBrainSymptomPicker options={options} language={language}/>}
+  <div hidden={picker}>
   <div className={styles.chatWindow} aria-live="polite">
    {turns.map(turn=><div key={turn.id}>
     <div className={styles.userRow}><div className={styles.userBubble}>{turn.text}</div></div>
@@ -70,5 +79,6 @@ function PrivateBrainTestChat({language}:{language:"en"|"bn"}){
    {notice&&<p role="alert" className={styles.privateBrainError}>{notice}</p>}
    <p className={styles.privateBrainMeta}>Private test only. Up to 5 requests/min shared with your account's search quota. No clinical evaluation, booking, saved chat or external AI call.</p>
   </form>
+  </div>
  </section>;
 }
