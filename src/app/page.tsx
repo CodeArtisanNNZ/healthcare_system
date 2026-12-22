@@ -157,6 +157,21 @@ export default async function Home({
         </Link>
       </div>
 
+      <nav className={styles.stickyActions} aria-label={bn ? "দ্রুত স্বাস্থ্যসেবা" : "Quick healthcare actions"}>
+        <div className={styles.stickyActionsInner}>
+          <span className={styles.stickyLabel}>
+            {bn ? "প্রয়োজনের সময়" : "Care when you need it"}
+          </span>
+          <Link href="/doctors" className={styles.solidCta} data-hc-tactile="prominent">
+            {bn ? "ডাক্তার খুঁজুন" : "Find a doctor"}
+            <span aria-hidden="true">→</span>
+          </Link>
+          <Link href="/appointments/request" className={styles.outlineCta} data-hc-tactile="prominent">
+            {bn ? "অ্যাপয়েন্টমেন্টের অনুরোধ" : "Request an appointment"}
+          </Link>
+        </div>
+      </nav>
+
       <section
         className={styles.services}
         id="services"
