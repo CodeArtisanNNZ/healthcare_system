@@ -1,11 +1,11 @@
-import { developmentVocabulary } from "../knowledge/database/development-vocabulary";
+import { trainingVocabulary } from "../knowledge/database/training-vocabulary";
 import { knowledgeContentSchema, type KnowledgeSnapshot } from "../contracts/knowledge-provider";
 import { contentHash, deepFreeze } from "../utils/immutable";
 import { analyzePilotDraft } from "./lexical";
 
-// Actual Phase 8 development vocabulary, not a database, reviewed medical
+// Expanded original unreviewed training vocabulary, not a database, reviewed medical
 // knowledge or the owner's editable Brain Studio draft.
-const bundle=developmentVocabulary();
+const bundle=trainingVocabulary();
 const content=knowledgeContentSchema.parse({
  symptoms:bundle.symptoms.map(s=>({id:s.id,canonicalName:s.name_en,expression:s.name_en,locale:"en"})),
  aliases:bundle.aliases.filter(a=>a.status!=="inactive").map(a=>({id:a.id,symptomId:a.symptom_id,expression:a.expression,locale:a.locale})),
@@ -13,12 +13,12 @@ const content=knowledgeContentSchema.parse({
  rules:[],specialtyMappings:[],followUpQuestions:[],responseTemplates:[]
 });
 const snapshot:KnowledgeSnapshot=deepFreeze({...content,version:{
- id:"61b4a25a-5487-46ca-8b98-30e931e33af6",status:"draft",provenance:"studio-development-draft",
- contentHash:contentHash(content),replacesVersionId:null
+ id:"b8131a23-0a6a-4e45-8679-5565a07f3bc0",status:"draft",provenance:"studio-development-draft",
+ contentHash:contentHash(content),replacesVersionId:"61b4a25a-5487-46ca-8b98-30e931e33af6"
 }});
 export const bundledSeedInfo=Object.freeze({
- source:"bundled-development-seed" as const,sourceRevision:"79716ba2c8ff4aeb4602a43df07e107a8d6dccd6",
- engineRevision:"825d1c28fb084737908a498403178ae5fb035cac",persistedCustomKnowledge:false as const,
+ source:"bundled-development-seed" as const,sourceRevision:"hcc-brain-lexical-training-v1",
+ engineRevision:"lexical-training-v1",baseRevision:"c29651b4b2ec93356c89ab348ee748a5b8dbd819",trainingVersion:"lexical-v1",persistedCustomKnowledge:false as const,
  concepts:content.symptoms.length,aliases:content.aliases.length
 });
 export function analyzeBundledSeed(input:unknown){

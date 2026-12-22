@@ -2,8 +2,8 @@
 import {useEffect,useRef,useState,type FormEvent,type KeyboardEvent} from "react";
 import {HealthcareAssistant} from "./healthcare-assistant";
 import styles from "./healthcare-assistant.module.css";
-type Mention={id:string;name:string;assertion:string;temporal:string;subject:string;uncertain:boolean};
-type Result={requestId:string;knowledgeVersion:string;language:string;status:"recognized"|"clarification";mentions:Mention[];clinicalEvaluation:"not_performed";recommendationsPermitted:false;knowledge:{source:"bundled-development-seed";persistedCustomKnowledge:false;concepts:number;aliases:number;sourceRevision:string}};
+type Mention={id:string;name:string;assertion:string;temporal:string;subject:string;uncertain:boolean;alternatives?:{id:string;name:string}[];duration?:{kind:string;value?:number;unit?:string}};
+type Result={requestId:string;knowledgeVersion:string;language:string;status:"recognized"|"clarification";mentions:Mention[];clarificationReason?:"ambiguous-period-wording";clinicalEvaluation:"not_performed";recommendationsPermitted:false;knowledge:{source:"bundled-development-seed";persistedCustomKnowledge:false;concepts:number;aliases:number;sourceRevision:string}};
 type Turn={id:string;text:string;result?:Result;error?:string};
 
 /** The normal Assistant is unchanged, mounted separately from synthetic chat.
@@ -45,7 +45,7 @@ function PrivateBrainTestChat({language}:{language:"en"|"bn"}){
   <div className={styles.heading}>
    <span className={styles.label}>PRIVATE • SYNTHETIC TEST</span><h2 id="private-brain-title">HCC Brain language test</h2>
    <p className={styles.headingCopy}>English, বাংলা and Banglish vocabulary matching only. Use invented examples, never personal medical information.</p>
-   <p className={styles.privateBrainSource}><strong>Knowledge source:</strong> Bundled development seed from Phase 8. Saved Brain Studio edits are not connected to this test. Clinical evaluation is disabled.</p>
+   <p className={styles.privateBrainSource}><strong>Knowledge source:</strong> Expanded bundled lexical training set (unreviewed). Saved Brain Studio edits are not connected to this test. Clinical evaluation is disabled.</p>
   </div>
   <div className={styles.chatWindow} aria-live="polite">
    {turns.map(turn=><div key={turn.id}>
@@ -53,7 +53,8 @@ function PrivateBrainTestChat({language}:{language:"en"|"bn"}){
     {turn.result&&<div className={styles.assistantRow}><div className={styles.assistantBubble}>
      <p className={styles.replyText}><strong>{turn.result.status==="recognized"?"Lexical label recognized.":"Uncertain or unknown wording — clarification required."}</strong> This is text matching, not a medical evaluation.</p>
      <p className={styles.privateBrainMeta}>Language: {turn.result.language} · Seed: {turn.result.knowledge.concepts} concepts / {turn.result.knowledge.aliases} aliases</p>
-     {turn.result.mentions.length?<div className={styles.results}>{turn.result.mentions.map((m,i)=><article className={styles.resultCard} key={m.id+"-"+i}><div className={styles.resultMain}><h4>{m.name}</h4><p className={styles.subtitle}>Assertion: {m.assertion} · Time: {m.temporal} · Subject: {m.subject}{m.uncertain?" · Uncertain":""}</p></div></article>)}</div>:<p className={styles.replyText}>No vocabulary label was recognized. There is no medical safety conclusion.</p>}
+     {turn.result.clarificationReason==="ambiguous-period-wording"&&<p className={styles.replyText}>{bn?"‘পিরিয়ড অফ’ বলতে কী বোঝানো হয়েছে—দেরি, মিস হয়েছে, বন্ধ হয়েছে, নাকি অন্য কোনো অর্থ?":"What does “period off” mean in this fictional example: late, missed, stopped, or a different meaning?"}</p>}
+     {turn.result.mentions.length?<div className={styles.results}>{turn.result.mentions.map((m,i)=><article className={styles.resultCard} key={m.id+"-"+i}><div className={styles.resultMain}><h4>{m.name}</h4><p className={styles.subtitle}>Assertion: {m.assertion} · Time: {m.temporal} · Subject: {m.subject}{m.uncertain?" · Uncertain":""}{m.duration?.value&&m.duration.unit? " · Duration wording: "+m.duration.value+" "+m.duration.unit:""}</p>{m.alternatives?.length?<p className={styles.subtitle}>Possible wording labels: {m.alternatives.map(x=>x.name).join(" / ")}</p>:null}</div></article>)}</div>:<p className={styles.replyText}>No vocabulary label was recognized. There is no medical safety conclusion.</p>}
      <p className={styles.privateBrainMeta}>Clinical evaluation: not performed · Recommendations: disabled</p>
     </div></div>}
     {turn.error&&<p className={styles.privateBrainError} role="alert">{turn.error}</p>}

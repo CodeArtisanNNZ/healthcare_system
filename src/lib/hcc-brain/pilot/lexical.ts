@@ -15,6 +15,9 @@ export function analyzePilotDraft(snapshot:KnowledgeSnapshot,input:unknown){
  const normalized=normalizeMultilingual(p.text),language=detectMultilingual(normalized,snapshot);
  const r=new MultilingualSearchEngine({timeoutMs:250}).search(normalized.original,language.tokens,snapshot,new AbortController().signal);
  const a=recognizeContext(normalized.original,r.mentions.map(({evidence,...m})=>({...m,matchEvidence:evidence})));
- const uncertain=r.budgetExceeded||r.candidateLimitExceeded||a.uncertainty||!a.mentions.length||a.mentions.some(m=>m.ambiguity);
- return {requestId:randomUUID(),knowledgeVersion:v.id,language:language.language,status:uncertain?"clarification":"recognized",mentions:a.mentions.map(m=>({id:m.symptomId,name:m.canonicalName,assertion:m.assertion,temporal:m.temporal,subject:m.subject,uncertain:m.uncertain||m.ambiguity})),clinicalEvaluation:"not_performed" as const,recommendationsPermitted:false as const};
+ // The unspecific phrase may mean a delayed, missed, or stopped menstrual period, or a nonmedical period.
+ // Do not map it to a medical condition; request wording clarification and keep other independent mentions.
+ const ambiguousPeriod=/(?<![\p{L}\p{M}])(?:period\s+(?:is\s+)?(?:off|bondho|bondo|stopped)|(?:mashik|masik)\s+(?:bondho|bondo|off)|(?:মাসিক|পিরিয়ড|পিরিয়ড)\s*(?:বন্ধ|অফ))(?![\p{L}\p{M}])/iu.test(p.text);
+ const uncertain=ambiguousPeriod||r.budgetExceeded||r.candidateLimitExceeded||a.uncertainty||!a.mentions.length||a.mentions.some(m=>m.ambiguity);
+ return {requestId:randomUUID(),knowledgeVersion:v.id,language:language.language,status:uncertain?"clarification":"recognized",mentions:a.mentions.map(m=>({id:m.symptomId,name:m.canonicalName,assertion:m.assertion,temporal:m.temporal,subject:m.subject,uncertain:m.uncertain||m.ambiguity,...(m.duration?{duration:m.duration}:{}),...(m.ambiguity?{alternatives:m.candidates.filter(c=>m.textSimilarityScore-c.textSimilarityScore<=.05).map(c=>({id:c.symptomId,name:c.canonicalName}))}: {})})),...(ambiguousPeriod?{clarificationReason:"ambiguous-period-wording" as const}:{}),clinicalEvaluation:"not_performed" as const,recommendationsPermitted:false as const};
 }
