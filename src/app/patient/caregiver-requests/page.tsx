@@ -1,3 +1,4 @@
+import { Badge, Card } from "@/components/design-system";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
@@ -52,8 +53,8 @@ export default async function PatientCaregiverRequests() {
 
       <div className="stack">
         {requests?.map((request) => (
-          <article className="card" key={request.id}>
-            <p className="eyebrow">{request.status}</p>
+          <Card as="article" key={request.id}>
+            <p><Badge>{request.status}</Badge></p>
             <h2>{request.care_type}</h2>
 
             <div className="form-grid">
@@ -164,7 +165,7 @@ export default async function PatientCaregiverRequests() {
                 preferences. Contact details are shared after assignment.
               </p>
             ) : null}
-          </article>
+          </Card>
         ))}
       </div>
 

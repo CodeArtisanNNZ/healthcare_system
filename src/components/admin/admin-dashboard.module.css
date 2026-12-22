@@ -4,3 +4,11 @@
 @media (hover: hover) {
   .task:hover, .directoryCard:hover { box-shadow: var(--hc-matte-card-hover); }
 }
+
+/* The admin retains its role-specific layout and live matte material. */
+.hero,.task,.directoryCard {
+  box-shadow: var(--hc-matte-card);
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}

@@ -284,24 +284,24 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
   box-shadow: var(--hc-matte-card);
 }
 .card, .aware-about, .callout, .aware-shell {
-  border-radius: 20px;
+  border-radius: var(--hc-radius-card);
 }
 .icon, .orbit-label, .admin-status-pill, .portal-nav a,
 .notice:not(.setup), .hc-action-glyph {
   box-shadow: var(--hc-matte-control);
 }
 :is(.button, .hc-action-button, a[data-hc-tactile], button[type="submit"]):not([data-hc-native-control], .hc-emergency-control, [data-action="emergency"], [href^="tel:"]) {
-  border-radius: 999px;
+  border-radius: var(--hc-radius-button);
 }
 .hc-segmented[data-selection] {
   box-shadow: var(--hc-matte-inset);
-  border-radius: 999px;
+  border-radius: var(--hc-radius-button);
   --hc-segment-radius: 999px;
 }
-.hc-segmented[data-selection]::before { border-radius: 999px; }
+.hc-segmented[data-selection]::before { border-radius: var(--hc-radius-button); }
 
 :is(input, select, textarea):not([type="hidden"], [type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="button"], [type="reset"], [data-hc-native-control], [data-hc-composer] textarea, .aware-chat-box textarea) {
-  border-radius: 14px;
+  border-radius: var(--hc-radius-field);
   box-shadow: var(--hc-matte-inset);
   transition: box-shadow 180ms var(--hc-matte-ease), border-color 180ms ease, background-color 180ms ease;
 }

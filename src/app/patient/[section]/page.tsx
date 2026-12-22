@@ -224,6 +224,7 @@ export default async function PatientSection({
             <ActionForm
               action={deleteRecord}
               label="Delete file"
+              variant="destructive"
               confirm="Permanently delete this file?"
             >
               <input type="hidden" name="id" value={r.id} />

@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  background: #f8fbfa;
+  background: var(--hc-page-bg);
   color: #123b38;
 }
 
@@ -35,7 +35,7 @@
 
 .hero h1 {
   margin: 0 0 16px;
-  font-size: clamp(42px, 6vw, 68px);
+  font-size: var(--hc-hero-size);
   line-height: 1;
   letter-spacing: -0.045em;
 }
@@ -116,5 +116,5 @@
   }
 }
 
-.grid article { box-shadow: var(--hc-matte-card); border-radius: 18px; }
-.primaryButton { border-radius: 999px; }
+.grid article { box-shadow: var(--hc-matte-card); border-radius: var(--hc-radius-card); }
+.primaryButton { border-radius: var(--hc-radius-button); }

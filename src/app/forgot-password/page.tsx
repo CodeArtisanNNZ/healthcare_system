@@ -1,8 +1,9 @@
+import { Card } from "@/components/design-system";
 import { ActionForm } from "@/components/action-form";
 import { resetPassword } from "../actions";
 export default function Forgot() {
   return (
-    <section className="auth card">
+    <Card as="section" className="auth">
       <h1>Reset your password.</h1>
       <ActionForm action={resetPassword} label="Send reset link">
         <label>
@@ -10,6 +11,6 @@ export default function Forgot() {
           <input name="email" type="email" required autoComplete="email" />
         </label>
       </ActionForm>
-    </section>
+    </Card>
   );
 }

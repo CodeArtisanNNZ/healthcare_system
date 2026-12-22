@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { entities, type Row, type Entity } from "@/lib/entities";
 import { fileUrl } from "@/lib/storage";
+import { PageHeader, Card, Button, GlassIcon } from "./design-system";
 
 export function Heading({
   eyebrow = "HEALTHCARE CENTRAL",
@@ -12,13 +13,7 @@ export function Heading({
   title: string;
   children?: ReactNode;
 }) {
-  return (
-    <div className="page-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      {children && <div className="muted">{children}</div>}
-    </div>
-  );
+  return <PageHeader eyebrow={eyebrow} title={title}>{children}</PageHeader>;
 }
 
 export function Search({
@@ -35,7 +30,7 @@ export function Search({
       <label className="sr-only" htmlFor="q">{placeholder}</label>
       <input id="q" name="q" defaultValue={q} placeholder={placeholder} maxLength={160} />
       {extras}
-      <button className="hc-action-button" data-action="search">Search</button>
+      <Button className="hc-action-button" data-action="search" type="submit"><GlassIcon kind="search"/>Search</Button>
     </form>
   );
 }
@@ -164,7 +159,7 @@ export async function DirectoryCard({
   const eyebrow = specialty || (kind === "hospitals" && row.category ? String(row.category) : entity.singular);
 
   return (
-    <article className="card directory-card">
+    <Card as="article" className="directory-card">
       {image && <img className="directory-image" src={image} alt={String(row[entity.nameKey])} />}
       <div>
         <p className="eyebrow">{eyebrow}</p>
@@ -232,6 +227,6 @@ export async function DirectoryCard({
           )}
         </div>
       </div>
-    </article>
+    </Card>
   );
 }

@@ -1,17 +1,17 @@
 .shell {
   width: 100%;
   min-width: 0;
-  min-height: calc(100vh - 190px);
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  background: #fbfdfc;
+  background: var(--hc-panel);
   color: #1e3f3c;
 }
 
 .heading {
   width: min(720px, calc(100% - 48px));
   margin: 0 auto;
-  padding: 78px 0 18px;
+  padding: var(--hc-space-5) 0 var(--hc-space-4);
   text-align: center;
 }
 
@@ -738,6 +738,9 @@
   .composer { box-shadow: var(--hc-matte-card) !important; }
   .locationField select, .inputRow textarea { box-shadow: var(--hc-matte-inset) !important; }
 }
+
+.shell {border-radius:var(--hc-radius-card);border:1px solid var(--hc-border);box-shadow:var(--hc-matte-card);overflow:hidden}
+.heading h2 {font-size:var(--hc-heading-size)}
 
 /* Do not texture emergency resources, diagrams or chat text itself. */
 .shell, .composer,

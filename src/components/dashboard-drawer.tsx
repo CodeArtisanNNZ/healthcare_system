@@ -34,9 +34,11 @@ function PhoneIcon() {
 
 export function DashboardDrawer({
   bn,
+  role,
   logoutAction,
 }: {
   bn: boolean;
+  role: "patient" | "doctor" | "admin";
   logoutAction: LogoutAction;
 }) {
   const [open, setOpen] = useState(false);
@@ -61,7 +63,7 @@ export function DashboardDrawer({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const links = [
+  const patientLinks = [
     ["/", bn ? "হোম" : "Home"],
     ["/patient", bn ? "ড্যাশবোর্ড" : "Dashboard"],
     ["/patient/search", bn ? "ডাক্তার খুঁজুন" : "Find a doctor"],
@@ -73,8 +75,11 @@ export function DashboardDrawer({
     ["/patient/prescriptions", bn ? "প্রেসক্রিপশন" : "Prescriptions"],
     ["/patient/reports", bn ? "ল্যাব রিপোর্ট" : "Lab reports"],
     ["/patient/profile", bn ? "আমার প্রোফাইল" : "My profile"],
+    ["/patient/appointments", bn ? "অ্যাপয়েন্টমেন্ট" : "My appointments"],
+    ["/patient/caregiver-requests", bn ? "কেয়ার অনুরোধ" : "My care requests"],
     ["/about", bn ? "আমাদের সম্পর্কে" : "About"],
   ] as const;
+  const links = role === "patient" ? patientLinks : [["/", bn ? "হোম" : "Home"], [role === "admin" ? "/admin" : "/doctor", bn ? "ড্যাশবোর্ড" : "Dashboard"], ["/emergency", bn ? "জরুরি সহায়তা" : "Emergency help"], ["/about", bn ? "আমাদের সম্পর্কে" : "About"]] as const;
 
   return (
     <>
@@ -102,6 +107,7 @@ export function DashboardDrawer({
         id="dashboard-drawer"
         className={`${styles.menuPanel} ${open ? styles.menuPanelOpen : ""}`}
         aria-hidden={!open}
+        inert={!open}
       >
         <div className={styles.menuHeader}>
           <div className={styles.menuIdentity}>

@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -35,7 +36,7 @@ export default async function Medicine({
   if (offerError) throw new Error(offerError.message);
 
   return (
-    <div className={`container section ${styles.page}`}>
+    <PageContainer className={styles.page}>
       <Link className={styles.back} href="/medicines">
         ← Back to medicine search
       </Link>
@@ -88,6 +89,6 @@ export default async function Medicine({
       ) : (
         <Empty>No seller offers have been added for this medicine.</Empty>
       )}
-    </div>
+    </PageContainer>
   );
 }

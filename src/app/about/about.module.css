@@ -1,13 +1,11 @@
 .page {
-  background: #f7fbfa;
+  background: var(--hc-page-bg);
   color: #123b38;
 }
 
 .hero {
   padding: 78px 5% 64px;
-  background:
-    radial-gradient(circle at 85% 18%, rgba(13, 148, 141, 0.08), transparent 28%),
-    linear-gradient(180deg, #ffffff, #f7fbfa);
+  background: var(--hc-panel);
   border-bottom: 1px solid #dceae7;
 }
 
@@ -33,7 +31,7 @@
 .hero h1 {
   max-width: 920px;
   margin: 0;
-  font-size: clamp(42px, 6vw, 76px);
+  font-size: var(--hc-hero-size);
   line-height: 0.98;
   letter-spacing: -0.045em;
   font-weight: 820;
@@ -323,5 +321,5 @@
 
 .storyCard, .quoteCard, .principles > div, .ctaSection { box-shadow: var(--hc-matte-card); }
 .storyCard > span, .founderInitials { box-shadow: var(--hc-matte-control); }
-.primary, .secondary { border-radius: 999px; box-shadow: var(--hc-matte-control); }
+.primary, .secondary { border-radius: var(--hc-radius-button); box-shadow: var(--hc-matte-control); }
 .primary:active, .secondary:active { box-shadow: var(--hc-matte-inset); }

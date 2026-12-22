@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { healthcareLocations } from "@/lib/locations";
@@ -31,7 +32,7 @@ export default async function AppointmentRequest({
   const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
   return (
-    <div className="container section">
+    <PageContainer>
       <Heading eyebrow="PATIENT REQUEST" title="Request an appointment">
         Tell us your symptoms or reason for the visit, where you can visit and
         when you are available. Your selected doctor will be saved with the
@@ -130,6 +131,6 @@ export default async function AppointmentRequest({
           </p>
         </ActionForm>
       </div>
-    </div>
+    </PageContainer>
   );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PatientAppFrame } from "@/components/patient-app-frame";
+import { fileUrl } from "@/lib/storage";
 import { currentUser } from "@/lib/auth";
 import { configured } from "@/lib/supabase/server";
 import { getLanguage } from "@/lib/language";
@@ -12,6 +14,7 @@ import "./globals.css";
 import "./interaction-effects.css";
 import "./eye-comfort.css";
 import "./directory-enhancements.css";
+import "./design-system.css";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +32,7 @@ export default async function Layout({
 }) {
   const [user, language] = await Promise.all([currentUser(), getLanguage()]);
   const bn = language === "bn";
+  const patient = user?.role === "patient" && user.status === "Active" ? { name: user.full_name, avatar: await fileUrl("avatars", user.avatar_path) } : null;
 
   return (
     <html lang={language}>
@@ -50,7 +54,7 @@ export default async function Layout({
             aria-label={bn ? "প্রধান নেভিগেশন" : "Main navigation"}
           >
             {user ? (
-              <DashboardDrawer bn={bn} logoutAction={logout} />
+              <DashboardDrawer bn={bn} role={user.role} logoutAction={logout} />
             ) : (
               <>
                 <Link className={styles.desktopLink} href="/">
@@ -100,7 +104,7 @@ export default async function Layout({
           </div>
         )}
 
-        <main id="main">{children}</main>
+        <main id="main">{patient ? <PatientAppFrame user={patient} bn={bn}>{children}</PatientAppFrame> : children}</main>
 
         <footer className={styles.footer}>
           <div className={styles.footerBrand}>

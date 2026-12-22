@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import { requireUser } from "@/lib/auth";
 import { directory, queryParams, type Params } from "@/lib/data";
 import { healthcareLocations } from "@/lib/locations";
@@ -31,7 +32,7 @@ export default async function HospitalsPage({
   const rows = await directory("hospitals", q, page, location, { category });
 
   return (
-    <div className="container section">
+    <PageContainer>
       <Heading title="Hospitals" eyebrow="HEALTHCARE DIRECTORY">
         Hospitals are listed A–Z by default. Search by hospital name, category, department or Dhaka area; close spellings are matched automatically.
       </Heading>
@@ -75,6 +76,6 @@ export default async function HospitalsPage({
         path="/hospitals"
         filters={{ category }}
       />
-    </div>
+    </PageContainer>
   );
 }
