@@ -13,3 +13,5 @@ This is a nonpatient software release candidate. Do not merge, deploy or run mig
 
 ## Rollback / incident
 Disable new staging API first; preserve metadata-only diagnostic events. Roll staging vocabulary back only to known previously published compatible ancestor via separate publisher. Verify pointer digest and replay invented reference examples; stale sessions fail closed and analyzer cache invalidates. Restore a verified offline backup to fresh directory, never overwrite source. Existing live app unaffected. Clinically withdrawn/unreviewed rules cannot be restored into patient service; clinical publication remains unavailable. No production migration/deployment was requested or performed.
+
+CI/reproducibility note: use `node --import tsx --test --test-concurrency=2 tests/*.test.ts` for the full isolated test suite (observed 206/206 passed). Default test concurrency under simultaneous browser/build activity caused two time-budget-sensitive fuzzy test failures; production bounds have not been relaxed. Hosted CI has not been executed; local test and build results only.

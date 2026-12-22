@@ -44,13 +44,25 @@ async function get(path,cookie="",lang="en"){const r=await fetch(app+path,{heade
 async function post(path,body,cookie="",origin){const r=await fetch(app+path,{method:"POST",headers:{"Content-Type":"application/json",Cookie:cookie,...(origin?{Origin:origin}:{})},body:JSON.stringify(body),redirect:"manual",signal:AbortSignal.timeout(15000)});return {status:r.status,body:await r.text()};}
 function status(r,w){assert.equal(r.status,w,JSON.stringify({status:r.status,location:r.location,body:r.body.slice(0,100)}));}
 function heading(r,p){status(r,200);assert.match(r.body,p);}
-function redirect(r,path){assert.ok([307,308].includes(r.status),String(r.status));assert.ok(r.location?.startsWith(path),String(r.location));}
+function redirect(r,path){
+ if([307,308].includes(r.status)){assert.ok(r.location&&new URL(r.location,app).pathname===path,String(r.location));return;}
+ assert.equal(r.status,200,"Unexpected redirect status");
+ // App Router may stream its redirect after HTTP headers were sent. Require an
+ // actual Next redirect digest or its page-redirect meta, never a generic 200.
+ const d=r.body.match(/NEXT_REDIRECT;[^;]+;([^;]+);(?:307|308);/);
+ const meta=r.body.match(/<meta\b[^>]*id="__next-page-redirect"[^>]*content="[^"]*?url=([^"]+)"/i);
+ const target=d?.[1]??meta?.[1];
+ assert.ok(target,"Missing streamed redirect marker; found "+(r.body.match(/.{0,30}NEXT_REDIRECT.{0,150}/)?.[0]??"none"));
+ assert.equal(new URL(target.replace(/&amp;/g,"&"),app).pathname,path);
+}
 try{
  for(let i=0;i<60;i++){if(child.exitCode!==null)throw Error("Local app stopped: "+log);try{await fetch(app,{signal:AbortSignal.timeout(1000)});break;}catch{await new Promise(r=>setTimeout(r,250));}}
  const patient=await session("patient"),doctor=await session("doctor"),admin=await session("admin"),inactive=await session("inactive");
  for(const [path,pattern] of [["/",/Healthcare Central/],["/about",/Healthcare Central/],["/login",/Sign in|Log in|Login/i],["/register",/account/i],["/forgot-password",/Reset your password/],["/emergency",/Need urgent help/],["/emergency?lang=bn",/জরুরি সহায়তা প্রয়োজন/],["/services/doctor",/Doctor/i],["/services/medicine",/Medicine/i],["/services/hospital",/Hospital/i],["/services/lab-test",/Lab/i],["/services/caregiver",/Caregiver/i],["/services/ambulance",/Ambulance/i]])await check("public "+path,async()=>heading(await get(path),pattern));
  for(const path of ["/patient","/patient/profile","/patient/prescriptions","/patient/reports","/patient/appointments","/patient/caregiver-requests","/doctors","/hospitals","/medicines","/lab-tests","/caregivers","/caregivers/request","/appointments/request","/doctor","/admin","/admin/appointments","/admin/caregiver-requests","/admin/chats","/admin/users","/admin/brain-studio","/admin/brain-studio/assistant-preview","/reset-password","/dashboard"])await check("anonymous "+path,async()=>redirect(await get(path),"/login"));
  for(const [path,pattern] of [["/patient",/Healthcare|Assistant/],["/patient?lang=bn",/সহকারী/],["/patient/profile",/My profile/],["/patient/prescriptions",/Prescription/i],["/patient/reports",/Report/i],["/patient/appointments",/Appointment/i],["/patient/caregiver-requests",/Caregiver/i],["/doctors?q=fixture&location=Dhaka",/Doctors/i],["/hospitals?q=fixture",/Hospitals/i],["/medicines?q=fixture",/Medicine/i],["/lab-tests",/Lab/i],["/caregivers",/Caregiver/i],["/caregivers/request",/Caregiver/i],["/appointments/request?doctor=not-a-uuid",/Request an appointment/],["/reset-password",/Choose a new password/]])await check("patient "+path,async()=>heading(await get(path,patient),pattern));
+ await check("public anatomy entry renders",async()=>heading(await get("/"),/Explore the human body/));
+ await check("patient profile contains life clock and anatomy",async()=>{const r=await get("/patient/profile",patient);heading(r,/LIFE CLOCK|Life Clock/);assert.match(r.body,/Explore your body/);});
  await check("appointment GET invalid doctor, required form fields, no write",async()=>{const r=await get("/appointments/request?doctor=not-a-uuid",patient);status(r,200);assert.doesNotMatch(r.body,/name="doctor_id" value="not-a-uuid"/);for(const n of ["concern_summary","area","preferred_date","time_period","budget"])assert.match(r.body,new RegExp('name="'+n+'"'));assert.match(r.body,/required/);});
  for(const path of ["/doctors/invalid","/hospitals/invalid","/medicines/invalid","/caregivers/invalid"])await check("invalid detail "+path,async()=>{const r=await get(path,patient);assert.ok(r.status===404||r.status===200&&/not found|404/i.test(r.body),String(r.status));});
  for(const [n,sessionCookie,destination] of [["patient",patient,"/patient"],["doctor",doctor,"/doctor"],["admin",admin,"/admin"]])await check(n+" dashboard",async()=>redirect(await get("/dashboard",sessionCookie),destination));
