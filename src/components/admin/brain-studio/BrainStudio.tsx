@@ -3,6 +3,7 @@ import {useState,useEffect,useCallback,useMemo,type FormEvent} from "react";
 import type {KnowledgeBundle} from "@/lib/hcc-brain/knowledge/database/import-export";
 import IntelligencePanel from "./IntelligencePanel";
 import ClinicalStudioPanel from "./ClinicalStudioPanel";
+import StagingReleasePanel from "./StagingReleasePanel";
 import styles from "./brain-studio.module.css";
 
 type Row=Record<string,unknown>;
@@ -12,11 +13,11 @@ type Reference={id:string;name:string};
 type StudioData={revision:number;versions:Version[];versionId:string;records:Record<Table,Row[]>;conflicts:Row[];audit:Row[];directoryReferences?:{specialties:Reference[];medicines:Reference[]};reviewQueue?:Row[];providerStatus?:string;actorRole?:string};
 type Field={key:string;label:string;kind?:"textarea"|"select"|"number"|"url"|"json"|"date";options?:string[];reference?:"source"|"symptom"|"term"|"specialties"|"medicines";required?:boolean;hint?:string;default?:unknown};
 const navigation=[
- ["Overview",["Dashboard","Knowledge Overview","System Status"]],
+ ["Overview",["Dashboard","Knowledge Overview","System Status","Staging Assistant"]],
  ["Knowledge",["Symptom Library","Medical Dictionary","Language Dictionary","Banglish Dictionary","Body Systems","Specialty Mapping","Medicine References"]],
  ["Intelligence",["Search Configuration","Fuzzy Search Rules","Language Processing Rules","Clinical Rule Builder","Clinical Evaluation","Follow-up Questions","Response Templates"]],
  ["Testing",["Brain Playground","Batch Testing","Failed Matches","Ambiguous Expressions"]],
- ["Management",["Knowledge Import","Knowledge Export","Review Queue","Knowledge Sources","Version History","Audit Logs","Settings"]]
+ ["Management",["Knowledge Import","Knowledge Export","Review Queue","Knowledge Sources","Version History","Staging Releases","Audit Logs","Settings"]]
 ] as const;
 const intelligenceSections=["Search Configuration","Fuzzy Search Rules","Language Processing Rules","Brain Playground","Batch Testing","Failed Matches","Ambiguous Expressions"];
 const locale=["en","bn","banglish","mixed"];
@@ -187,6 +188,7 @@ export default function BrainStudio({actorRole}:{actorRole?:string}={}){
  <h3>Previous revisions</h3><p>Use Version History to inspect immutable snapshots. {data.versions.length} version(s) available.</p></section>:null;}
  function renderContent(){
   if(!data||!rows)return <div className={styles.panel}><h2>{busy?"Loading knowledge workspace…":"Knowledge store unavailable"}</h2><p>No fabricated data is displayed. The service must be available to manage knowledge.</p><button onClick={()=>void read()} disabled={busy}>Retry connection</button></div>;
+  if(["System Status","Staging Assistant","Staging Releases"].includes(section))return <StagingReleasePanel studioVersionId={data.versionId} section={section}/>;
   if(section==="Clinical Rule Builder"||section==="Clinical Evaluation")return <ClinicalStudioPanel section={section} versionId={data.versionId} versionStatus={version?.status??""} revision={data.revision} actorRole={role} onRefresh={()=>read(data.versionId)} request={request}/>;
   if(intelligenceSections.includes(section))return <IntelligencePanel section={section} versionId={data.versionId} records={rows} revision={data.revision} versions={data.versions} onRefresh={()=>read(data.versionId)} request={request}/>;
   if(section==="Dashboard"||section==="Knowledge Overview"){

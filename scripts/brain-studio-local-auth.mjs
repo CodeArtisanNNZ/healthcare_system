@@ -15,6 +15,7 @@ const profiles={
  reviewer:{id:"55000000-0000-4000-8000-000000000002",role:"admin"},
  viewer:{id:"55000000-0000-4000-8000-000000000003",role:"admin"},
  patient:{id:"55000000-0000-4000-8000-000000000004",role:"patient"},
+ publisher:{id:"55000000-0000-4000-8000-000000000005",role:"admin"},
 };
 const b64=o=>Buffer.from(JSON.stringify(o)).toString("base64url");
 const sig=s=>createHmac("sha256",secret).update(s).digest("base64url");
