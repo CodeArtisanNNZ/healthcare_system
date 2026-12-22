@@ -767,3 +767,20 @@
 .privateBrainComposer .inputRow button{white-space:nowrap;min-height:44px}
 .privateBrainError{color:#9b0d1d;font-size:13px;margin:8px 0}
 @media(max-width:620px){.privateBrainModes{display:grid;grid-template-columns:1fr}.privateBrainComposer .inputRow{flex-direction:column;align-items:stretch}.privateBrainComposer .inputRow button{width:100%}.privateBrainShell .chatWindow{max-height:none;min-height:80px}}
+
+.pickerMode{display:flex;gap:10px;flex-wrap:wrap;padding:4px 16px 10px}
+.pickerMode button{min-height:44px}
+.pickerForm{display:grid;gap:12px;margin:0 16px 16px;padding:16px;border:1px solid var(--line,#b6d3cb);border-radius:20px;background:var(--surface,#f3f7f5);min-width:0}
+.pickerTop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pickerTop h3,.pickerResult h4{margin:0;font-size:17px}
+.pickerTop button{min-height:44px}
+.pickerChips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pickerChips button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.pickerSearch{display:grid;gap:6px;font-weight:600}
+.pickerSearch input{width:100%;min-width:0;min-height:44px}
+.pickerSuggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:360px;overflow-y:auto;padding:8px}
+.pickerSuggestions button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:64px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.pickerSuggestions small{font-weight:400;color:inherit}
+.pickerForm .privateBrainConsent{margin-bottom:0}
+.pickerResult{padding:14px;border:1px solid var(--line,#b6d3cb);border-radius:14px}
+@media(max-width:480px){.pickerForm{margin-inline:5px;padding:11px}.pickerMode{padding-inline:5px}.pickerMode button{flex:1 1 100%}.pickerSuggestions{grid-template-columns:1fr;max-height:300px}.pickerTop{flex-wrap:wrap}.pickerForm>button{min-height:44px}}

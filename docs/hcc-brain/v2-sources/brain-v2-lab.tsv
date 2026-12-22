@@ -1,0 +1,58 @@
+reported-high-glucose|reported high blood glucose|রিপোর্টে রক্তে গ্লুকোজ বেশি|report e rokte glucose beshi|lab|reported-test-finding
+reported-low-glucose|reported low blood glucose|রিপোর্টে রক্তে গ্লুকোজ কম|report e rokte glucose kom|lab|reported-test-finding
+reported-high-sodium|reported high sodium|রিপোর্টে সোডিয়াম বেশি|report e sodium beshi|lab|reported-test-finding
+reported-low-sodium|reported low sodium|রিপোর্টে সোডিয়াম কম|report e sodium kom|lab|reported-test-finding
+reported-high-potassium|reported high potassium|রিপোর্টে পটাশিয়াম বেশি|report e potassium beshi|lab|reported-test-finding
+reported-low-potassium|reported low potassium|রিপোর্টে পটাশিয়াম কম|report e potassium kom|lab|reported-test-finding
+reported-high-calcium|reported high calcium|রিপোর্টে ক্যালসিয়াম বেশি|report e calcium beshi|lab|reported-test-finding
+reported-low-calcium|reported low calcium|রিপোর্টে ক্যালসিয়াম কম|report e calcium kom|lab|reported-test-finding
+reported-high-chloride|reported high chloride|রিপোর্টে ক্লোরাইড বেশি|report e chloride beshi|lab|reported-test-finding
+reported-low-chloride|reported low chloride|রিপোর্টে ক্লোরাইড কম|report e chloride kom|lab|reported-test-finding
+reported-high-bicarbonate|reported high bicarbonate|রিপোর্টে বাইকার্বোনেট বেশি|report e bicarbonate beshi|lab|reported-test-finding
+reported-low-bicarbonate|reported low bicarbonate|রিপোর্টে বাইকার্বোনেট কম|report e bicarbonate kom|lab|reported-test-finding
+reported-high-albumin|reported high albumin|রিপোর্টে অ্যালবুমিন বেশি|report e albumin beshi|lab|reported-test-finding
+reported-low-albumin|reported low albumin|রিপোর্টে অ্যালবুমিন কম|report e albumin kom|lab|reported-test-finding
+reported-high-total-protein|reported high total protein|রিপোর্টে মোট প্রোটিন বেশি|report e mot protein beshi|lab|reported-test-finding
+reported-low-total-protein|reported low total protein|রিপোর্টে মোট প্রোটিন কম|report e mot protein kom|lab|reported-test-finding
+reported-high-alt|reported high ALT|রিপোর্টে এএলটি বেশি|report e ALT beshi|lab|reported-test-finding
+reported-high-ast|reported high AST|রিপোর্টে এএসটি বেশি|report e AST beshi|lab|reported-test-finding
+reported-high-alp|reported high ALP|রিপোর্টে এএলপি বেশি|report e ALP beshi|lab|reported-test-finding
+reported-high-bilirubin|reported high bilirubin|রিপোর্টে বিলিরুবিন বেশি|report e bilirubin beshi|lab|reported-test-finding
+reported-high-bun|reported high blood urea nitrogen|রিপোর্টে রক্তের ইউরিয়া নাইট্রোজেন বেশি|report e blood urea nitrogen beshi|lab|reported-test-finding
+reported-high-creatinine|reported high creatinine|রিপোর্টে ক্রিয়েটিনিন বেশি|report e creatinine beshi|lab|reported-test-finding
+reported-low-creatinine|reported low creatinine|রিপোর্টে ক্রিয়েটিনিন কম|report e creatinine kom|lab|reported-test-finding
+reported-low-hemoglobin|reported low hemoglobin|রিপোর্টে হিমোগ্লোবিন কম|report e hemoglobin kom|lab|reported-test-finding
+reported-high-hemoglobin|reported high hemoglobin|রিপোর্টে হিমোগ্লোবিন বেশি|report e hemoglobin beshi|lab|reported-test-finding
+reported-low-white-cells|reported low white cell count|রিপোর্টে শ্বেত রক্তকণিকা কম|report e shet roktokonika kom|lab|reported-test-finding
+reported-high-white-cells|reported high white cell count|রিপোর্টে শ্বেত রক্তকণিকা বেশি|report e shet roktokonika beshi|lab|reported-test-finding
+reported-low-red-cells|reported low red cell count|রিপোর্টে লোহিত রক্তকণিকা কম|report e lohito roktokonika kom|lab|reported-test-finding
+reported-high-red-cells|reported high red cell count|রিপোর্টে লোহিত রক্তকণিকা বেশি|report e lohito roktokonika beshi|lab|reported-test-finding
+reported-low-platelets|reported low platelet count|রিপোর্টে প্লেটলেট কম|report e platelet kom|lab|reported-test-finding
+reported-high-platelets|reported high platelet count|রিপোর্টে প্লেটলেট বেশি|report e platelet beshi|lab|reported-test-finding
+reported-low-hematocrit|reported low hematocrit|রিপোর্টে হেমাটোক্রিট কম|report e hematocrit kom|lab|reported-test-finding
+reported-high-hematocrit|reported high hematocrit|রিপোর্টে হেমাটোক্রিট বেশি|report e hematocrit beshi|lab|reported-test-finding
+reported-low-mcv|reported low MCV|রিপোর্টে এমসিভি কম|report e MCV kom|lab|reported-test-finding
+reported-high-mcv|reported high MCV|রিপোর্টে এমসিভি বেশি|report e MCV beshi|lab|reported-test-finding
+reported-high-neutrophils|reported high neutrophils|রিপোর্টে নিউট্রোফিল বেশি|report e neutrophil beshi|lab|reported-test-finding
+reported-low-neutrophils|reported low neutrophils|রিপোর্টে নিউট্রোফিল কম|report e neutrophil kom|lab|reported-test-finding
+reported-high-lymphocytes|reported high lymphocytes|রিপোর্টে লিম্ফোসাইট বেশি|report e lymphocyte beshi|lab|reported-test-finding
+reported-low-lymphocytes|reported low lymphocytes|রিপোর্টে লিম্ফোসাইট কম|report e lymphocyte kom|lab|reported-test-finding
+reported-high-eosinophils|reported high eosinophils|রিপোর্টে ইওসিনোফিল বেশি|report e eosinophil beshi|lab|reported-test-finding
+reported-high-monocytes|reported high monocytes|রিপোর্টে মনোসাইট বেশি|report e monocyte beshi|lab|reported-test-finding
+reported-high-basophils|reported high basophils|রিপোর্টে বেসোফিল বেশি|report e basophil beshi|lab|reported-test-finding
+reported-high-total-cholesterol|reported high total cholesterol|রিপোর্টে মোট কোলেস্টেরল বেশি|report e mot cholesterol beshi|lab|reported-test-finding
+reported-high-ldl|reported high LDL|রিপোর্টে এলডিএল বেশি|report e LDL beshi|lab|reported-test-finding
+reported-low-hdl|reported low HDL|রিপোর্টে এইচডিএল কম|report e HDL kom|lab|reported-test-finding
+reported-high-triglycerides|reported high triglycerides|রিপোর্টে ট্রাইগ্লিসারাইড বেশি|report e triglyceride beshi|lab|reported-test-finding
+reported-high-tsh|reported high TSH|রিপোর্টে টিএসএইচ বেশি|report e TSH beshi|lab|reported-test-finding
+reported-low-tsh|reported low TSH|রিপোর্টে টিএসএইচ কম|report e TSH kom|lab|reported-test-finding
+reported-high-crp|reported high CRP|রিপোর্টে সিআরপি বেশি|report e CRP beshi|lab|reported-test-finding
+reported-urine-protein|reported protein in urine|রিপোর্টে প্রস্রাবে প্রোটিন|report e prosrabe protein|lab|reported-test-finding
+reported-urine-glucose|reported glucose in urine|রিপোর্টে প্রস্রাবে গ্লুকোজ|report e prosrabe glucose|lab|reported-test-finding
+reported-urine-ketones|reported ketones in urine|রিপোর্টে প্রস্রাবে কিটোন|report e prosrabe ketone|lab|reported-test-finding
+reported-urine-bilirubin|reported bilirubin in urine|রিপোর্টে প্রস্রাবে বিলিরুবিন|report e prosrabe bilirubin|lab|reported-test-finding
+reported-urine-crystals|reported crystals in urine|রিপোর্টে প্রস্রাবে স্ফটিক|report e prosrabe sfotik|lab|reported-test-finding
+reported-urine-red-cells|reported red cells in urine|রিপোর্টে প্রস্রাবে লোহিত রক্তকণিকা|report e prosrabe lohito roktokonika|lab|reported-test-finding
+reported-urine-white-cells|reported white cells in urine|রিপোর্টে প্রস্রাবে শ্বেত রক্তকণিকা|report e prosrabe shet roktokonika|lab|reported-test-finding
+reported-urine-nitrite|reported nitrite in urine|রিপোর্টে প্রস্রাবে নাইট্রাইট|report e prosrabe nitrite|lab|reported-test-finding
+reported-urine-bacteria|reported bacteria in urine|রিপোর্টে প্রস্রাবে ব্যাকটেরিয়া|report e prosrabe bacteria|lab|reported-test-finding

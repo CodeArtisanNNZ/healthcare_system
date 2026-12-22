@@ -1,0 +1,70 @@
+testicular-pain|testicular pain|অণ্ডকোষে ব্যথা|ondokoshe betha|reproductive|subjective-symptom
+scrotal-swelling|scrotal swelling|অণ্ডথলি ফুলে যাওয়া|ondotholi fule jawa|reproductive|observable-finding
+scrotal-heaviness|scrotal heaviness|অণ্ডথলি ভারী লাগা|ondotholi bhari laga|reproductive|subjective-symptom
+testicular-lump|testicular lump|অণ্ডকোষে গুটি|ondokoshe guti|reproductive|observable-finding
+scrotal-itch|scrotal itching|অণ্ডথলি চুলকানো|ondotholi chulkano|reproductive|subjective-symptom
+scrotal-redness|scrotal redness|অণ্ডথলি লাল হওয়া|ondotholi lal howa|reproductive|observable-finding
+scrotal-skin-peeling|scrotal skin peeling|অণ্ডথলির চামড়া খসা|ondotholir chamra khosha|reproductive|observable-finding
+penile-pain|penile pain|লিঙ্গে ব্যথা|linge betha|reproductive|subjective-symptom
+penile-swelling|penile swelling|লিঙ্গ ফুলে যাওয়া|lingo fule jawa|reproductive|observable-finding
+penile-discharge|penile discharge|লিঙ্গ থেকে স্রাব|lingo theke srab|reproductive|observable-finding
+penile-sore|penile sore|লিঙ্গে ঘা|linge gha|reproductive|observable-finding
+penile-itch|penile itching|লিঙ্গে চুলকানি|linge chulkani|reproductive|subjective-symptom
+foreskin-tightness|tight foreskin|লিঙ্গের আগার চামড়া টাইট লাগা|linger agar chamra tight laga|reproductive|subjective-symptom
+foreskin-tearing|foreskin tearing|লিঙ্গের আগার চামড়া ফেটে যাওয়া|linger agar chamra fete jawa|reproductive|observable-finding
+penile-curvature-change|changed penile curvature|লিঙ্গের বাঁক বদলে যাওয়া|linger bak bodle jawa|reproductive|observable-finding
+painful-erection|painful erection|লিঙ্গ উত্থিত হলে ব্যথা|lingo utthito hole betha|reproductive|subjective-symptom
+difficulty-maintaining-erection|difficulty maintaining erection|লিঙ্গ উত্থিত রাখতে অসুবিধা|lingo utthito rakhte oshubidha|reproductive|subjective-symptom
+difficulty-getting-erection|difficulty getting erection|লিঙ্গ উত্থিত হতে অসুবিধা|lingo utthito hote oshubidha|reproductive|subjective-symptom
+painful-ejaculation|pain during ejaculation|বীর্যপাতের সময় ব্যথা|birjopater shomoy betha|reproductive|subjective-symptom
+blood-in-semen|blood in semen|বীর্যে রক্ত|birje rokto|reproductive|observable-finding
+reduced-semen-volume|less semen than usual|স্বাভাবিকের চেয়ে কম বীর্য|shabhabiker cheye kom birjo|reproductive|observable-finding
+absent-ejaculate|no semen released|বীর্য বের না হওয়া|birjo ber na howa|reproductive|observable-finding
+painful-sexual-intercourse|pain during intercourse|সহবাসে ব্যথা|shohobashe betha|reproductive|subjective-symptom
+reduced-sexual-desire|reduced sexual desire|যৌন আগ্রহ কমে যাওয়া|jouno agroho kome jawa|reproductive|subjective-symptom
+vaginal-dryness|vaginal dryness|যোনিপথ শুষ্ক লাগা|jonipoth shushko laga|reproductive|subjective-symptom
+vaginal-burning|vaginal burning|যোনিপথে জ্বালা|jonipothe jwala|reproductive|subjective-symptom
+vaginal-itching|vaginal itching|যোনিপথে চুলকানি|jonipothe chulkani|reproductive|subjective-symptom
+vaginal-pain|vaginal pain|যোনিপথে ব্যথা|jonipothe betha|reproductive|subjective-symptom
+vaginal-pressure|vaginal pressure|যোনিপথে চাপ লাগা|jonipothe chap laga|reproductive|subjective-symptom
+vaginal-discharge-change|changed vaginal discharge|যোনিস্রাবের পরিবর্তন|jonisraber poriborton|reproductive|observable-finding
+increased-vaginal-discharge|increased vaginal discharge|যোনিস্রাব বেড়ে যাওয়া|jonisrab bere jawa|reproductive|observable-finding
+bloody-vaginal-discharge|blood in vaginal discharge|যোনিস্রাবে রক্ত|jonisrabe rokto|reproductive|observable-finding
+vaginal-discharge-odor|changed vaginal discharge odor|যোনিস্রাবের গন্ধ বদলানো|jonisraber gondho bodlano|reproductive|observable-finding
+vulvar-swelling|vulvar swelling|যোনির বাইরের অংশ ফুলে যাওয়া|jonir bairer ongsho fule jawa|reproductive|observable-finding
+vulvar-sore|vulvar sore|যোনির বাইরের অংশে ঘা|jonir bairer ongshe gha|reproductive|observable-finding
+vulvar-lump|vulvar lump|যোনির বাইরের অংশে গুটি|jonir bairer ongshe guti|reproductive|observable-finding
+vulvar-redness|vulvar redness|যোনির বাইরের অংশ লাল হওয়া|jonir bairer ongsho lal howa|reproductive|observable-finding
+vaginal-bleeding-after-intercourse|bleeding after intercourse|সহবাসের পর রক্তপাত|shohobasher por roktopat|reproductive|observable-finding
+bleeding-between-periods|bleeding between periods|দুই মাসিকের মাঝখানে রক্তপাত|dui mashiker majhkhane roktopat|reproductive|observable-finding
+bleeding-after-menopause|bleeding after menopause|মাসিক স্থায়ীভাবে বন্ধ হওয়ার পর রক্তপাত|mashik sthayibhabe bondho howar por roktopat|reproductive|observable-finding
+genital-sensation-reduced|reduced genital sensation|যৌনাঙ্গে অনুভূতি কমে যাওয়া|jounange onubhuti kome jawa|reproductive|subjective-symptom
+groin-lump|groin lump|কুঁচকিতে গুটি|kuchkite guti|reproductive|observable-finding
+groin-pressure|groin pressure|কুঁচকিতে চাপ লাগা|kuchkite chap laga|reproductive|subjective-symptom
+perineal-pain|perineal pain|যৌনাঙ্গ ও পায়ুপথের মাঝখানে ব্যথা|jounango o payupother majhkhane betha|reproductive|subjective-symptom
+breast-pain|breast pain|স্তনে ব্যথা|stone betha|breast|subjective-symptom
+breast-tenderness|breast tenderness to touch|স্তনে হাত দিলে ব্যথা|stone hat dile betha|breast|subjective-symptom
+breast-lump|breast lump|স্তনে গুটি|stone guti|breast|observable-finding
+breast-swelling|breast swelling|স্তন ফুলে যাওয়া|ston fule jawa|breast|observable-finding
+breast-fullness|breast fullness|স্তন ভরা ভরা লাগা|ston bhora bhora laga|breast|subjective-symptom
+breast-heaviness|breast heaviness|স্তন ভারী লাগা|ston bhari laga|breast|subjective-symptom
+breast-size-change|changed breast size|স্তনের আকার বদলে যাওয়া|stoner akar bodle jawa|breast|observable-finding
+breast-shape-change|changed breast shape|স্তনের আকৃতি বদলে যাওয়া|stoner akriti bodle jawa|breast|observable-finding
+breast-skin-redness|breast skin redness|স্তনের চামড়া লাল হওয়া|stoner chamra lal howa|breast|observable-finding
+breast-skin-dimpling|breast skin dimpling|স্তনের চামড়ায় টোল পড়া|stoner chamray tol pora|breast|observable-finding
+breast-skin-thickening|breast skin thickening|স্তনের চামড়া মোটা হওয়া|stoner chamra mota howa|breast|observable-finding
+breast-skin-itch|breast skin itching|স্তনের চামড়ায় চুলকানি|stoner chamray chulkani|breast|subjective-symptom
+breast-skin-sore|breast skin sore|স্তনের চামড়ায় ঘা|stoner chamray gha|breast|observable-finding
+nipple-pain|nipple pain|স্তনবৃন্তে ব্যথা|stonbrinte betha|breast|subjective-symptom
+nipple-itch|nipple itching|স্তনবৃন্তে চুলকানি|stonbrinte chulkani|breast|subjective-symptom
+nipple-cracks|cracked nipple|স্তনবৃন্ত ফেটে যাওয়া|stonbrinto fete jawa|breast|observable-finding
+nipple-bleeding|nipple bleeding|স্তনবৃন্ত থেকে রক্তপাত|stonbrinto theke roktopat|breast|observable-finding
+nipple-discharge|nipple discharge|স্তনবৃন্ত থেকে স্রাব|stonbrinto theke srab|breast|observable-finding
+new-nipple-inversion|nipple turning inward|স্তনবৃন্ত ভেতরে ঢুকে যাওয়া|stonbrinto bhetore dhuke jawa|breast|observable-finding
+nipple-shape-change|changed nipple shape|স্তনবৃন্তের আকৃতি বদলানো|stonbrinter akriti bodlano|breast|observable-finding
+nipple-scaling|nipple skin flaking|স্তনবৃন্তের চামড়া খসা|stonbrinter chamra khosha|breast|observable-finding
+breast-milk-leakage|breast milk leakage|স্তন থেকে দুধ ঝরা|ston theke dudh jhora|breast|observable-finding
+reduced-breast-milk-output|less breast milk than usual|স্বাভাবিকের চেয়ে কম বুকের দুধ|shabhabiker cheye kom buker dudh|breast|observable-finding
+pain-while-breastfeeding|pain while breastfeeding|বুকের দুধ খাওয়ানোর সময় ব্যথা|buker dudh khaowanor shomoy betha|breast|subjective-symptom
+breast-milk-blood-streaks|blood in breast milk|বুকের দুধে রক্ত|buker dudhe rokto|breast|observable-finding
+pain-with-milk-letdown|pain when milk flows|দুধ বের হওয়ার সময় ব্যথা|dudh ber howar shomoy betha|breast|subjective-symptom

@@ -56,7 +56,7 @@ const neutralWord=(x:string)=>stop.has(x)||!/[\p{L}]/u.test(x);
 type Entry={id:string;name:string;expression:string;normalized:string;locale:string;canonical:boolean;wordCount:number;script:string};
 type Index={key:string;exact:Map<string,Entry[]>;compact:Map<string,Entry[]>;fuzzy:Map<string,Entry[]>};
 const push=(m:Map<string,Entry[]>,k:string,v:Entry)=>{const old=m.get(k);if(old)old.push(v);else m.set(k,[v]);};
-const fuzzyKey=(wc:number,s:string)=>wc+"|"+script(s)+"|"+Array.from(s)[0];
+const fuzzyKey=(wc:number,s:string,length=chars(s))=>wc+"|"+script(s)+"|"+Array.from(s)[0]+"|"+length;
 function buildIndex(k:KnowledgeSnapshot):Index {
  const key=k.version.id+":"+k.version.contentHash;
  const exact=new Map<string,Entry[]>(),compactMap=new Map<string,Entry[]>(),fuzzy=new Map<string,Entry[]>();
@@ -80,7 +80,7 @@ type Span={start:number;end:number;startToken:number;endToken:number;raw:string;
 export class MultilingualSearchEngine {
  readonly config:MultilingualSearchConfig;
  private index?:Index;
- constructor(config: z.input<typeof multilingualSearchConfigSchema> = {}){this.config=multilingualSearchConfigSchema.parse(config);}
+ constructor(config: z.input<typeof multilingualSearchConfigSchema> = {},private readonly extraFuzzyFloor?:ReadonlyMap<string,number>){this.config=multilingualSearchConfigSchema.parse(config);}
  search(originalText:string,tokens:readonly SearchToken[],knowledge:KnowledgeSnapshot,signal:AbortSignal):SearchReport {
   signal.throwIfAborted();const c=this.config;
   // Version+projection digest cache: never reuse across a different published version.
@@ -159,7 +159,9 @@ export class MultilingualSearchEngine {
    if(expired())break;if(overlaps(s))continue;
    const length=chars(s.q);if(length<c.minFuzzyChars||words(s.q).some(neutralWord)||script(s.q)==="unknown")continue;
    const list:SearchCandidate[]=[];
-   for(const e of idx.fuzzy.get(fuzzyKey(s.wordCount,s.q))??[]){
+   const eligible:Entry[]=[];
+   for(let l=Math.max(1,length-c.maxEdits);l<=length+c.maxEdits;l++)eligible.push(...(idx.fuzzy.get(fuzzyKey(s.wordCount,s.q,l))??[]));
+   for(const e of eligible){
     if(expired())break;const targetLength=chars(e.normalized);
     if(Math.abs(length-targetLength)>c.maxEdits||targetLength<5)continue;
     const short=Math.min(length,targetLength)<=6;
@@ -167,7 +169,7 @@ export class MultilingualSearchEngine {
     const q=words(s.q),d=words(e.normalized);
     if(q.length>1&&q.filter((word,i)=>word!==d[i]).length>1)continue;
     comparisons++;const distance=editDistance(s.q,e.normalized,true);const score=1-distance/Math.max(length,targetLength);
-    const threshold=Math.max(short?c.shortFuzzyThreshold:c.fuzzyThreshold,c.languageThresholds[e.locale as keyof typeof c.languageThresholds]??0);
+    const threshold=Math.max(short?c.shortFuzzyThreshold:c.fuzzyThreshold,c.languageThresholds[e.locale as keyof typeof c.languageThresholds]??0,this.extraFuzzyFloor?.get(e.id)??0);
     if(distance===0||distance>(short?1:c.maxEdits)||score<threshold){if(rejected.length<50)rejected.push({start:s.start,end:s.end,reason:"below-threshold",candidateId:e.id});continue;}
     list.push(candidate(e,"fuzzy",s.q,score,distance));
    }

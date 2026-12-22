@@ -1,0 +1,180 @@
+breathing-fast|fast breathing|দ্রুত শ্বাস নেওয়া|druto shash neoa|respiratory|observable-finding
+breathing-slow|slow breathing|ধীরে শ্বাস নেওয়া|dhire shash neoa|respiratory|observable-finding
+breathing-shallow|shallow breathing|অগভীর শ্বাস|ogobhir shash|respiratory|observable-finding
+breathing-deep|unusually deep breathing|অস্বাভাবিক গভীর শ্বাস|oshabhabik gobhir shash|respiratory|observable-finding
+breathing-pauses|pauses in breathing|শ্বাসের মাঝে বিরতি|shasher majhe biroti|respiratory|observable-finding
+irregular-breathing|irregular breathing|অনিয়মিত শ্বাস|oniyomito shash|respiratory|observable-finding
+noisy-inhalation|noisy breathing in|শ্বাস নেওয়ার সময় শব্দ|shash neoar shomoy shobdo|respiratory|observable-finding
+noisy-exhalation|noisy breathing out|শ্বাস ছাড়ার সময় শব্দ|shash charar shomoy shobdo|respiratory|observable-finding
+whistling-breath|whistling breath sound|শ্বাসে শিসের মতো শব্দ|shashe shisher moto shobdo|respiratory|observable-finding
+rattling-breath|rattling breathing sound|শ্বাসে ঘড়ঘড় শব্দ|shashe ghorghor shobdo|respiratory|observable-finding
+snoring|snoring during sleep|ঘুমের সময় নাক ডাকা|ghumer shomoy nak daka|respiratory|observable-finding
+gasping|gasping for breath|হাঁ করে শ্বাস নেওয়া|ha kore shash neoa|respiratory|observable-finding
+breathing-effort|visible effort to breathe|শ্বাস নিতে দৃশ্যমান কষ্ট|shash nite drishshoman koshto|respiratory|observable-finding
+nostril-flaring|nostrils widening with breathing|শ্বাসের সঙ্গে নাকের পাখা ফুলে ওঠা|shasher shathe naker pakha fule otha|respiratory|observable-finding
+chest-retractions|chest pulling inward with breathing|শ্বাসের সময় বুক ভেতরে ঢুকে যাওয়া|shasher shomoy buk bhetore dhuke jawa|respiratory|observable-finding
+uneven-chest-movement|uneven chest movement while breathing|শ্বাসের সময় বুকের দুই পাশ অসমান নড়া|shasher shomoy buker dui pash oshoman nora|respiratory|observable-finding
+cough-with-phlegm|cough producing phlegm|কফসহ কাশি|kof shoho kashi|respiratory|observable-finding
+bloody-phlegm|blood in phlegm|কফে রক্ত|kofe rokto|respiratory|observable-finding
+thick-phlegm|thick phlegm|ঘন কফ|ghono kof|respiratory|observable-finding
+foamy-phlegm|foamy phlegm|ফেনাযুক্ত কফ|fenajukto kof|respiratory|observable-finding
+unusual-phlegm-odor|unusual smell of phlegm|কফে অস্বাভাবিক গন্ধ|kofe oshabhabik gondho|respiratory|observable-finding
+coughing-bouts|repeated coughing fits|একটানা কাশির দমক|ektana kashir domok|respiratory|observable-finding
+coughing-during-swallowing|coughing while swallowing|গেলার সময় কাশি|gelar shomoy kashi|respiratory|observable-finding
+choking-sensation|feeling of choking|দম আটকে আসার অনুভূতি|dom atke ashar onubhuti|respiratory|subjective-symptom
+difficulty-breathing-in|difficulty breathing in|শ্বাস টানতে অসুবিধা|shash tante oshubidha|respiratory|subjective-symptom
+difficulty-breathing-out|difficulty breathing out|শ্বাস ছাড়তে অসুবিধা|shash charte oshubidha|respiratory|subjective-symptom
+breathlessness-lying-flat|breathing difficulty lying flat|চিৎ হয়ে শুলে শ্বাসকষ্ট|chit hoye shule shashkoshto|respiratory|subjective-symptom
+waking-breathless|waking with breathing difficulty|ঘুম ভেঙে শ্বাসকষ্ট হওয়া|ghum bhenge shashkoshto howa|respiratory|subjective-symptom
+breathing-pain|pain when breathing|শ্বাস নেওয়ার সময় ব্যথা|shash neoar shomoy betha|respiratory|subjective-symptom
+throat-clearing|repeated throat clearing|বারবার গলা খাঁকারি দেওয়া|barbar gola khakari deoa|respiratory|observable-finding
+voice-loss|loss of voice|কণ্ঠস্বর হারিয়ে যাওয়া|konthoshor hariye jawa|respiratory|observable-finding
+blue-lips|bluish lips|ঠোঁট নীলচে হওয়া|thot nilche howa|respiratory|observable-finding
+fast-pulse|fast pulse|দ্রুত নাড়ির গতি|druto narir goti|cardiovascular|observable-finding
+slow-pulse|slow pulse|ধীর নাড়ির গতি|dhir narir goti|cardiovascular|observable-finding
+irregular-pulse|irregular pulse|অনিয়মিত নাড়ির গতি|oniyomito narir goti|cardiovascular|observable-finding
+weak-pulse|weak pulse|দুর্বল নাড়ির স্পন্দন|durbol narir spondon|cardiovascular|observable-finding
+bounding-pulse|unusually forceful pulse|অস্বাভাবিক জোরালো নাড়ির স্পন্দন|oshabhabik joralo narir spondon|cardiovascular|observable-finding
+skipped-heartbeat-sensation|feeling of skipped heartbeat|হৃদস্পন্দন বাদ পড়ার অনুভূতি|hridspandon bad porar onubhuti|cardiovascular|subjective-symptom
+heartbeat-throat-sensation|heartbeat felt in throat|গলায় হৃদস্পন্দন অনুভব|golay hridspandon onubhob|cardiovascular|subjective-symptom
+chest-heaviness|chest heaviness|বুকে ভারী অনুভূতি|buke bhari onubhuti|cardiovascular|subjective-symptom
+chest-fluttering|fluttering in chest|বুকের মধ্যে ফড়ফড় অনুভূতি|buker moddhe forfor onubhuti|cardiovascular|subjective-symptom
+chest-wall-tenderness|chest tenderness to touch|বুকে চাপ দিলে ব্যথা|buke chap dile betha|cardiovascular|subjective-symptom
+prominent-neck-veins|prominent neck veins|ঘাড়ের শিরা স্পষ্ট ফুলে ওঠা|gharer shira sposhto fule otha|cardiovascular|observable-finding
+prominent-chest-veins|prominent chest veins|বুকের শিরা স্পষ্ট দেখা যাওয়া|buker shira sposhto dekha jawa|cardiovascular|observable-finding
+ankle-swelling|ankle swelling|গোড়ালি ফুলে যাওয়া|gorali fule jawa|cardiovascular|observable-finding
+lower-leg-swelling|lower leg swelling|পায়ের পিণ্ডলির নিচে ফোলা|payer pindolir niche fola|cardiovascular|observable-finding
+pitting-swelling|swelling retaining an indentation|ফোলা জায়গায় চাপের দাগ থেকে যাওয়া|fola jaygay chaper dag theke jawa|cardiovascular|observable-finding
+cold-hands|unusually cold hands|হাত অস্বাভাবিক ঠান্ডা|hat oshabhabik thanda|cardiovascular|observable-finding
+cold-feet|unusually cold feet|পা অস্বাভাবিক ঠান্ডা|pa oshabhabik thanda|cardiovascular|observable-finding
+blue-fingertips|bluish fingertips|আঙুলের ডগা নীলচে|anguler doga nilche|cardiovascular|observable-finding
+pale-fingertips|pale fingertips|আঙুলের ডগা ফ্যাকাশে|anguler doga fakashe|cardiovascular|observable-finding
+delayed-colour-return|slow return of colour after pressure|চাপ ছাড়ার পর রং ফিরতে দেরি|chap charar por rong firte deri|cardiovascular|observable-finding
+visible-leg-veins|prominent leg veins|পায়ে শিরা উঁচু হয়ে দেখা যাওয়া|paye shira uchu hoye dekha jawa|cardiovascular|observable-finding
+red-warm-limb|red and warm limb|হাত বা পা লাল ও গরম হওয়া|hat ba pa lal o gorom howa|cardiovascular|observable-finding
+one-sided-limb-swelling|one-sided limb swelling|এক পাশের হাত বা পা ফোলা|ek pasher hat ba pa fola|cardiovascular|observable-finding
+measured-high-blood-pressure|measured high blood pressure|মাপা রক্তচাপ বেশি|mapa roktochap beshi|cardiovascular|observable-finding
+measured-low-blood-pressure|measured low blood pressure|মাপা রক্তচাপ কম|mapa roktochap kom|cardiovascular|observable-finding
+difficulty-swallowing|difficulty swallowing|গিলতে অসুবিধা|gilte oshubidha|digestive|subjective-symptom
+painful-swallowing|pain when swallowing|গিলতে ব্যথা|gilte betha|digestive|subjective-symptom
+food-stuck-sensation|food sticking sensation|খাবার আটকে থাকার অনুভূতি|khabar atke thakar onubhuti|digestive|subjective-symptom
+early-fullness|feeling full unusually early|অল্প খাবারেই পেট ভরে যাওয়া|olpo khabarei pet bhore jawa|digestive|subjective-symptom
+postmeal-fullness|uncomfortable fullness after meals|খাওয়ার পর অস্বস্তিকর ভরাট অনুভূতি|khaoar por oshostikor bhorat onubhuti|digestive|subjective-symptom
+belching|repeated belching|বারবার ঢেকুর ওঠা|barbar dhekur otha|digestive|observable-finding
+sour-taste|sour taste in mouth|মুখে টক স্বাদ|mukhe tok shad|digestive|subjective-symptom
+bitter-taste|bitter taste in mouth|মুখে তেতো স্বাদ|mukhe teto shad|digestive|subjective-symptom
+metallic-taste|metallic taste in mouth|মুখে ধাতব স্বাদ|mukhe dhatob shad|digestive|subjective-symptom
+regurgitation|food coming back into mouth|খাবার মুখে উঠে আসা|khabar mukhe uthe asha|digestive|observable-finding
+dry-retching|retching without vomiting|বমি না হয়ে ওয়াক ওঠা|bomi na hoye oak otha|digestive|observable-finding
+vomiting-blood|blood in vomit|বমিতে রক্ত|bomite rokto|digestive|observable-finding
+dark-granular-vomit|dark granular vomit|কালচে দানাদার বমি|kalche danadar bomi|digestive|observable-finding
+green-vomit|green-coloured vomit|সবুজ রঙের বমি|shobuj ronger bomi|digestive|observable-finding
+repeated-vomiting|repeated episodes of vomiting|বারবার বমি হওয়া|barbar bomi howa|digestive|observable-finding
+abdominal-cramping|cramping belly sensation|পেটে মোচড় দেওয়া|pete mochor deoa|digestive|subjective-symptom
+abdominal-tenderness|abdominal tenderness to touch|পেটে চাপ দিলে ব্যথা|pete chap dile betha|digestive|subjective-symptom
+visible-abdominal-distension|visible abdominal enlargement|পেট দৃশ্যমানভাবে বড় হয়ে ফোলা|pet drishshomanbhabe boro hoye fola|digestive|observable-finding
+abdominal-hardness|unusually hard abdomen|পেট অস্বাভাবিক শক্ত হওয়া|pet oshabhabik shokto howa|digestive|observable-finding
+abdominal-lump|palpable abdominal lump|পেটে হাত দিলে গুটি পাওয়া|pete hat dile guti paoa|digestive|observable-finding
+upper-abdominal-burning|burning in upper abdomen|পেটের ওপরের অংশে জ্বালা|peter operer angshe jwala|digestive|subjective-symptom
+groin-bulge|bulge in groin|কুঁচকিতে ফোলা উঁচু অংশ|kuchkite fola uchu angsho|digestive|observable-finding
+abdominal-gurgling|abdominal gurgling sounds|পেটে গুড়গুড় শব্দ|pete gurgur shobdo|digestive|observable-finding
+excess-passing-gas|passing gas unusually often|অস্বাভাবিক বারবার বায়ু নির্গমন|oshabhabik barbar bayu nirgomon|digestive|observable-finding
+inability-to-pass-gas|unable to pass gas|বায়ু বের না হওয়া|bayu ber na howa|digestive|subjective-symptom
+blood-in-stool|visible blood in stool|পায়খানায় রক্ত|paykhanay rokto|digestive|observable-finding
+black-stool|black stool|কালো পায়খানা|kalo paykhana|digestive|observable-finding
+pale-stool|unusually pale stool|অস্বাভাবিক ফ্যাকাশে পায়খানা|oshabhabik fakashe paykhana|digestive|observable-finding
+mucus-in-stool|mucus in stool|পায়খানায় শ্লেষ্মা|paykhanay shleshma|digestive|observable-finding
+greasy-stool|greasy stool|তেলতেলে পায়খানা|teltale paykhana|digestive|observable-finding
+floating-stool|floating stool|পানিতে ভাসমান পায়খানা|panite bhashoman paykhana|digestive|observable-finding
+unusual-stool-odor|unusual stool odor|পায়খানায় অস্বাভাবিক গন্ধ|paykhanay oshabhabik gondho|digestive|observable-finding
+hard-pellet-stool|hard pellet-like stool|ছোট শক্ত দানার মতো পায়খানা|choto shokto danar moto paykhana|digestive|observable-finding
+thin-stool|unusually narrow stool|অস্বাভাবিক সরু পায়খানা|oshabhabik shoru paykhana|digestive|observable-finding
+urgency-to-defecate|sudden urge to pass stool|হঠাৎ পায়খানার তাগিদ|hotat paykhanar tagid|digestive|subjective-symptom
+incomplete-bowel-emptying|feeling of incomplete bowel emptying|পায়খানা পুরোপুরি না হওয়ার অনুভূতি|paykhana puropuri na howar onubhuti|digestive|subjective-symptom
+straining-to-defecate|straining to pass stool|পায়খানা করতে অতিরিক্ত চাপ|paykhana korte otirikto chap|digestive|observable-finding
+stool-leakage|unintentional stool leakage|অজান্তে পায়খানা বেরিয়ে যাওয়া|ojante paykhana beriye jawa|digestive|observable-finding
+painful-defecation|pain with bowel movement|পায়খানা করার সময় ব্যথা|paykhana korar shomoy betha|digestive|subjective-symptom
+anal-itch|anal itching|পায়ুপথে চুলকানি|payupothe chulkani|digestive|subjective-symptom
+anal-burning|anal burning|পায়ুপথে জ্বালা|payupothe jwala|digestive|subjective-symptom
+anal-swelling|swelling around anus|পায়ুপথের চারপাশে ফোলা|payupother charpashe fola|digestive|observable-finding
+anal-discharge|discharge from anus|পায়ুপথ থেকে তরল নিঃসরণ|payupoth theke torol nisshoron|digestive|observable-finding
+bowel-frequency-increase|increase in bowel movement frequency|স্বাভাবিকের চেয়ে ঘনঘন পায়খানা|shabhabiker cheye ghonoghon paykhana|digestive|observable-finding
+bowel-frequency-decrease|decrease in bowel movement frequency|স্বাভাবিকের চেয়ে কম পায়খানা|shabhabiker cheye kom paykhana|digestive|observable-finding
+yellow-skin|yellowish skin|ত্বক হলদে হওয়া|tok holde howa|digestive|observable-finding
+yellow-eye-whites|yellowish whites of eyes|চোখের সাদা অংশ হলদে|chokher shada angsho holde|digestive|observable-finding
+excess-salivation|excess saliva|মুখে অতিরিক্ত লালা|mukhe otirikto lala|digestive|observable-finding
+drooling|saliva leaking from mouth|মুখ থেকে লালা ঝরা|mukh theke lala jhora|digestive|observable-finding
+food-aversion|aversion to food|খাবারের প্রতি অনীহা বা বিরক্তি|khabarer proti oniha ba birokti|digestive|subjective-symptom
+blood-in-urine|visible blood in urine|প্রস্রাবে রক্ত|prosrabe rokto|urinary|observable-finding
+cloudy-urine|cloudy urine|ঘোলা প্রস্রাব|ghola prosrab|urinary|observable-finding
+dark-urine|unusually dark urine|অস্বাভাবিক গাঢ় প্রস্রাব|oshabhabik garho prosrab|urinary|observable-finding
+pale-urine|unusually pale urine|অস্বাভাবিক হালকা রঙের প্রস্রাব|oshabhabik halka ronger prosrab|urinary|observable-finding
+foamy-urine|foamy urine|ফেনাযুক্ত প্রস্রাব|fenajukto prosrab|urinary|observable-finding
+strong-urine-odor|strong-smelling urine|প্রস্রাবে তীব্র গন্ধ|prosrabe tibro gondho|urinary|observable-finding
+urine-sediment|visible sediment in urine|প্রস্রাবে তলানি দেখা যাওয়া|prosrabe tolani dekha jawa|urinary|observable-finding
+urine-clots|blood clots in urine|প্রস্রাবে জমাট রক্ত|prosrabe jomat rokto|urinary|observable-finding
+urine-volume-increase|increased urine volume|প্রস্রাবের পরিমাণ বেড়ে যাওয়া|prosraber poriman bere jawa|urinary|observable-finding
+urine-volume-decrease|decreased urine volume|প্রস্রাবের পরিমাণ কমে যাওয়া|prosraber poriman kome jawa|urinary|observable-finding
+no-urine-output|no urine output|প্রস্রাব একেবারে না হওয়া|prosrab ekebare na howa|urinary|observable-finding
+urinary-urgency|sudden urgent need to urinate|হঠাৎ প্রস্রাবের তীব্র তাগিদ|hotat prosraber tibro tagid|urinary|subjective-symptom
+urinary-hesitation|difficulty starting urination|প্রস্রাব শুরু করতে অসুবিধা|prosrab shuru korte oshubidha|urinary|subjective-symptom
+weak-urine-stream|weak urine stream|প্রস্রাবের ধারা দুর্বল|prosraber dhara durbol|urinary|observable-finding
+interrupted-urine-stream|stop-and-start urine stream|প্রস্রাব থেমে থেমে হওয়া|prosrab theme theme howa|urinary|observable-finding
+split-urine-stream|split urine stream|প্রস্রাবের ধারা দুই ভাগ হওয়া|prosraber dhara dui bhag howa|urinary|observable-finding
+urinary-straining|straining to urinate|প্রস্রাব করতে চাপ দেওয়া|prosrab korte chap deoa|urinary|observable-finding
+postvoid-dribbling|dribbling after urination|প্রস্রাব শেষে ফোঁটা ফোঁটা পড়া|prosrab sheshe fota fota pora|urinary|observable-finding
+incomplete-bladder-emptying|feeling bladder not fully emptied|মূত্রথলি পুরো খালি না হওয়ার অনুভূতি|mutrotholi puro khali na howar onubhuti|urinary|subjective-symptom
+urine-leakage|unintentional urine leakage|অনিচ্ছাকৃত প্রস্রাব বেরিয়ে যাওয়া|onichhakrito prosrab beriye jawa|urinary|observable-finding
+nighttime-urination|waking to urinate at night|রাতে ঘুম ভেঙে প্রস্রাব করা|rate ghum bhenge prosrab kora|urinary|observable-finding
+bedwetting|urinating during sleep|ঘুমের মধ্যে বিছানায় প্রস্রাব|ghumer moddhe bichanay prosrab|urinary|observable-finding
+bladder-pressure|pressure over bladder|মূত্রথলির ওপর চাপ অনুভব|mutrotholir upor chap onubhob|urinary|subjective-symptom
+bladder-pain|pain over bladder|মূত্রথলির জায়গায় ব্যথা|mutrotholir jaygay betha|urinary|subjective-symptom
+flank-pain|pain at side of waist|কোমরের পাশের ব্যথা|komorer pasher betha|urinary|subjective-symptom
+urethral-discharge|discharge from urinary opening|প্রস্রাবের মুখ থেকে তরল নিঃসরণ|prosraber mukh theke torol nisshoron|urinary|observable-finding
+urethral-itch|itching at urinary opening|প্রস্রাবের মুখে চুলকানি|prosraber mukhe chulkani|urinary|subjective-symptom
+urethral-swelling|swelling at urinary opening|প্রস্রাবের মুখে ফোলা|prosraber mukhe fola|urinary|observable-finding
+lower-abdominal-pressure|lower abdominal pressure|তলপেটে চাপ অনুভব|tolpete chap onubhob|urinary|subjective-symptom
+lower-abdominal-bulge|visible lower abdominal bulge|তলপেটে দৃশ্যমান ফোলা অংশ|tolpete drishshoman fola angsho|urinary|observable-finding
+urinary-pain-after-voiding|pain after urinating|প্রস্রাব শেষের পর ব্যথা|prosrab shesher por betha|urinary|subjective-symptom
+urinary-pain-before-voiding|pain before urinating|প্রস্রাবের আগে ব্যথা|prosraber age betha|urinary|subjective-symptom
+urinary-leak-with-cough|urine leakage during coughing|কাশির সময় প্রস্রাব বেরিয়ে যাওয়া|kashir shomoy prosrab beriye jawa|urinary|observable-finding
+unintentional-weight-loss|unintentional weight loss|ইচ্ছা ছাড়াই ওজন কমে যাওয়া|ichha charai ojon kome jawa|general|observable-finding
+unintentional-weight-gain|unintentional weight gain|ইচ্ছা ছাড়াই ওজন বেড়ে যাওয়া|ichha charai ojon bere jawa|general|observable-finding
+night-sweats|sweating during sleep|রাতে ঘুমের মধ্যে ঘাম|rate ghumer moddhe gham|general|observable-finding
+cold-sweat|cold sweat|ঠান্ডা ঘাম|thanda gham|general|observable-finding
+clammy-skin|clammy skin|ঠান্ডা আঠালো ত্বক|thanda athalo tok|general|observable-finding
+pallor|pale skin colour|ত্বকের রং ফ্যাকাশে|toker rong fakashe|general|observable-finding
+flushed-face|flushed face|মুখ লাল হয়ে যাওয়া|mukh lal hoye jawa|general|observable-finding
+mottled-skin|patchy mottled skin colour|ত্বকে ছোপছোপ রং|toke chopchop rong|general|observable-finding
+measured-low-temperature|measured low body temperature|মাপা শরীরের তাপমাত্রা কম|mapa shorirer tapmatra kom|general|observable-finding
+temperature-intolerance-heat|unusual difficulty tolerating heat|গরম সহ্য করতে অস্বাভাবিক অসুবিধা|gorom shojjo korte oshabhabik oshubidha|general|subjective-symptom
+temperature-intolerance-cold|unusual difficulty tolerating cold|ঠান্ডা সহ্য করতে অস্বাভাবিক অসুবিধা|thanda shojjo korte oshabhabik oshubidha|general|subjective-symptom
+hot-flashes|sudden waves of heat|হঠাৎ শরীরে গরম ঝলক|hotat shorire gorom jholok|general|subjective-symptom
+excessive-hunger|unusually increased hunger|অস্বাভাবিক বেশি ক্ষুধা|oshabhabik beshi khudha|general|subjective-symptom
+food-craving|unusual food craving|নির্দিষ্ট খাবারের অস্বাভাবিক আকাঙ্ক্ষা|nirdishto khabarer oshabhabik akankha|general|subjective-symptom
+nonfood-craving|craving nonfood substances|খাবার নয় এমন জিনিস খেতে ইচ্ছা|khabar noy emon jinis khete ichha|general|subjective-symptom
+reduced-thirst|unusually reduced thirst|অস্বাভাবিক কম তৃষ্ণা|oshabhabik kom trishna|general|subjective-symptom
+increased-sleep-duration|unusually prolonged sleep|স্বাভাবিকের চেয়ে বেশি সময় ঘুমানো|shabhabiker cheye beshi shomoy ghumano|general|observable-finding
+frequent-awakenings|repeated awakenings during sleep|ঘুমের মধ্যে বারবার জেগে ওঠা|ghumer moddhe barbar jege otha|general|observable-finding
+early-morning-awakening|waking unusually early|ভোরে অস্বাভাবিক তাড়াতাড়ি জাগা|bhore oshabhabik taratari jaga|general|observable-finding
+unrefreshing-sleep|sleep that feels unrefreshing|ঘুমিয়েও সতেজ না লাগা|ghumiyeo shotej na laga|general|subjective-symptom
+daytime-napping-increase|increase in daytime napping|দিনে বারবার ঘুমিয়ে পড়া|dine barbar ghumiye pora|general|observable-finding
+exercise-intolerance|reduced ability to sustain activity|আগের মতো কাজ বা চলাফেরা করতে না পারা|ager moto kaj ba cholafora korte na para|general|subjective-symptom
+general-body-ache|generalized body ache|সারা শরীরে ব্যথা|shara shorire betha|general|subjective-symptom
+general-body-stiffness|generalized body stiffness|সারা শরীর শক্ত লাগা|shara shorir shokto laga|general|subjective-symptom
+whole-body-trembling|whole-body trembling|সারা শরীর কাঁপা|shara shorir kapa|general|observable-finding
+loss-of-consciousness|loss of consciousness|জ্ঞান হারিয়ে যাওয়া|gyaan hariye jawa|general|observable-finding
+near-fainting|feeling about to faint|অজ্ঞান হয়ে যাওয়ার মতো অনুভূতি|ogyaan hoye jawar moto onubhuti|general|subjective-symptom
+reduced-responsiveness|reduced responsiveness|ডাকলে বা ছুঁলে সাড়া কম|dakle ba chule shara kom|general|observable-finding
+unusual-confusion|unusual confusion|অস্বাভাবিক বিভ্রান্তি|oshabhabik bibhranti|general|observable-finding
+unusual-agitation|unusual visible agitation|অস্বাভাবিক ছটফটানি|oshabhabik chotfotani|general|observable-finding
+unusual-resting-immobility|unusual lack of spontaneous movement|নিজে থেকে নড়াচড়া অস্বাভাবিক কম|nije theke norachora oshabhabik kom|general|observable-finding
+facial-swelling|facial swelling|মুখমণ্ডল ফুলে যাওয়া|mukhmondol fule jawa|general|observable-finding
+generalized-swelling|swelling across body|সারা শরীরে ফোলা|shara shorire fola|general|observable-finding
+neck-skin-lumps|lumps under neck skin|ঘাড়ের ত্বকের নিচে গুটি|gharer toker niche guti|general|observable-finding
+armpit-skin-lumps|lumps under armpit skin|বগলে ত্বকের নিচে গুটি|bogole toker niche guti|general|observable-finding
+groin-skin-lumps|lumps under groin skin|কুঁচকিতে ত্বকের নিচে গুটি|kuchkite toker niche guti|general|observable-finding
+easy-bleeding|bleeding unusually easily|সহজেই রক্তপাত হওয়া|shohojei roktopat howa|general|observable-finding
+prolonged-bleeding|bleeding lasting unusually long|রক্তপাত অস্বাভাবিক দীর্ঘস্থায়ী হওয়া|roktopat oshabhabik dirghosthayi howa|general|observable-finding
+pinpoint-red-spots|tiny pinpoint red spots on skin|ত্বকে সূক্ষ্ম লাল বিন্দু|toke sukhkho lal bindu|general|observable-finding
+delayed-wound-healing|slow wound healing|ক্ষত শুকাতে দেরি|khoto shukate deri|general|observable-finding

@@ -1,0 +1,144 @@
+{
+  "scope": "exhaustive exact functional coverage; not independent accuracy or clinical validation",
+  "knowledge": {
+    "source": "bundled-development-seed",
+    "sourceRevision": "hcc-brain-lexical-training-v2",
+    "engineRevision": "lexical-training-v2",
+    "baseRevision": "99342440a808e96375823e5b2de205425d112260",
+    "trainingVersion": "lexical-v2",
+    "persistedCustomKnowledge": false,
+    "concepts": 824,
+    "aliases": 3202,
+    "expressionsByLanguage": {
+      "en": 1071,
+      "bn": 1031,
+      "banglish": 1099
+    }
+  },
+  "metrics": {
+    "en": {
+      "total": 1071,
+      "matched": 1071,
+      "ambiguous": 1,
+      "missing": 0,
+      "extra": 0,
+      "budgetExceeded": 0,
+      "candidateLimitExceeded": 0,
+      "clinicalLeaks": 0,
+      "latency": {
+        "p50": 0.21761599999990722,
+        "p95": 0.419943000000103,
+        "max": 74.66542500000014,
+        "mean": 0.3219068151260479
+      },
+      "comparisons": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "bn": {
+      "total": 1031,
+      "matched": 1031,
+      "ambiguous": 0,
+      "missing": 0,
+      "extra": 0,
+      "budgetExceeded": 0,
+      "candidateLimitExceeded": 0,
+      "clinicalLeaks": 0,
+      "latency": {
+        "p50": 0.2878169999999045,
+        "p95": 0.5106919999998354,
+        "max": 42.681045999999924,
+        "mean": 0.3872245790494663
+      },
+      "comparisons": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "banglish": {
+      "total": 1099,
+      "matched": 1099,
+      "ambiguous": 0,
+      "missing": 0,
+      "extra": 0,
+      "budgetExceeded": 0,
+      "candidateLimitExceeded": 0,
+      "clinicalLeaks": 0,
+      "latency": {
+        "p50": 0.23595000000022992,
+        "p95": 0.4284189999998489,
+        "max": 18.182136000000128,
+        "mean": 0.27668353412193003
+      },
+      "comparisons": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      }
+    }
+  },
+  "firstFailures": [],
+  "actualIndexEnd": {
+    "code": "reported-urine-bacteria",
+    "tests": [
+      {
+        "locale": "en",
+        "matched": true,
+        "comparisons": 0,
+        "budgetExceeded": false
+      },
+      {
+        "locale": "bn",
+        "matched": true,
+        "comparisons": 0,
+        "budgetExceeded": false
+      },
+      {
+        "locale": "banglish",
+        "matched": true,
+        "comparisons": 0,
+        "budgetExceeded": false
+      }
+    ],
+    "fuzzyTail": false,
+    "comparisons": 3,
+    "budgetExceeded": false,
+    "nearTail": {
+      "code": "reported-high-crp",
+      "matched": true,
+      "comparisons": 8,
+      "budgetExceeded": false
+    }
+  },
+  "mechanicalTypos": {
+    "cases": 100,
+    "correct": 99,
+    "budgetExceeded": 0,
+    "clinicalLeaks": 0,
+    "latency": {
+      "p50": 0.49678599999970174,
+      "p95": 0.7220670000001519,
+      "max": 2.2850200000002587,
+      "mean": 0.5313170800000308
+    },
+    "comparisons": {
+      "p50": 2,
+      "p95": 12,
+      "max": 14,
+      "mean": 3.84
+    }
+  },
+  "artificialScaleProbe": {
+    "scope": "1000 nonmedical artificial scale tokens, not vocabulary concepts or accuracy cases",
+    "rows": 1000,
+    "prepareMs": 105.14714700000013,
+    "thousandthMatched": true,
+    "budgetExceeded": false
+  }
+}

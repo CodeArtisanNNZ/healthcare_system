@@ -1,0 +1,150 @@
+delayed-sleep-onset	taking a long time to fall asleep	ঘুম আসতে অনেক সময় লাগা	ghum ashte onek shomoy laga	sleep	subjective-symptom
+repeated-night-waking	waking repeatedly at night	রাতে বারবার ঘুম ভাঙা	rate bar bar ghum bhanga	sleep	subjective-symptom
+early-morning-waking	waking too early and not returning to sleep	ভোরে ঘুম ভেঙে আর ঘুম না আসা	bhore ghum bhenge ar ghum na asha	sleep	subjective-symptom
+unrefreshing-sleep	feeling unrefreshed after sleeping	ঘুমানোর পরও সতেজ না লাগা	ghumanor poro shotej na laga	sleep	subjective-symptom
+excessive-sleep-duration	sleeping much longer than usual	আগের চেয়ে অনেক বেশি সময় ঘুমানো	ager cheye onek beshi shomoy ghumano	sleep	observable-finding
+sleeping-during-conversation	falling asleep during conversation	কথা বলতে বলতে ঘুমিয়ে পড়া	kotha bolte bolte ghumiye pora	sleep	observable-finding
+reversed-sleep-schedule	sleeping by day and awake at night	দিনে ঘুমানো আর রাতে জেগে থাকা	dine ghumano ar rate jege thaka	sleep	observable-finding
+difficulty-awakening	unusually difficult to wake from sleep	ঘুম থেকে জাগানো খুব কঠিন হওয়া	ghum theke jagano khub kothin howa	sleep	observable-finding
+repeated-nightmares	repeated frightening dreams	বারবার ভয়ংকর স্বপ্ন দেখা	bar bar bhoyongkor shopno dekha	sleep	subjective-symptom
+sleep-talking	talking while asleep	ঘুমের মধ্যে কথা বলা	ghumer moddhe kotha bola	sleep	observable-finding
+sleepwalking	walking while asleep	ঘুমের মধ্যে হাঁটাহাঁটি করা	ghumer moddhe hatahati kora	sleep	observable-finding
+sleep-crying	crying during sleep	ঘুমের মধ্যে কান্না করা	ghumer moddhe kanna kora	sleep	observable-finding
+snoring	snoring during sleep	ঘুমের মধ্যে নাক ডাকা	ghumer moddhe nak daka	sleep	observable-finding
+observed-breath-pauses-sleep	observed pauses in breathing during sleep	ঘুমের মধ্যে শ্বাস থেমে যেতে দেখা	ghumer moddhe shash theme jete dekha	sleep	observable-finding
+waking-with-gasp	waking suddenly gasping	হঠাৎ হাঁপাতে হাঁপাতে ঘুম ভাঙা	hothat hapate hapate ghum bhanga	sleep	observable-finding
+waking-unable-to-move	temporarily unable to move on awakening	ঘুম ভাঙার পর সাময়িক নড়তে না পারা	ghum bhangar por shamoyik norte na para	sleep	subjective-symptom
+jerking-at-sleep-onset	body jolts when falling asleep	ঘুম আসার সময় শরীর ঝাঁকুনি দেওয়া	ghum ashar shomoy shorir jhakuni dewa	sleep	observable-finding
+acting-out-dreams	moving as if acting out dreams	স্বপ্ন দেখার সময় সেই অনুযায়ী নড়াচড়া করা	shopno dekhar shomoy shei onujayi norachora kora	sleep	observable-finding
+sweating-during-sleep	soaking sweat during sleep	ঘুমের মধ্যে ঘামে ভিজে যাওয়া	ghumer moddhe ghame bhije jawa	sleep	observable-finding
+confusion-upon-awakening	confusion immediately after waking	ঘুম থেকে উঠেই কিছুক্ষণ সব গুলিয়ে যাওয়া	ghum theke uthei kichukhon shob guliye jawa	sleep	subjective-symptom
+recent-memory-difficulty	difficulty remembering recent events	সাম্প্রতিক ঘটনা মনে করতে অসুবিধা	shamprotik ghotona mone korte oshubidha	cognition	subjective-symptom
+remote-memory-difficulty	difficulty recalling old memories	পুরোনো ঘটনা মনে করতে অসুবিধা	purono ghotona mone korte oshubidha	cognition	subjective-symptom
+forgetting-appointments	repeatedly forgetting appointments	বারবার ঠিক করা সাক্ষাতের কথা ভুলে যাওয়া	bar bar thik kora shakkhater kotha bhule jawa	cognition	observable-finding
+misplacing-objects	frequently misplacing objects	বারবার জিনিস কোথায় রেখেছে ভুলে যাওয়া	bar bar jinis kothay rekheche bhule jawa	cognition	observable-finding
+repeating-questions	asking the same questions repeatedly	একই প্রশ্ন বারবার করা	ekoi proshno bar bar kora	cognition	observable-finding
+getting-lost-familiar-place	getting lost in familiar places	চেনা জায়গায় পথ হারিয়ে ফেলা	chena jaygay poth hariye fela	cognition	observable-finding
+time-disorientation	losing track of time or date	সময় বা তারিখের হিসাব গুলিয়ে ফেলা	shomoy ba tarikh er hishab guliye fela	cognition	subjective-symptom
+place-disorientation	not knowing where one is	নিজে কোথায় আছে বুঝতে না পারা	nije kothay ache bujhte na para	cognition	subjective-symptom
+person-recognition-difficulty	difficulty recognizing familiar people	পরিচিত মানুষ চিনতে অসুবিধা	porichito manush chinte oshubidha	cognition	subjective-symptom
+object-recognition-difficulty	difficulty identifying familiar objects	পরিচিত জিনিস চিনতে অসুবিধা	porichito jinis chinte oshubidha	cognition	subjective-symptom
+word-finding-difficulty	difficulty finding the right word	কথা বলার সময় ঠিক শব্দ মনে না পড়া	kotha bolar shomoy thik shobdo mone na pora	cognition	subjective-symptom
+difficulty-following-conversation	difficulty following conversations	কথাবার্তা অনুসরণ করতে অসুবিধা	kothabarta onushoron korte oshubidha	cognition	subjective-symptom
+difficulty-following-instructions	difficulty following instructions	নির্দেশনা বুঝে কাজ করতে অসুবিধা	nirdeshona bujhe kaj korte oshubidha	cognition	subjective-symptom
+difficulty-reading-comprehension	difficulty understanding written text	পড়া লেখা বুঝতে অসুবিধা	pora lekha bujhte oshubidha	cognition	subjective-symptom
+difficulty-calculating	difficulty doing simple calculations	সহজ হিসাব করতে অসুবিধা	shohoj hishab korte oshubidha	cognition	subjective-symptom
+difficulty-planning	difficulty planning tasks	কাজের পরিকল্পনা করতে অসুবিধা	kajer porikolpona korte oshubidha	cognition	subjective-symptom
+difficulty-starting-tasks	difficulty beginning familiar tasks	পরিচিত কাজ শুরু করতে অসুবিধা	porichito kaj shuru korte oshubidha	cognition	subjective-symptom
+difficulty-finishing-tasks	difficulty completing tasks already started	শুরু করা কাজ শেষ করতে অসুবিধা	shuru kora kaj shesh korte oshubidha	cognition	subjective-symptom
+difficulty-making-decisions	difficulty making decisions	সিদ্ধান্ত নিতে অসুবিধা	shiddhanto nite oshubidha	cognition	subjective-symptom
+difficulty-concentrating	difficulty concentrating	মনোযোগ দিতে অসুবিধা	monojog dite oshubidha	cognition	subjective-symptom
+easily-distracted	becoming easily distracted	সহজেই মন অন্যদিকে চলে যাওয়া	shohojei mon onnodike chole jawa	cognition	subjective-symptom
+slowed-thinking	thinking more slowly than usual	আগের চেয়ে ধীরে চিন্তা করা	ager cheye dhire chinta kora	cognition	subjective-symptom
+racing-thoughts	thoughts rushing through the mind	মনে দ্রুত একের পর এক চিন্তা আসা	mone druto eker por ek chinta asha	cognition	subjective-symptom
+thought-blocking	thought suddenly going blank	হঠাৎ চিন্তা থেমে যাওয়া	hothat chinta theme jawa	cognition	subjective-symptom
+difficulty-switching-tasks	difficulty switching between tasks	এক কাজ থেকে অন্য কাজে যেতে অসুবিধা	ek kaj theke onno kaje jete oshubidha	cognition	subjective-symptom
+losing-train-of-thought	losing track of what one was saying	কী বলতে যাচ্ছিল ভুলে যাওয়া	ki bolte jacchilo bhule jawa	cognition	subjective-symptom
+low-mood	feeling persistently sad	মন খারাপ হয়ে থাকা	mon kharap hoye thaka	psychological	subjective-symptom
+loss-of-interest	loss of interest in usual activities	পরিচিত কাজে আগ্রহ হারানো	porichito kaje agroho harano	psychological	subjective-symptom
+loss-of-enjoyment	not enjoying normally pleasant activities	আগের পছন্দের কাজেও আনন্দ না পাওয়া	ager pochonder kajeo anondo na pawa	psychological	subjective-symptom
+feeling-hopeless	feeling hopeless	আশাহীন লাগা	ashahin laga	psychological	subjective-symptom
+feeling-worthless	feeling worthless	নিজেকে মূল্যহীন মনে হওয়া	nijeke mullohin mone howa	psychological	subjective-symptom
+excessive-guilt	feeling unusually guilty	খুব বেশি অপরাধবোধ হওয়া	khub beshi oporadhbodh howa	psychological	subjective-symptom
+emotional-numbness	feeling emotionally numb	আবেগ অনুভব করতে না পারা	abeg onubhob korte na para	psychological	subjective-symptom
+frequent-crying	crying more often than usual	আগের চেয়ে ঘনঘন কান্না পাওয়া	ager cheye ghonoghono kanna pawa	psychological	observable-finding
+feeling-lonely	feeling lonely	একা একা লাগা	eka eka laga	psychological	subjective-symptom
+social-withdrawal	avoiding social contact more than usual	আগের চেয়ে মানুষের সঙ্গে মেলামেশা এড়িয়ে চলা	ager cheye manusher shonge melamesha eriye chola	psychological	observable-finding
+irritability	becoming easily irritated	সহজেই মেজাজ খারাপ হওয়া	shohojei mejaj kharap howa	psychological	subjective-symptom
+sudden-mood-shifts	abrupt changes in mood	হঠাৎ হঠাৎ মনের অবস্থা পাল্টে যাওয়া	hothat hothat moner obostha palte jawa	psychological	subjective-symptom
+anger-outbursts	sudden bursts of anger	হঠাৎ প্রচণ্ড রেগে যাওয়া	hothat prochondo rege jawa	psychological	observable-finding
+feeling-overwhelmed	feeling unable to cope with ordinary demands	সাধারণ চাপও সামলাতে পারছি না মনে হওয়া	shadharon chap o shamlate parchi na mone howa	psychological	subjective-symptom
+persistent-worry	persistent worrying thoughts	বারবার দুশ্চিন্তা হওয়া	bar bar dushchinta howa	psychological	subjective-symptom
+fear-of-leaving-home	fear of going outside alone	একা বাইরে যেতে ভয় লাগা	eka baire jete bhoy laga	psychological	subjective-symptom
+fear-of-social-situation	fear when meeting people	মানুষের সঙ্গে দেখা করতে ভয় লাগা	manusher shonge dekha korte bhoy laga	psychological	subjective-symptom
+sudden-intense-fear	sudden feeling of intense fear	হঠাৎ প্রচণ্ড ভয় লাগা	hothat prochondo bhoy laga	psychological	subjective-symptom
+anticipatory-fear	intense fear that something bad will happen	খারাপ কিছু ঘটবে বলে তীব্র ভয় লাগা	kharap kichu ghotbe bole tibro bhoy laga	psychological	subjective-symptom
+easily-startled	being easily startled	সহজেই চমকে ওঠা	shohojei chomke otha	psychological	observable-finding
+persistent-alertness	feeling constantly on alert	সবসময় সতর্ক হয়ে থাকতে হচ্ছে মনে হওয়া	shobshomoy shotorko hoye thakte hocche mone howa	psychological	subjective-symptom
+repeated-unwanted-thoughts	repeated unwanted thoughts	না চাইলেও একই চিন্তা বারবার আসা	na chaileo ekoi chinta bar bar asha	psychological	subjective-symptom
+repeated-checking	repeatedly checking already completed actions	কাজ হয়েছে কিনা বারবার পরীক্ষা করা	kaj hoyeche kina bar bar porikkha kora	psychological	observable-finding
+repeated-counting	repeated counting urge	বারবার গোনার তাগিদ	barbar gonar tagid	psychological	observable-finding
+intrusive-memories	distressing memories returning unexpectedly	অপ্রত্যাশিতভাবে কষ্টের স্মৃতি ফিরে আসা	oprotashitobhabe koster smriti phire asha	psychological	subjective-symptom
+feeling-detached-self	feeling detached from oneself	নিজের থেকে আলাদা হয়ে গেছি মনে হওয়া	nijer theke alada hoye gechi mone howa	psychological	subjective-symptom
+surroundings-feel-unreal	feeling that surroundings are unreal	চারপাশের সবকিছু অবাস্তব মনে হওয়া	charpasher shobkichu obastob mone howa	psychological	subjective-symptom
+loss-of-motivation	loss of motivation to do usual tasks	স্বাভাবিক কাজ করার উৎসাহ হারানো	shabhabik kaj korar utshaho harano	psychological	subjective-symptom
+unusually-elevated-mood	feeling unusually excited or cheerful	স্বাভাবিকের চেয়ে অতিরিক্ত উচ্ছ্বসিত লাগা	shabhabiker cheye otirikto uchchoshito laga	psychological	subjective-symptom
+unusually-increased-talkativeness	talking much more than usual	আগের চেয়ে অনেক বেশি কথা বলা	ager cheye onek beshi kotha bola	psychological	observable-finding
+unusually-reduced-talkativeness	talking much less than usual	আগের চেয়ে অনেক কম কথা বলা	ager cheye onek kom kotha bola	psychological	observable-finding
+impulsive-actions	taking actions without usual deliberation	আগে না ভেবে হঠাৎ কাজ করে ফেলা	age na bhebe hothat kaj kore fela	psychological	observable-finding
+self-reported-hearing-voices	report of hearing voices others do not hear	অন্যরা শুনছে না এমন কণ্ঠস্বর শুনতে পাওয়া	onnyora shunche na emon konthoshor shunte pawa	psychological	subjective-symptom
+self-reported-seeing-unshared-images	report of seeing things others do not see	অন্যরা দেখছে না এমন জিনিস দেখতে পাওয়া	onnyora dekhche na emon jinis dekhte pawa	psychological	subjective-symptom
+unusual-suspicious-feeling	feeling unusually suspicious of others	অন্যদের নিয়ে অস্বাভাবিক সন্দেহ হওয়া	onnyoder niye oshabhabik shondeho howa	psychological	subjective-symptom
+restricted-emotional-expression	noticeably reduced emotional expression	মুখভঙ্গি ও আচরণে আবেগ কম প্রকাশ পাওয়া	mukhbhongi o achorone abeg kom prokash pawa	psychological	observable-finding
+feeling-out-of-control	feeling unable to control emotions	নিজের আবেগ নিয়ন্ত্রণ করতে পারছি না মনে হওয়া	nijer abeg niyontron korte parchi na mone howa	psychological	subjective-symptom
+difficulty-managing-daily-routine	difficulty managing normal daily routine	প্রতিদিনের রুটিন সামলাতে অসুবিধা	protidiner routine shamlate oshubidha	functional	subjective-symptom
+difficulty-dressing	difficulty dressing independently	নিজে পোশাক পরতে অসুবিধা	nije poshak porte oshubidha	functional	subjective-symptom
+difficulty-bathing	difficulty bathing independently	নিজে গোসল করতে অসুবিধা	nije gosol korte oshubidha	functional	subjective-symptom
+difficulty-using-toilet	difficulty using the toilet independently	নিজে টয়লেট ব্যবহার করতে অসুবিধা	nije toilet bebohar korte oshubidha	functional	subjective-symptom
+difficulty-feeding-self	difficulty feeding oneself	নিজে খাবার খেতে অসুবিধা	nije khabar khete oshubidha	functional	subjective-symptom
+difficulty-preparing-meals	difficulty preparing meals independently	নিজে খাবার তৈরি করতে অসুবিধা	nije khabar toiri korte oshubidha	functional	subjective-symptom
+difficulty-household-tasks	difficulty doing familiar household tasks	ঘরের পরিচিত কাজ করতে অসুবিধা	ghorer porichito kaj korte oshubidha	functional	subjective-symptom
+difficulty-managing-money	difficulty managing money independently	নিজে টাকার হিসাব সামলাতে অসুবিধা	nije takar hishab shamlate oshubidha	functional	subjective-symptom
+reduced-exercise-tolerance	decreased tolerance of usual exercise	স্বাভাবিক ব্যায়াম আগের মতো করতে না পারা	shabhabik beyam ager moto korte na para	functional	subjective-symptom
+symptoms-after-exertion	feeling worse after usual physical exertion	স্বাভাবিক পরিশ্রমের পর শরীর আরও খারাপ লাগা	shabhabik porishromer por shorir aro kharap laga	functional	subjective-symptom
+difficulty-standing-from-chair	difficulty getting up from a chair	চেয়ার থেকে উঠে দাঁড়াতে অসুবিধা	chair theke uthe darate oshubidha	mobility	subjective-symptom
+difficulty-standing-still	difficulty remaining standing still	স্থির হয়ে দাঁড়িয়ে থাকতে অসুবিধা	sthir hoye dariye thakte oshubidha	mobility	subjective-symptom
+difficulty-sitting-upright	difficulty sitting upright	সোজা হয়ে বসে থাকতে অসুবিধা	shoja hoye boshe thakte oshubidha	mobility	subjective-symptom
+difficulty-turning-in-bed	difficulty turning over in bed	বিছানায় পাশ ফিরতে অসুবিধা	bichanay pash phirte oshubidha	mobility	subjective-symptom
+difficulty-climbing-stairs	difficulty climbing stairs	সিঁড়ি উঠতে অসুবিধা	shiri uthte oshubidha	mobility	subjective-symptom
+difficulty-descending-stairs	difficulty going down stairs	সিঁড়ি নামতে অসুবিধা	shiri namte oshubidha	mobility	subjective-symptom
+unsteady-walking	unsteady walking	হাঁটার সময় ভারসাম্য ঠিক না থাকা	hatar shomoy bharshammo thik na thaka	mobility	observable-finding
+slowed-walking	walking slower than usual	আগের চেয়ে ধীরে হাঁটা	ager cheye dhire hata	mobility	observable-finding
+short-stepped-walking	walking with unusually short steps	খুব ছোট ছোট পা ফেলে হাঁটা	khub choto choto pa fele hata	mobility	observable-finding
+shuffling-walking	walking by dragging the feet	পা টেনে টেনে হাঁটা	pa tene tene hata	mobility	observable-finding
+wide-based-walking	walking with feet unusually far apart	পা অনেক ফাঁক করে হাঁটা	pa onek phak kore hata	mobility	observable-finding
+freezing-while-walking	suddenly stopping and struggling to restart walking	হাঁটতে হাঁটতে হঠাৎ থেমে গিয়ে আবার চলতে অসুবিধা	hatte hatte hothat theme giye abar cholte oshubidha	mobility	observable-finding
+difficulty-turning-while-walking	difficulty turning while walking	হাঁটার সময় দিক পাল্টাতে অসুবিধা	hatar shomoy dik paltate oshubidha	mobility	subjective-symptom
+repeated-falls	falling repeatedly	বারবার পড়ে যাওয়া	bar bar pore jawa	mobility	observable-finding
+fear-of-falling	fear of falling while moving	চলাফেরার সময় পড়ে যাওয়ার ভয়	cholapherar shomoy pore jawar bhoy	mobility	subjective-symptom
+increased-need-for-walking-support	needing more support when walking	হাঁটার সময় আগের চেয়ে বেশি সাহায্য লাগা	hatar shomoy ager cheye beshi shahajjo laga	mobility	subjective-symptom
+difficulty-standing-from-floor	difficulty rising from the floor	মেঝে থেকে উঠে দাঁড়াতে অসুবিধা	mejhe theke uthe darate oshubidha	mobility	subjective-symptom
+difficulty-bending-forward	difficulty bending forwards	সামনে ঝুঁকতে অসুবিধা	shamne jhukte oshubidha	mobility	subjective-symptom
+difficulty-keeping-balance-eyes-closed	difficulty keeping balance with eyes closed	চোখ বন্ধ করলে ভারসাম্য রাখতে অসুবিধা	chokh bondho korle bharshammo rakhte oshubidha	mobility	subjective-symptom
+reduced-coordination-during-tasks	difficulty coordinating movements during usual tasks	স্বাভাবিক কাজে নড়াচড়ার সমন্বয় করতে অসুবিধা	shabhabik kaje norachorar shomonnoy korte oshubidha	mobility	subjective-symptom
+slower-than-usual-movements	ordinary movements noticeably slower	সাধারণ নড়াচড়া আগের চেয়ে ধীর হওয়া	shadharon norachora ager cheye dhir howa	mobility	observable-finding
+child-reduced-play	child playing less than usual	শিশুর আগের চেয়ে কম খেলাধুলা করা	shishur ager cheye kom kheladhula kora	development	observable-finding
+child-reduced-interaction	child interacting less than usual	শিশুর আগের চেয়ে কম মেলামেশা করা	shishur ager cheye kom melamesha kora	development	observable-finding
+child-loss-acquired-words	child no longer using previously learned words	শিশুর আগে শেখা কথা আর বলতে না পারা	shishur age shekha kotha ar bolte na para	development	observable-finding
+child-loss-acquired-skills	loss of previously acquired daily skills in child	শিশুর আগে শেখা কাজ আর করতে না পারা	shishur age shekha kaj ar korte na para	development	observable-finding
+child-reduced-response-name	child responds less to name	বাচ্চা নাম ডাকলে কম সাড়া দেয়	baccha nam dakle kom sara dey	development	observable-finding
+child-feeding-refusal	child repeatedly refusing usual food	শিশুর স্বাভাবিক খাবার বারবার খেতে না চাওয়া	shishur shabhabik khabar bar bar khete na chawa	development	observable-finding
+child-inconsolable-crying	child continuing to cry despite comforting	শান্ত করার চেষ্টা সত্ত্বেও শিশুর কান্না না থামা	shanto korar cheshta shotteo shishur kanna na thama	development	observable-finding
+child-unusually-quiet	child noticeably quieter than usual	শিশুর স্বাভাবিকের চেয়ে বেশি চুপচাপ থাকা	shishur shabhabiker cheye beshi chupchap thaka	development	observable-finding
+infant-feeding-less	infant taking less milk than usual	শিশুর আগের চেয়ে কম দুধ খাওয়া	shishur ager cheye kom dudh khawa	development	observable-finding
+child-difficulty-learning-new-task	child struggling to learn new everyday tasks	শিশুর নতুন দৈনন্দিন কাজ শিখতে অসুবিধা	shishur notun doinondin kaj shikhte oshubidha	development	observable-finding
+shortened-menstrual-cycle	menstrual periods coming closer together than usual	আগের চেয়ে কম ব্যবধানে মাসিক হওয়া	ager cheye kom bebdhane mashik howa	menstrual	observable-finding
+lengthened-menstrual-cycle	menstrual cycles consistently farther apart	মাসিকের ব্যবধান আগের চেয়ে বেড়ে যাওয়া	mashiker bebdhan ager cheye bere jawa	menstrual	observable-finding
+long-duration-period	menstrual bleeding lasting more days than usual	আগের চেয়ে বেশি দিন মাসিক চলা	ager cheye beshi din mashik chola	menstrual	observable-finding
+short-duration-period	menstrual bleeding ending sooner than usual	আগের চেয়ে কম দিন মাসিক চলা	ager cheye kom din mashik chola	menstrual	observable-finding
+light-menstrual-flow	menstrual flow lighter than usual	মাসিকে আগের চেয়ে কম রক্তপাত	mashike ager cheye kom roktopat	menstrual	observable-finding
+bleeding-between-periods	bleeding between menstrual periods	দুই মাসিকের মাঝখানে রক্তপাত	dui mashiker majhkhane roktopat	menstrual	observable-finding
+menstrual-clots	blood clots during menstruation	মাসিকের সময় জমাট রক্ত বের হওয়া	mashiker shomoy jomat rokto ber howa	menstrual	observable-finding
+mood-change-before-period	mood changes specifically before menstruation	মাসিকের আগে মেজাজ পাল্টে যাওয়া	mashiker age mejaj palte jawa	menstrual	subjective-symptom
+vaginal-dryness	vaginal dryness	যোনিপথ শুকনো লাগা	jonipoth shukno laga	reproductive	subjective-symptom
+vaginal-itching	vaginal itching	যোনিপথে চুলকানি	jonipothe chulkani	reproductive	subjective-symptom
+vaginal-burning	vaginal burning sensation	যোনিপথে জ্বালাপোড়া	jonipothe jwalapora	reproductive	subjective-symptom
+increased-vaginal-discharge	increased vaginal discharge	যোনিপথে আগের চেয়ে বেশি স্রাব	jonipothe ager cheye beshi srab	reproductive	observable-finding
+changed-vaginal-discharge-odor	change in vaginal discharge odor	যোনিপথের স্রাবের গন্ধ বদলে যাওয়া	jonipother sraber gondho bodle jawa	reproductive	observable-finding
+blood-stained-vaginal-discharge	blood-stained vaginal discharge	যোনিপথের স্রাবে রক্তের দাগ	jonipother srabe rokter dag	reproductive	observable-finding
+pain-during-intercourse	pain during sexual intercourse	সহবাসের সময় ব্যথা	shohobasher shomoy betha	reproductive	subjective-symptom
+bleeding-after-intercourse	bleeding after sexual intercourse	সহবাসের পর রক্তপাত	shohobasher por roktopat	reproductive	observable-finding
+reduced-sexual-desire	reduced sexual desire	আগের চেয়ে যৌন আগ্রহ কমে যাওয়া	ager cheye jouno agroho kome jawa	reproductive	subjective-symptom
+bleeding-after-menopause	bleeding after reported menopause	মাসিক স্থায়ীভাবে বন্ধ হয়েছে বলার পর রক্তপাত	mashik sthayibhabe bondho hoyeche bolar por roktopat	menstrual	observable-finding
+self-reported-hot-flashes	sudden waves of intense heat	হঠাৎ শরীরে গরমের ঢেউ অনুভব করা	hothat shorire goromer dheu onubhob kora	general	subjective-symptom
+pregnancy-reported-vaginal-bleeding	vaginal bleeding during a reported pregnancy	গর্ভাবস্থায় যোনিপথে রক্তপাত	gorbhobosthay jonipothe roktopat	pregnancy	observable-finding
+pregnancy-reported-leaking-fluid	watery fluid leaking during a reported pregnancy	গর্ভাবস্থায় যোনিপথ দিয়ে পানির মতো তরল বের হওয়া	gorbhobosthay jonipoth diye panir moto torol ber howa	pregnancy	observable-finding
+pregnancy-reported-decreased-fetal-movement	reported fewer baby movements in pregnancy	গর্ভাবস্থায় বাচ্চার নড়াচড়া কম বলে জানানো	gorbhobosthay bacchar norachora kom bole janano	pregnancy	subjective-symptom
+pregnancy-reported-no-fetal-movement	reported no baby movements in pregnancy	গর্ভাবস্থায় বাচ্চার নড়াচড়া নেই বলে জানানো	gorbhobosthay bacchar norachora nei bole janano	pregnancy	subjective-symptom
+pregnancy-reported-abdominal-tightening	episodes of abdominal tightening in a reported pregnancy	গর্ভাবস্থায় পেট বারবার শক্ত হয়ে আসা	gorbhobosthay pet bar bar shokto hoye asha	pregnancy	subjective-symptom
+pregnancy-reported-pelvic-pressure	pelvic pressure during a reported pregnancy	গর্ভাবস্থায় তলপেটে চাপ অনুভব	gorbhobosthay tolpete chap onubhob	pregnancy	subjective-symptom
+pregnancy-reported-increased-abdominal-size	unusually rapid abdominal enlargement in a reported pregnancy	গর্ভাবস্থায় পেট স্বাভাবিকের চেয়ে দ্রুত বড় হওয়া	gorbhobosthay pet shabhabiker cheye druto boro howa	pregnancy	observable-finding
