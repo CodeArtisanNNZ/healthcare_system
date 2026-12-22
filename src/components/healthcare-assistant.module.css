@@ -724,3 +724,17 @@
     animation: none;
   }
 }
+
+/* Reference-inspired matte cards and recessed composer controls. */
+.composer {
+  backdrop-filter: none;
+  box-shadow: var(--hc-matte-card);
+}
+.resultCard, .userBubble { box-shadow: var(--hc-matte-card); }
+.locationField select { box-shadow: var(--hc-matte-inset); }
+.inputRow textarea { box-shadow: none; }
+.composer:focus-within { outline: 1px solid #b4d5d0; outline-offset: 2px; }
+@media (max-width: 620px) {
+  .composer { box-shadow: var(--hc-matte-card) !important; }
+  .locationField select, .inputRow textarea { box-shadow: var(--hc-matte-inset) !important; }
+}

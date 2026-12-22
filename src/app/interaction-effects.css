@@ -1,38 +1,42 @@
-/* Shared tactile surface for app-owned buttons; no layout shifts. Keep the
-   component's own fill, text, size and radius. Native fields, embeds and map
-   hotspots are deliberately outside the effect. */
-:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]) {
-  --hc-button-highlight: rgb(255 255 255 / .35);
-  --hc-button-depth: rgb(26 61 57 / .21);
-  --hc-button-near: rgb(15 58 54 / .12);
-  --hc-button-rim: rgb(227 249 243 / .58);
-  --hc-button-raised:
-    inset 0 1px 0 var(--hc-button-highlight),
-    inset 0 -1px 0 var(--hc-button-near),
-    0 2px 0 var(--hc-button-depth),
-    0 4px 7px -4px var(--hc-button-depth);
-  --hc-button-recessed:
-    inset 0 2px 4px var(--hc-button-depth),
-    inset 0 -2px 0 var(--hc-button-rim);
+/* Matte ceramic surfaces, lit from the upper left. Existing fills, text and
+   semantic colors remain intact; elevation comes from soft directional
+   shadows rather than a shiny rim or a hard extruded edge. */
+:root {
+  --hc-matte-card: -2px -2px 5px rgb(255 255 255 / .62),
+    5px 7px 13px rgb(18 59 58 / .17), 1px 2px 3px rgb(18 59 58 / .09);
+  --hc-matte-card-hover: -2px -2px 5px rgb(255 255 255 / .68),
+    6px 9px 17px rgb(18 59 58 / .23), 1px 2px 4px rgb(18 59 58 / .09);
+  --hc-matte-control: -1px -1px 3px rgb(255 255 255 / .52),
+    3px 4px 7px rgb(18 59 58 / .24), 1px 1px 2px rgb(18 59 58 / .13);
+  --hc-matte-inset: inset 2px 3px 5px rgb(18 59 58 / .22),
+    inset -2px -2px 4px rgb(255 255 255 / .38);
+  --hc-matte-dark: -2px -2px 5px rgb(255 255 255 / .06),
+    4px 6px 10px rgb(11 47 46 / .45);
+  --hc-matte-ease: cubic-bezier(.22,.75,.28,1);
+}
+
+:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control], [class*="drawerBackdrop"]) {
+  --hc-button-raised: var(--hc-matte-control);
+  --hc-button-recessed: var(--hc-matte-inset);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   box-shadow: var(--hc-button-raised) !important;
-  transition: box-shadow 150ms ease-out, filter 130ms ease, background-color 150ms ease;
+  transition: box-shadow 180ms var(--hc-matte-ease), filter 150ms ease, background-color 180ms ease;
 }
 
 @media (hover: hover) {
-  :is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):hover {
+  :is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control], [class*="drawerBackdrop"]):not(:disabled, [aria-disabled="true"]):hover {
     filter: brightness(.98);
   }
 }
 
-:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):not(:disabled, [aria-disabled="true"]):active {
+:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control], [class*="drawerBackdrop"]):not(:disabled, [aria-disabled="true"]):active {
   box-shadow: var(--hc-button-recessed) !important;
   filter: brightness(.96);
 }
 
-:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control]):is(:disabled, [aria-disabled="true"]) {
-  box-shadow: inset 0 1px 0 var(--hc-button-highlight) !important;
+:is(button, input:is([type="submit"], [type="button"], [type="reset"]), a:is(.button, .hc-action-button, [data-hc-tactile], [role="button"], [class*="Button"], [class*="button"], [class*="Cta"], [class*="CTA"])):not([data-hc-native-control], [class*="drawerBackdrop"]):is(:disabled, [aria-disabled="true"]) {
+  box-shadow: none !important;
   filter: none;
 }
 
@@ -41,21 +45,10 @@
   outline-offset: 3px;
 }
 
-/* Primary homepage actions use a more visible top edge and close shadow.
-   The button's own teal, outline, or emergency color stays unchanged. */
+/* Larger actions use the same restrained soft material. No color change. */
 a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
-  --hc-button-highlight: rgb(255 255 255 / .5);
-  --hc-button-depth: rgb(17 64 52 / .37);
-  --hc-button-near: rgb(13 53 44 / .28);
-  --hc-button-rim: rgb(232 255 244 / .79);
-  --hc-button-raised:
-    inset 0 2px 0 var(--hc-button-highlight),
-    inset 0 -1px 0 var(--hc-button-near),
-    0 3px 0 var(--hc-button-depth),
-    0 5px 8px -4px var(--hc-button-depth);
-  --hc-button-recessed:
-    inset 0 3px 6px var(--hc-button-depth),
-    inset 0 -2px 0 var(--hc-button-rim);
+  --hc-button-raised: var(--hc-matte-card);
+  --hc-button-recessed: var(--hc-matte-inset);
 }
 
 /* No idle motion or moving glyphs on ordinary buttons. */
@@ -104,8 +97,7 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
   position: absolute;
   inset: 0;
   transform: translateX(-110%);
-  background: linear-gradient(105deg, transparent 28%, rgba(255,255,255,.22) 48%, transparent 68%);
-  animation: hc-pending-sheen 1.4s ease-in-out infinite;
+  display: none;
 }
 
 .hc-mini-spinner {
@@ -164,7 +156,7 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
   border: 1px solid #a8d4ca;
   border-radius: var(--hc-segment-radius);
   background: #dff2ee;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .48), 0 2px 3px rgb(14 85 76 / .19);
+  box-shadow: var(--hc-matte-control);
   transition: box-shadow 150ms ease, transform 320ms cubic-bezier(.22,.85,.3,1.04), scale 150ms ease-out;
 }
 
@@ -202,7 +194,7 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
 }
 
 .hc-segmented[data-selection]:has(> button:not(:disabled):active)::before {
-  box-shadow: inset 0 2px 4px rgb(14 85 76 / .18), inset 0 -2px 0 rgb(245 255 252 / .72);
+  box-shadow: var(--hc-matte-inset);
   scale: .97 .92;
 }
 
@@ -217,7 +209,7 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
 
 /* Emergency links stay visually steady and respond immediately. */
 :is(.hc-action-button[data-action="emergency"], a[href^="tel:"], .hc-emergency-control):not([data-hc-native-control]) {
-  --hc-button-rim: rgb(255 228 235 / .5);
+  --hc-button-raised: 0 3px 6px rgb(151 9 27 / .20);
   transform: none;
   animation: none;
   transition: none;
@@ -263,6 +255,62 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
   .directory-card:has(a[href]):hover,
   .directory-card:focus-within {
     border-color: #85b7a5;
-    box-shadow: 0 10px 24px #123e3518;
+    box-shadow: var(--hc-matte-card-hover);
   }
+}
+
+/* Matte shared cards, compact pills and recessed fields. Scope to real UI
+   surfaces, not iframe contents, table rows, canvas, or anatomical hotspots. */
+.card, .aware-about, .callout, .aware-shell, .admin-doctor-filters, .table-wrap {
+  box-shadow: var(--hc-matte-card);
+}
+.card, .aware-about, .callout, .aware-shell {
+  border-radius: 20px;
+}
+.icon, .orbit-label, .admin-status-pill, .portal-nav a,
+.notice:not(.setup), .hc-action-glyph {
+  box-shadow: var(--hc-matte-control);
+}
+:is(.button, .hc-action-button, a[data-hc-tactile], button[type="submit"]):not([data-hc-native-control], .hc-emergency-control, [data-action="emergency"], [href^="tel:"]) {
+  border-radius: 999px;
+}
+.hc-segmented[data-selection] {
+  box-shadow: var(--hc-matte-inset);
+  border-radius: 999px;
+  --hc-segment-radius: 999px;
+}
+.hc-segmented[data-selection]::before { border-radius: 999px; }
+
+:is(input, select, textarea):not([type="hidden"], [type="file"], [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="button"], [type="reset"], [data-hc-native-control], [data-hc-composer] textarea, .aware-chat-box textarea) {
+  border-radius: 14px;
+  box-shadow: var(--hc-matte-inset);
+  transition: box-shadow 180ms var(--hc-matte-ease), border-color 180ms ease, background-color 180ms ease;
+}
+:where(input, select, textarea):not([data-hc-native-control]):focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+:where(input, select, textarea):disabled {
+  box-shadow: none;
+}
+input[type="checkbox"], input[type="radio"], input[type="range"] {
+  accent-color: var(--teal);
+}
+.aware-chat-box textarea { box-shadow: none; }
+
+@media (hover: hover) {
+  a.service-card:hover { box-shadow: var(--hc-matte-card-hover); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(input, select, textarea) { transition: none !important; }
+}
+@media (forced-colors: active) {
+  :root {
+    --hc-matte-card: none;
+    --hc-matte-card-hover: none;
+    --hc-matte-control: none;
+    --hc-matte-inset: none;
+    --hc-matte-dark: none;
+  }
+  :where(input, select, textarea):focus-visible { outline-color: Highlight; }
 }

@@ -848,3 +848,23 @@
     background: Canvas;
   }
 }
+
+/* Matte ceramic home surfaces; keep every card, image and existing fill. */
+.heroPhoto, .servicesPhoto { box-shadow: var(--hc-matte-card); }
+.solidCta, .outlineCta, .recordsCta { border-radius: 999px; }
+.outlineCta { box-shadow: var(--hc-matte-control); }
+.serviceCard {
+  border-radius: 18px;
+  box-shadow: var(--hc-matte-card);
+}
+.serviceMark, .stepNumber { box-shadow: var(--hc-matte-control); }
+.serviceMark { border-radius: 11px; }
+.stickyActions { box-shadow: 0 5px 12px rgb(18 59 58 / .12); }
+.records { border-radius: 22px; box-shadow: var(--hc-matte-card); }
+.recordType { border-radius: 14px; box-shadow: var(--hc-matte-dark); }
+.anatomyDetails summary { border-radius: 999px; box-shadow: var(--hc-matte-control); }
+.anatomyDetails[open] summary { box-shadow: var(--hc-matte-inset); }
+@media (hover: hover) {
+  .serviceCard:hover { box-shadow: var(--hc-matte-card-hover); }
+}
+.serviceCard:active { box-shadow: var(--hc-matte-inset); }

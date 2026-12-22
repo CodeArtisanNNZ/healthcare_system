@@ -227,3 +227,6 @@
   .hotlines a { grid-column: auto; width: 100%; text-align: center; }
   .resultsHeading { align-items: flex-start; flex-direction: column; }
 }
+
+/* Urgent actions stay steady, highly visible and red. */
+.locationCard, .resultCard, .hotlines article { box-shadow: var(--hc-matte-card); }

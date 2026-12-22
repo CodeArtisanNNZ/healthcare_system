@@ -329,3 +329,6 @@
 @media (prefers-reduced-motion: reduce) {
   .loadingDot { animation: none; }
 }
+
+.search, .sellerCard { box-shadow: var(--hc-matte-card); }
+.search textarea { box-shadow: var(--hc-matte-inset); }

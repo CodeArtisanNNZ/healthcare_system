@@ -320,3 +320,8 @@
     flex: 1;
   }
 }
+
+.storyCard, .quoteCard, .principles > div, .ctaSection { box-shadow: var(--hc-matte-card); }
+.storyCard > span, .founderInitials { box-shadow: var(--hc-matte-control); }
+.primary, .secondary { border-radius: 999px; box-shadow: var(--hc-matte-control); }
+.primary:active, .secondary:active { box-shadow: var(--hc-matte-inset); }

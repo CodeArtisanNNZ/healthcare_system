@@ -115,3 +115,6 @@
     grid-template-columns: 1fr;
   }
 }
+
+.grid article { box-shadow: var(--hc-matte-card); border-radius: 18px; }
+.primaryButton { border-radius: 999px; }

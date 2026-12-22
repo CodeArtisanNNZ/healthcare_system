@@ -369,3 +369,7 @@
     transition: none;
   }
 }
+
+.newChat, .profileLink { border-radius: 999px; box-shadow: var(--hc-matte-control); }
+.sideLinkActive { box-shadow: var(--hc-matte-inset); }
+.profileAvatar { box-shadow: var(--hc-matte-control); }

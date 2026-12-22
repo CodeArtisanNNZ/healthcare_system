@@ -613,3 +613,20 @@
     transition: none;
   }
 }
+
+/* Give existing tiles the same soft, matte material. */
+.heroGuide, .situationCard, .compareGrid, .providerCard, .finalCta {
+  box-shadow: var(--hc-matte-card);
+}
+.situationCard, .providerCard { border-radius: 18px; }
+.iconBox, .compareIcon, .cardTag, .scheduleChips span, .quickNumber {
+  box-shadow: var(--hc-matte-control);
+}
+.primaryAction, .secondaryAction {
+  border-radius: 999px;
+  box-shadow: var(--hc-matte-control);
+}
+.primaryAction:active, .secondaryAction:active { box-shadow: var(--hc-matte-inset); }
+@media (hover: hover) {
+  .situationCard:hover { box-shadow: var(--hc-matte-card-hover); }
+}

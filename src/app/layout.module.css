@@ -450,3 +450,10 @@
     display: none;
   }
 }
+
+/* Solid matte surfaces, not translucent glass. Existing header colors stay. */
+.header { backdrop-filter: none; }
+.accountButton { border-radius: 999px; }
+.menuButton, .drawerClose { border-radius: 13px; }
+.drawerBackdrop { box-shadow: none !important; filter: none !important; }
+.drawerNav a:hover, .menuLogout:hover { box-shadow: var(--hc-matte-inset); }
