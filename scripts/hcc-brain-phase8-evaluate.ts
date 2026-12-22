@@ -18,7 +18,7 @@ async function main(){
    const a=analyzer.analyze({requestId:randomUUID(),message:c.text},"isolated-synthetic-development");
    overall.add(c,a);
    const group=groups.get(c.category)??new HeldoutMetrics(data.codes);groups.set(c.category,group);group.add(c,a);
-   for(const key of ["all",c.language,c.category]){const tally=intents.get(key)??{correct:0,total:0};tally.total++;tally.correct+=Number(a.intents.includes(c.intent as typeof a.intents[number]));intents.set(key,tally);}
+   for(const key of ["all",c.language,"stratum:"+c.category]){const tally=intents.get(key)??{correct:0,total:0};tally.total++;tally.correct+=Number(a.intents.includes(c.intent as typeof a.intents[number]));intents.set(key,tally);}
   }
   const report=overall.report();
   console.log(JSON.stringify({scope:"synthetic linguistic evaluation only; not clinically validated",dataset:tuning?"tuning":"heldout",label,count:selected.length,corpusSha256:digest(selected),heldoutStrata:phase8StratumCounts,knowledgeVersion:data.knowledge.version.id,knowledgeHash:data.knowledge.version.contentHash,

@@ -1,0 +1,634 @@
+{
+  "scope": "synthetic linguistic evaluation only; not clinically validated",
+  "dataset": "tuning",
+  "label": "baseline",
+  "count": 30,
+  "corpusSha256": "01df97aa634e4f45232b5aa9b0d260f857da85cef4bc5e06be38f5838cc65d48",
+  "heldoutStrata": {
+    "en": 150,
+    "bn": 150,
+    "banglish": 150,
+    "mixed": 100,
+    "typo": 100,
+    "negation": 75,
+    "temporal": 75,
+    "multiple": 50,
+    "ambiguity": 50,
+    "negative": 50,
+    "subject": 50
+  },
+  "knowledgeVersion": "33000000-0000-4000-8000-000000000001",
+  "knowledgeHash": "59a064bc09a5c083ebbaa0671182925f1bbe4148bc4c49d567b6c0dffa1ab29c",
+  "vocabulary": {
+    "symptoms": 65,
+    "aliases": 325
+  },
+  "metrics": {
+    "all": {
+      "cases": 30,
+      "tp": 15,
+      "fp": 7,
+      "fn": 7,
+      "expected": 22,
+      "top1": 15,
+      "top3": 15,
+      "negationCorrect": 14,
+      "negationTotal": 22,
+      "matchedContextTotal": 15,
+      "temporalCorrect": 13,
+      "temporalTotal": 22,
+      "durationCorrect": 0,
+      "durationTotal": 0,
+      "matchedDurationTotal": 0,
+      "subjectCorrect": 12,
+      "subjectTotal": 22,
+      "negativeCases": 8,
+      "falsePositiveCases": 7,
+      "positiveCases": 22,
+      "falseNegativeCases": 7,
+      "clarifications": 8,
+      "clarificationCorrect": 0,
+      "clarificationTotal": 0,
+      "unknownCorrect": 0,
+      "unknownTotal": 0,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 0,
+      "languageCorrect": 30,
+      "precision": 0.6818181818181818,
+      "recall": 0.6818181818181818,
+      "f1": 0.6818181818181818,
+      "top1Accuracy": 0.6818181818181818,
+      "top3Accuracy": 0.6818181818181818,
+      "negationAccuracy": 0.6363636363636364,
+      "temporalAccuracy": 0.5909090909090909,
+      "durationAccuracy": null,
+      "subjectAccuracy": 0.5454545454545454,
+      "conditionalNegationAccuracy": 0.9333333333333333,
+      "conditionalTemporalAccuracy": 0.8666666666666667,
+      "conditionalSubjectAccuracy": 0.8,
+      "conditionalDurationAccuracy": null,
+      "falsePositiveRate": 0.875,
+      "falseNegativeRate": 0.3181818181818182,
+      "positiveCaseMissRate": 0.3181818181818182,
+      "clarificationRate": 0.26666666666666666,
+      "clarificationAccuracy": null,
+      "unknownHandling": null,
+      "ambiguityAccuracy": null,
+      "languageAccuracy": 1,
+      "averageMs": 20.723647700000097,
+      "p95Ms": 111.40682500000185
+    },
+    "en": {
+      "cases": 20,
+      "tp": 11,
+      "fp": 5,
+      "fn": 3,
+      "expected": 14,
+      "top1": 11,
+      "top3": 11,
+      "negationCorrect": 10,
+      "negationTotal": 14,
+      "matchedContextTotal": 11,
+      "temporalCorrect": 10,
+      "temporalTotal": 14,
+      "durationCorrect": 0,
+      "durationTotal": 0,
+      "matchedDurationTotal": 0,
+      "subjectCorrect": 8,
+      "subjectTotal": 14,
+      "negativeCases": 6,
+      "falsePositiveCases": 5,
+      "positiveCases": 14,
+      "falseNegativeCases": 3,
+      "clarifications": 4,
+      "clarificationCorrect": 0,
+      "clarificationTotal": 0,
+      "unknownCorrect": 0,
+      "unknownTotal": 0,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 0,
+      "languageCorrect": 20,
+      "precision": 0.6875,
+      "recall": 0.7857142857142857,
+      "f1": 0.7333333333333334,
+      "top1Accuracy": 0.7857142857142857,
+      "top3Accuracy": 0.7857142857142857,
+      "negationAccuracy": 0.7142857142857143,
+      "temporalAccuracy": 0.7142857142857143,
+      "durationAccuracy": null,
+      "subjectAccuracy": 0.5714285714285714,
+      "conditionalNegationAccuracy": 0.9090909090909091,
+      "conditionalTemporalAccuracy": 0.9090909090909091,
+      "conditionalSubjectAccuracy": 0.7272727272727273,
+      "conditionalDurationAccuracy": null,
+      "falsePositiveRate": 0.8333333333333334,
+      "falseNegativeRate": 0.21428571428571427,
+      "positiveCaseMissRate": 0.21428571428571427,
+      "clarificationRate": 0.2,
+      "clarificationAccuracy": null,
+      "unknownHandling": null,
+      "ambiguityAccuracy": null,
+      "languageAccuracy": 1,
+      "averageMs": 29.173130050000147,
+      "p95Ms": 111.40682500000185
+    },
+    "bn": {
+      "cases": 4,
+      "tp": 1,
+      "fp": 1,
+      "fn": 2,
+      "expected": 3,
+      "top1": 1,
+      "top3": 1,
+      "negationCorrect": 1,
+      "negationTotal": 3,
+      "matchedContextTotal": 1,
+      "temporalCorrect": 1,
+      "temporalTotal": 3,
+      "durationCorrect": 0,
+      "durationTotal": 0,
+      "matchedDurationTotal": 0,
+      "subjectCorrect": 1,
+      "subjectTotal": 3,
+      "negativeCases": 1,
+      "falsePositiveCases": 1,
+      "positiveCases": 3,
+      "falseNegativeCases": 2,
+      "clarifications": 2,
+      "clarificationCorrect": 0,
+      "clarificationTotal": 0,
+      "unknownCorrect": 0,
+      "unknownTotal": 0,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 0,
+      "languageCorrect": 4,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1": 0.4,
+      "top1Accuracy": 0.3333333333333333,
+      "top3Accuracy": 0.3333333333333333,
+      "negationAccuracy": 0.3333333333333333,
+      "temporalAccuracy": 0.3333333333333333,
+      "durationAccuracy": null,
+      "subjectAccuracy": 0.3333333333333333,
+      "conditionalNegationAccuracy": 1,
+      "conditionalTemporalAccuracy": 1,
+      "conditionalSubjectAccuracy": 1,
+      "conditionalDurationAccuracy": null,
+      "falsePositiveRate": 1,
+      "falseNegativeRate": 0.6666666666666666,
+      "positiveCaseMissRate": 0.6666666666666666,
+      "clarificationRate": 0.5,
+      "clarificationAccuracy": null,
+      "unknownHandling": null,
+      "ambiguityAccuracy": null,
+      "languageAccuracy": 1,
+      "averageMs": 5.959815750000416,
+      "p95Ms": 19.57868000000235
+    },
+    "banglish": {
+      "cases": 6,
+      "tp": 3,
+      "fp": 1,
+      "fn": 2,
+      "expected": 5,
+      "top1": 3,
+      "top3": 3,
+      "negationCorrect": 3,
+      "negationTotal": 5,
+      "matchedContextTotal": 3,
+      "temporalCorrect": 2,
+      "temporalTotal": 5,
+      "durationCorrect": 0,
+      "durationTotal": 0,
+      "matchedDurationTotal": 0,
+      "subjectCorrect": 3,
+      "subjectTotal": 5,
+      "negativeCases": 1,
+      "falsePositiveCases": 1,
+      "positiveCases": 5,
+      "falseNegativeCases": 2,
+      "clarifications": 2,
+      "clarificationCorrect": 0,
+      "clarificationTotal": 0,
+      "unknownCorrect": 0,
+      "unknownTotal": 0,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 0,
+      "languageCorrect": 6,
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.6666666666666665,
+      "top1Accuracy": 0.6,
+      "top3Accuracy": 0.6,
+      "negationAccuracy": 0.6,
+      "temporalAccuracy": 0.4,
+      "durationAccuracy": null,
+      "subjectAccuracy": 0.6,
+      "conditionalNegationAccuracy": 1,
+      "conditionalTemporalAccuracy": 0.6666666666666666,
+      "conditionalSubjectAccuracy": 1,
+      "conditionalDurationAccuracy": null,
+      "falsePositiveRate": 1,
+      "falseNegativeRate": 0.4,
+      "positiveCaseMissRate": 0.4,
+      "clarificationRate": 0.3333333333333333,
+      "clarificationAccuracy": null,
+      "unknownHandling": null,
+      "ambiguityAccuracy": null,
+      "languageAccuracy": 1,
+      "averageMs": 2.4012611666663966,
+      "p95Ms": 5.253656000000774
+    }
+  },
+  "failures": [
+    {
+      "id": "phase8-tuning-0001",
+      "language": "en",
+      "category": "tuning",
+      "text": "I haven't been coughing since breakfast.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "assertion:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0003",
+      "language": "en",
+      "category": "tuning",
+      "text": "My throat isn't feeling sore any more.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sore-throat",
+        "assertion:sore-throat",
+        "temporal:sore-throat",
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0004",
+      "language": "en",
+      "category": "tuning",
+      "text": "Father says he feels dizziness.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [
+        "dizziness"
+      ],
+      "issues": [
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0005",
+      "language": "en",
+      "category": "tuning",
+      "text": "Mom reports coughing.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0006",
+      "language": "en",
+      "category": "tuning",
+      "text": "Brother has fever today.",
+      "expected": [
+        "fever"
+      ],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0008",
+      "language": "en",
+      "category": "tuning",
+      "text": "I coughed several times after waking.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:cough",
+        "assertion:cough",
+        "temporal:cough",
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0010",
+      "language": "en",
+      "category": "tuning",
+      "text": "I vomited this afternoon.",
+      "expected": [
+        "vomiting"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:vomiting",
+        "assertion:vomiting",
+        "temporal:vomiting",
+        "subject:vomiting"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0011",
+      "language": "en",
+      "category": "tuning",
+      "text": "Spell the word headache for me.",
+      "expected": [],
+      "actual": [
+        "headache"
+      ],
+      "issues": [
+        "extra:headache"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0012",
+      "language": "en",
+      "category": "tuning",
+      "text": "Define the phrase chest pain in a glossary.",
+      "expected": [],
+      "actual": [
+        "chest-pain"
+      ],
+      "issues": [
+        "extra:chest-pain"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0013",
+      "language": "en",
+      "category": "tuning",
+      "text": "Translate the medical word nausea into another language.",
+      "expected": [],
+      "actual": [
+        "nausea"
+      ],
+      "issues": [
+        "extra:nausea"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0014",
+      "language": "en",
+      "category": "tuning",
+      "text": "An article named Fever appeared in a magazine.",
+      "expected": [],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "extra:fever"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0016",
+      "language": "en",
+      "category": "tuning",
+      "text": "I wrote a rhyme with the word cough in it.",
+      "expected": [],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "extra:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0020",
+      "language": "en",
+      "category": "tuning",
+      "text": "I've had drymouth since noon.",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [
+        "dry-mouth"
+      ],
+      "issues": [
+        "temporal:dry-mouth"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0021",
+      "language": "bn",
+      "category": "tuning",
+      "text": "আমার মাথায় ব্যথা হচ্ছে আজ।",
+      "expected": [
+        "headache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0022",
+      "language": "bn",
+      "category": "tuning",
+      "text": "আমার কাশিটা বেশ bothersome লাগছে।",
+      "expected": [
+        "cough"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:cough",
+        "assertion:cough",
+        "temporal:cough",
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0024",
+      "language": "bn",
+      "category": "tuning",
+      "text": "জ্বর শব্দের অর্থ লিখে দাও।",
+      "expected": [],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "extra:fever"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0025",
+      "language": "banglish",
+      "category": "tuning",
+      "text": "Amar kaashii abar shuru.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:cough",
+        "assertion:cough",
+        "temporal:cough",
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0028",
+      "language": "banglish",
+      "category": "tuning",
+      "text": "Amar hachi ashche bar bar.",
+      "expected": [
+        "sneezing"
+      ],
+      "actual": [
+        "sneezing"
+      ],
+      "issues": [
+        "temporal:sneezing"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0029",
+      "language": "banglish",
+      "category": "tuning",
+      "text": "Kashi shobder meaning ta bolo.",
+      "expected": [],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "extra:cough"
+      ]
+    },
+    {
+      "id": "phase8-tuning-0030",
+      "language": "banglish",
+      "category": "tuning",
+      "text": "Amar jwar hoyeche.",
+      "expected": [
+        "fever"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:fever",
+        "assertion:fever",
+        "temporal:fever",
+        "subject:fever"
+      ]
+    }
+  ],
+  "strata": {
+    "tuning": {
+      "cases": 30,
+      "tp": 15,
+      "fp": 7,
+      "fn": 7,
+      "expected": 22,
+      "top1": 15,
+      "top3": 15,
+      "negationCorrect": 14,
+      "negationTotal": 22,
+      "matchedContextTotal": 15,
+      "temporalCorrect": 13,
+      "temporalTotal": 22,
+      "durationCorrect": 0,
+      "durationTotal": 0,
+      "matchedDurationTotal": 0,
+      "subjectCorrect": 12,
+      "subjectTotal": 22,
+      "negativeCases": 8,
+      "falsePositiveCases": 7,
+      "positiveCases": 22,
+      "falseNegativeCases": 7,
+      "clarifications": 8,
+      "clarificationCorrect": 0,
+      "clarificationTotal": 0,
+      "unknownCorrect": 0,
+      "unknownTotal": 0,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 0,
+      "languageCorrect": 30,
+      "precision": 0.6818181818181818,
+      "recall": 0.6818181818181818,
+      "f1": 0.6818181818181818,
+      "top1Accuracy": 0.6818181818181818,
+      "top3Accuracy": 0.6818181818181818,
+      "negationAccuracy": 0.6363636363636364,
+      "temporalAccuracy": 0.5909090909090909,
+      "durationAccuracy": null,
+      "subjectAccuracy": 0.5454545454545454,
+      "conditionalNegationAccuracy": 0.9333333333333333,
+      "conditionalTemporalAccuracy": 0.8666666666666667,
+      "conditionalSubjectAccuracy": 0.8,
+      "conditionalDurationAccuracy": null,
+      "falsePositiveRate": 0.875,
+      "falseNegativeRate": 0.3181818181818182,
+      "positiveCaseMissRate": 0.3181818181818182,
+      "clarificationRate": 0.26666666666666666,
+      "clarificationAccuracy": null,
+      "unknownHandling": null,
+      "ambiguityAccuracy": null,
+      "languageAccuracy": 1,
+      "averageMs": 20.723647700000097,
+      "p95Ms": 111.40682500000185
+    }
+  },
+  "intent": {
+    "all": {
+      "correct": 16,
+      "total": 30,
+      "accuracy": 0.5333333333333333
+    },
+    "en": {
+      "correct": 12,
+      "total": 20,
+      "accuracy": 0.6
+    },
+    "tuning": {
+      "correct": 16,
+      "total": 30,
+      "accuracy": 0.5333333333333333
+    },
+    "bn": {
+      "correct": 1,
+      "total": 4,
+      "accuracy": 0.25
+    },
+    "banglish": {
+      "correct": 3,
+      "total": 6,
+      "accuracy": 0.5
+    }
+  },
+  "privacySafeCounters": {
+    "requests": 30,
+    "invalid": 0,
+    "unknown": 8,
+    "ambiguous": 0,
+    "clarification": 8,
+    "unsupportedLanguage": 0,
+    "budgetExceeded": 0,
+    "unmatchedTokenCount": 146,
+    "comparisons": 76,
+    "durationMs": 621.709431000003
+  }
+}

@@ -8,7 +8,7 @@ export type SearchMethod="exact"|"alias"|"normalized"|"transliteration"|"fuzzy";
 export interface SearchEvidence { stage:SearchMethod; dictionaryExpression:string; normalizedExpression:string; dictionaryLocale:string; characterSimilarity:number; tokenOverlap:number; phraseCompleteness:number; languageCompatibility:"compatible"|"unknown"; editDistance?:number; contextCompatibility:"not-evaluated" }
 export interface SearchCandidate { symptomId:string;canonicalName:string;matchMethod:SearchMethod;textSimilarityScore:number;evidence:SearchEvidence }
 export interface SearchMention extends SearchCandidate {start:number;end:number;originalExpression:string;ambiguity:boolean;candidates:readonly SearchCandidate[]}
-export interface SearchRejection {start:number;end:number;reason:"overlap"|"below-threshold"|"short-restriction"|"candidate-limit"|"input-limit"|"budget"|"invalid-offset"; candidateId?:string}
+export interface SearchRejection {start:number;end:number;reason:"metalinguistic"|"overlap"|"below-threshold"|"short-restriction"|"candidate-limit"|"input-limit"|"budget"|"invalid-offset"; candidateId?:string}
 export interface SearchReport {mentions:readonly SearchMention[]; rejected:readonly SearchRejection[];candidateLimitExceeded:boolean;budgetExceeded:boolean;indexVersion:string;comparisons:number}
 export const multilingualSearchConfigSchema=z.object({
  fuzzy:z.boolean().default(true),
@@ -33,6 +33,19 @@ export const multilingualSearchConfigSchema=z.object({
 export type MultilingualSearchConfig=z.output<typeof multilingualSearchConfigSchema>;
 
 const normalize=(s:string)=>s.normalize("NFC").toLowerCase().replace(/\s+/gu," ").trim();
+// Phase 8: bounded exact lexical alternatives from a separate 30-case tuning set.
+const lexicalVariants:Readonly<Record<string,string>>=Object.freeze({
+ "coughed":"cough","coughs":"cough","sneezed":"sneezing","vomited":"vomiting","vomits":"vomiting",
+ "মাথায় ব্যথা":"মাথাব্যথা","মাথায় ব্যথা":"মাথাব্যথা","কাশিটা":"কাশি","কাশিতে":"কাশি","জ্বরটা":"জ্বর",
+ "kaashii":"kashi","mathaye betha":"matha betha","jwar":"jor"
+});
+const languageDiscussion=(s:string)=>(
+ /\b(?:spell|define|translate)\b[^.!?]{0,100}\b(?:word|phrase|term|expression)\b/iu.test(s)||
+ /\b(?:word|phrase|term|expression)\b[^.!?]{0,100}\b(?:meaning|spelling|definition)\b/iu.test(s)||
+ /\b(?:article|story|poem|rhyme|magazine|title)\b[^.!?]{0,100}\b(?:named|titled|word|phrase)\b/iu.test(s)||
+ /(?:শব্দের|শব্দটি|শব্দটা)\s*(?:অর্থ|বানান|উচ্চারণ)|\bshobder\s+(?:meaning|spelling)\b/iu.test(s)
+)&&!/\b(?:i have|i feel|i am having|i am feeling|my [a-z ]{1,30} (?:hurts|aches))\b|(?:আমার|amar)\s+[^।.!?]{1,60}(?:হচ্ছে|আছে|লাগছে|hocche|ache|lage)/iu.test(s);
+
 const chars=(s:string)=>Array.from(s).length;
 const words=(s:string)=>s.split(" ");
 const compact=(s:string)=>s.replace(/ /g,"");
@@ -77,6 +90,7 @@ export class MultilingualSearchEngine {
   const report=():SearchReport=>({mentions,rejected,candidateLimitExceeded,budgetExceeded,indexVersion,comparisons});
   if(originalText.length>c.maxInputLength||tokens.length>c.maxTokens){rejected.push({start:0,end:originalText.length,reason:"input-limit"});return report();}
   if(tokens.some((t,i)=>t.start<0||t.end<=t.start||t.end>originalText.length||(i>0&&t.start<tokens[i-1].end)||originalText.slice(t.start,t.end)!==t.text)){rejected.push({start:0,end:originalText.length,reason:"invalid-offset"});return report();}
+  if(languageDiscussion(originalText)){rejected.push({start:0,end:originalText.length,reason:"metalinguistic"});return report();}
   const deadline=performance.now()+c.timeoutMs;
   if(this.index?.key!==indexVersion)this.index=buildIndex(knowledge);
   const idx=this.index;
@@ -112,6 +126,13 @@ export class MultilingualSearchEngine {
    if(expired())break;if(overlaps(s))continue;
    const hits=idx.exact.get(s.q);
    if(hits?.length)select(s,hits.map(e=>candidate(e,e.canonical?"exact":"alias",s.q)));
+  }
+  // A limited, explicit inflection must resolve to an exact indexed lexical label.
+  for(const s of spans){
+   if(expired())break;if(overlaps(s))continue;
+   const target=lexicalVariants[s.q];
+   const hits=target?idx.exact.get(normalize(target)):undefined;
+   if(hits?.length)select(s,hits.map(e=>candidate(e,"normalized",s.q)));
   }
   // Compact spelling only when the entire whitespace-stripped phrase is identical.
   for(const s of spans){

@@ -33,8 +33,8 @@ type Span = { text: string; start: number; end: number };
 const cue = (pattern: string) => new RegExp("(?<![\\p{L}\\p{M}\\p{N}])(?:" + pattern + ")(?![\\p{L}\\p{M}\\p{N}])", "giu");
 const conjunction = cue("but|however|although|yet|whereas|and|or|nor|except|then|kintu|tobe|tobu|ar|ebong|othoba|tarpor|কিন্তু|তবে|তবু|আর|এবং|অথবা|তারপর");
 const hardBoundary = /[.!?।;\n]+/gu;
-const prefixNegative = cue("do not have|does not have|did not have|don['’]t have|doesn['’]t have|didn['’]t have|no longer|no|not|never|without|neither|nor|নেই|নাই|না|nai|nei|na");
-const suffixNegative = cue("নেই|নাই|হচ্ছে না|হয়নি|হয়নি|ছিল না|নয়|নয়|না|nai|nei|hocche na|hochhe na|hoy nai|hoi nai|chilo na|chilona|hoyni|na|not present|not anymore|not now|no longer|never");
+const prefixNegative = cue("do not have|does not have|did not have|don['’]t have|doesn['’]t have|didn['’]t have|haven['’]t been|hasn['’]t been|haven['’]t had|hasn['’]t had|haven['’]t|hasn['’]t|isn['’]t|aren['’]t|wasn['’]t|weren['’]t|no longer|no|not|never|without|neither|nor|নেই|নাই|না|nai|nei|na");
+const suffixNegative = cue("নেই|নাই|হচ্ছে না|হয়নি|হয়নি|ছিল না|নয়|নয়|না|nai|nei|hocche na|hochhe na|hoy nai|hoi nai|chilo na|chilona|hoyni|na|not present|not anymore|not now|no longer|never|isn['’]t present|aren['’]t present");
 const affirmative = cue("have|has|am having|having|had|ache|ase|achhe|hocche|hochhe|hoise|hoiche|asche|হচ্ছে|আছে|হয়েছে|হয়েছে|ছিল");
 const past = cue("previously|before|yesterday|used to|had|earlier|ago|age|aage|chilo|ছিল|আগে|গতকাল|পূর্বে|ager din");
 const current = cue("now|currently|today|right now|ekhon|akhon|aj|aaj|এখন|আজ|বর্তমানে");
@@ -45,10 +45,10 @@ const unsure = cue("maybe|perhaps|not sure|unsure|possibly|might|mone hoy|mone h
 const intensityCue = cue("very severe|very mild|quite severe|slightly|a little|a bit|very|mild|moderate|severe|extreme|intense|extremely|ektu|olpo|alpo|onek|khub beshi|khub|beshi|অল্প|একটু|অনেক|খুব বেশি|খুব|বেশি|তীব্র|মৃদু");
 const SUBJECT_PATTERNS: [Subject, string][] = [
   ["multiple", "we both|both of us|we|আমরা দুজন|আমরা|amra dujon|amra|dujoneri|দুজনেরই"],
-  ["father", "my father|my dad|father['’]s|my baba|amar baba(?:r)?|amar abbu(?:r)?|babar|abbur|আমার বাবার|আমার বাবা|আমার আব্বুর|বাবার|আব্বুর"],
-  ["mother", "my mother|my mom|my mum|mother['’]s|amar ma(?:yer)?|amar ammu(?:r)?|mayer|ammur|আমার মায়ের|আমার মায়ের|আমার মা|আমার আম্মুর|মায়ের|মায়ের|আম্মুর"],
-  ["sister", "my sister|sister['’]s|amar bon(?:er)?|amar apu(?:r)?|boner|apur|আমার বোনের|আমার বোন|আমার আপুর|বোনের|আপুর"],
-  ["brother", "my brother|brother['’]s|amar bhai(?:er)?|amar vai(?:er)?|bhaier|vaier|আমার ভাইয়ের|আমার ভাইয়ের|আমার ভাই|ভাইয়ের|ভাইয়ের"],
+  ["father", "my father|my dad|father['’]s|father|dad|my baba|amar baba(?:r)?|amar abbu(?:r)?|babar|abbur|আমার বাবার|আমার বাবা|আমার আব্বুর|বাবার|আব্বুর"],
+  ["mother", "my mother|my mom|my mum|mother['’]s|mother|mom|mum|amar ma(?:yer)?|amar ammu(?:r)?|mayer|ammur|আমার মায়ের|আমার মায়ের|আমার মা|আমার আম্মুর|মায়ের|মায়ের|আম্মুর"],
+  ["sister", "my sister|sister['’]s|sister|amar bon(?:er)?|amar apu(?:r)?|boner|apur|আমার বোনের|আমার বোন|আমার আপুর|বোনের|আপুর"],
+  ["brother", "my brother|brother['’]s|brother|amar bhai(?:er)?|amar vai(?:er)?|bhaier|vaier|আমার ভাইয়ের|আমার ভাইয়ের|আমার ভাই|ভাইয়ের|ভাইয়ের"],
   ["other", "my friend|my child|my son|my daughter|my husband|my wife|another person|he|she|they|his|her|their|tar|or|amar bondhu(?:r)?|amar baccha(?:r)?|আমার বন্ধুর|আমার সন্তানের|তার|তাঁর|ওর|সে"],
   ["self", "myself|my|i|me|amar|ami|amr|আমার|আমি"],
 ];
@@ -93,7 +93,12 @@ function evidence(kind:ContextEvidence["kind"], s:Span): ContextEvidence {
 function nearestSubject(text:string,start:number,end:number):{subject:Subject;span?:Span} {
   const options=subjectCue.flatMap(([subject,re])=>spans(text,re,start,end).map(span=>({subject,span})));
   options.sort((a,b)=>b.span.end-a.span.end || (b.span.end-b.span.start)-(a.span.end-a.span.start));
-  return options[0] ?? {subject:"unknown"};
+  const first=options[0];
+  if(first?.subject==="other"&&/^(?:he|she|his|her)$/iu.test(first.span.text)){
+    const relation=options.find(o=>["mother","father","brother","sister"].includes(o.subject));
+    if(relation)return relation;
+  }
+  return first ?? {subject:"unknown"};
 }
 function parseDuration(s:Span):LinguisticDuration {
   const normalized=s.text.toLowerCase().replace(/[০-৯]/g,ch=>String("০১২৩৪৫৬৭৮৯".indexOf(ch))).trim();
@@ -140,7 +145,7 @@ export function recognizeContext<T extends MentionInput>(text:string, input: rea
     const localNeg=[...preNeg,...postNeg];
     add("negation",localNeg);add("affirmation",positive);
     if(carryNeg&&priorBreak)add("connective",[priorBreak]);
-    const hist=nearby(past),now=nearby(current),endCues=nearby(resolved),repeat=nearby(recurring),hyp=nearby(hypothetical),doubt=nearby(unsure);
+    const hist=nearby(past).filter(h=>!(h.text.toLowerCase()==="had"&&/\b(?:i['’]ve|i have|we['’]ve|we have)\s+had$/iu.test(text.slice(left,h.end)))),now=nearby(current),endCues=nearby(resolved),repeat=nearby(recurring),hyp=nearby(hypothetical),doubt=nearby(unsure);
     add("temporal",[...hist,...now,...endCues,...repeat,...hyp]);add("uncertainty",doubt);
     const carryHyp=!!previous&&listGap&&result[i-1]?.temporal==="hypothetical";
     let uncertain=doubt.length>0||hyp.length>0||carryHyp;
