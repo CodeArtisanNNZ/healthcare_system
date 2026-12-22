@@ -243,3 +243,26 @@ a[data-hc-tactile="prominent"]:not([data-hc-native-control]) {
     color: Highlight !important;
   }
 }
+
+/* Short input-driven polish for genuine, non-emergency app controls. No idle
+   motion, no changes to medical forms, native maps or emergency actions. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(a[data-hc-tactile], a.hc-action-button, .directory-actions a.button):not([data-hc-native-control], [aria-disabled="true"], [data-action="emergency"], .hc-emergency-control, [href^="tel:"], [href="/emergency"]) {
+    transition: box-shadow 150ms ease-out, filter 130ms ease,
+      background-color 150ms ease, translate 180ms ease;
+  }
+  :is(a[data-hc-tactile], a.hc-action-button, .directory-actions a.button):not([data-hc-native-control], [aria-disabled="true"], [data-action="emergency"], .hc-emergency-control, [href^="tel:"], [href="/emergency"]):hover {
+    translate: 0 -2px;
+  }
+  :is(a[data-hc-tactile], a.hc-action-button, .directory-actions a.button):not([data-hc-native-control], [aria-disabled="true"], [data-action="emergency"], .hc-emergency-control, [href^="tel:"], [href="/emergency"]):active {
+    translate: 0 1px;
+  }
+  .directory-card:has(a[href]) {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+  .directory-card:has(a[href]):hover,
+  .directory-card:focus-within {
+    border-color: #85b7a5;
+    box-shadow: 0 10px 24px #123e3518;
+  }
+}

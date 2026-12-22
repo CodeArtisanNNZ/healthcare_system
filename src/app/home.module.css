@@ -642,3 +642,209 @@
     transition: none;
   }
 }
+
+/* Layered home sections and compact, real quick actions. All care paths remain
+   ordinary links; emergency access has no animation, delay or sticky overlay. */
+.page {
+  --home-header-offset: 76px;
+  --quick-action-offset: 152px;
+}
+
+.heroPhoto {
+  box-shadow: 9px 9px 0 #d7e8dd, 0 17px 34px #123e3519;
+}
+
+.heroCopy {
+  position: relative;
+}
+
+.stickyActions {
+  position: sticky;
+  top: var(--home-header-offset);
+  z-index: 30;
+  margin-top: 18px;
+  padding: 9px 0;
+  border-block: 1px solid #d7e5df;
+  background: #fbfdfa;
+  box-shadow: 0 8px 17px #185f500b;
+}
+
+.stickyActionsInner {
+  display: flex;
+  width: min(1160px, calc(100% - 80px));
+  margin: 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.stickyLabel {
+  margin-right: auto;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stickyActions a {
+  min-height: 43px;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.services {
+  scroll-margin-top: var(--quick-action-offset);
+}
+
+.section,
+.anatomy,
+.serviceCard,
+.anatomyDetails summary,
+.recordType a {
+  scroll-margin-top: var(--quick-action-offset);
+}
+
+.servicesPhoto {
+  box-shadow: 8px 8px 0 #b1d3c0, 0 12px 24px #123e351b;
+}
+
+.records {
+  box-shadow: 0 8px 0 #d1e6da, 0 24px 36px -22px #123e3568;
+}
+
+.recordTypes {
+  position: relative;
+}
+
+.recordType {
+  box-shadow: 0 4px 0 #0f332b;
+}
+
+.serviceCard {
+  transition: background-color 180ms ease, border-color 180ms ease,
+    box-shadow 180ms ease, translate 220ms cubic-bezier(.22,.85,.3,1.04),
+    scale 180ms ease;
+}
+
+.serviceArrow,
+.accountLink span,
+.solidCta span,
+.recordsCta span {
+  transition: translate 200ms cubic-bezier(.22,.85,.3,1.04);
+}
+
+.anatomyDetails summary {
+  display: list-item;
+  padding: 10px 14px;
+  border: 1px solid #b7d4c8;
+  border-radius: 10px;
+  background: #edf6f0;
+  min-height: 44px;
+  width: fit-content;
+  max-width: 100%;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.anatomyDetails[open] summary {
+  background: #dceee4;
+  border-color: #85b7a5;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .serviceCard:hover {
+    translate: 0 -4px;
+    box-shadow: 0 12px 25px #185f502b;
+  }
+  .serviceCard:hover .serviceArrow,
+  .accountLink:hover span,
+  .solidCta:hover span,
+  .recordsCta:hover span {
+    translate: 3px 0;
+  }
+  .anatomyDetails summary:hover {
+    border-color: #85b7a5;
+    background: #deeee4;
+  }
+}
+
+/* The introduction and image form sticky layers alongside the flowing
+   service cards on sufficiently large screens. Small/short screens retain
+   ordinary flow, so every card can scroll into view without obstruction. */
+@media (min-width: 1001px) and (min-height: 760px) {
+  .servicesIntro {
+    position: sticky;
+    top: var(--quick-action-offset);
+    align-self: start;
+  }
+  .servicesPhoto {
+    position: sticky;
+    top: var(--quick-action-offset);
+    align-self: start;
+    height: 340px;
+  }
+}
+
+@keyframes hcc-home-entrance {
+  from { opacity: .72; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroCopy, .heroPhoto {
+    animation: hcc-home-entrance 420ms ease-out both;
+  }
+  .heroPhoto { animation-delay: 70ms; }
+  @supports (animation-timeline: view()) {
+    .servicesIntro, .serviceGrid, .servicesPhoto, .records, .anatomy {
+      animation: hcc-home-entrance linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+  }
+}
+
+@media (max-width: 1000px) {
+  .stickyActionsInner { width: calc(100% - 48px); }
+}
+
+@media (max-width: 760px) {
+  .page {
+    --home-header-offset: 66px;
+    --quick-action-offset: 155px;
+  }
+  .stickyActionsInner {
+    width: calc(100% - 36px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+  .stickyLabel { display: none; }
+  .stickyActions a {
+    min-width: 0;
+    padding: 8px 9px;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+  }
+  .heroPhoto, .servicesPhoto {
+    box-shadow: 5px 5px 0 #d1e6da, 0 12px 24px #123e3516;
+  }
+}
+
+@media (max-height: 440px) {
+  .stickyActions { position: relative; top: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCopy, .heroPhoto, .servicesIntro, .servicesPhoto, .serviceGrid,
+  .records, .anatomy, .serviceCard, .serviceArrow, .accountLink span,
+  .solidCta span, .recordsCta span, .anatomyDetails summary {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .stickyActions, .anatomyDetails summary {
+    border-color: ButtonText;
+    background: Canvas;
+  }
+}
