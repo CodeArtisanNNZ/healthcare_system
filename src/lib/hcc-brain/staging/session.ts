@@ -12,8 +12,9 @@ export class Sessions{
  constructor(private limit=200,private ttlMs=15*60*1000){}
  private sweep(now=Date.now()){for(const [id,v] of this.map)if(v.expires<=now)this.map.delete(id);}
  private get(owner:string,id:string){this.sweep();const s=this.map.get(id);if(!s||s.owner!==owner)throw new SessionConflict("Session unavailable");return s;}
- put(owner:string,summary:TurnSummary,id?:string){
-  this.sweep();const prev=id?this.get(owner,id):undefined;if(!prev&&this.map.size>=this.limit)throw new SessionConflict("Session capacity");
+ assertTurn(owner:string,id:string,expectedRevision:number){const s=this.get(owner,id);if(s.revision!==expectedRevision)throw new SessionConflict("Stale revision");}
+ put(owner:string,summary:TurnSummary,id?:string,expectedRevision?:number){
+  this.sweep();const prev=id?this.get(owner,id):undefined;if(prev&&prev.revision!==expectedRevision)throw new SessionConflict("Stale revision");if(!prev&&this.map.size>=this.limit)throw new SessionConflict("Session capacity");
   const s:Session={id:prev?.id??randomUUID(),owner,expires:Date.now()+this.ttlMs,revision:(prev?.revision??0)+1,summary,questionState:emptyFollowUpState()};this.map.set(s.id,s);return this.output(s);
  }
  answer(owner:string,id:string,revision:number,answer:"yes"|"no"|"unknown"|"reset",activeVersion:string|null){

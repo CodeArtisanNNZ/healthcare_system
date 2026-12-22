@@ -34,7 +34,7 @@ Offline code-only API:
 node --import tsx --test tests/hcc-brain-phase8-recovery.test.ts
 ```
 
-The test creates temporary local databases; edits vocabulary/config, publishes two technical releases, creates authenticated snapshots, rejects wrong roles/keys/kind/tampering and overwrites, restores into new directories, checks persisted vocabulary/config/revision and active digest, and rolls back to the original digest. All generated archives and database directories are temporary and removed after the drill. Actual measured test results are listed in the Phase 8 testing report; no clinical or production recovery was exercised.
+The test creates temporary local databases; edits vocabulary/config, publishes two technical releases, creates authenticated snapshots, rejects wrong roles/keys/kind/tampering and overwrites, restores into new directories, checks persisted vocabulary/config/revision and active digest, and rolls back to the original digest. All generated archives and database directories are temporary and removed after the drill. Observed 6/6 passed, 0 failures, 28.70s. Studio gzip backup 5,030,623 bytes; staging 5,135,788 bytes. Combined dump time 4,963.6ms; combined restore+reopen 8,680.4ms. These are single local synthetic drill observations, not production RPO/RTO. Real record edits, config artifact, revision, two published staging snapshots, active digest and ancestor rollback verified. No clinical or production recovery was exercised.
 
 Official PGlite API reference: https://pglite.dev/docs/api (dumpDataDir/loadDataDir, local-only compatibility).
 

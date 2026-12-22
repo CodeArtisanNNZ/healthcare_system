@@ -23,6 +23,10 @@ This is a **source-level and isolated synthetic database** review of the Phase 1
 - Added offline authenticated PGlite backup and restore for isolated Studio and staging DBs, restricted to appropriate editor/administrator or publisher scope. Restoring a fresh target preserves config artifacts, versions, stable IDs, role maps and audit history, never changes active source directory.
 - Separate RC controller/server hardening handles stale flags, timeouts and disable behavior; see the Phase 8 testing and deployment documents for measured results.
 
+## Observed regression security tests
+
+Re-ran Phase 3 native PostgreSQL/RLS governance and Studio access policy suites sequentially: **17/17 passed, 0 failures, 47.05s**. Specifically verified anon/authenticated/service_role cannot reach private schema, editor cannot self-approve/publish or set clinical review/source validation, reader cannot see drafts/raw rules, invalid declarative syntax and unsafe template blocked, FK integrity, submitted freeze and distinct actor, published immutable/rollback, clinical scope and medical-guidance publication denied; Studio local-only gate, active admin + explicit mapping and administrator not inheriting reviewer privilege. Phase 8 own recovery/compound edit suite passed **6/6, 0 failures, 28.70s**. These are isolated technical tests, not a live security test or clinical validation.
+
 ## Remaining blockers
 
 Independent production infrastructure security assessment, real Supabase schema/access-policy reconciliation, multi-process/distributed deployment tests, environment/secret review, incident response/key management, external penetration testing, medical data governance, qualified clinical reviewer authorization, clinical validation and separate production go-live approval are all unverified. Application technical tests are not evidence of clinical efficacy or safe autonomous triage.

@@ -16,5 +16,5 @@ export function authorizeStagingActor(actor:StudioActor|null,env:Record<string,s
  try{if(!actor)return null;const ids=stagingPrincipals(env);const role=actor.role==="viewer"?"reader":actor.role;if(role==="administrator")return null;return ids[role+"Id" as keyof StagingPrincipals]===actor.id?{id:actor.id,role}:null;}catch{return null;}
 }
 export function allowedOrigin(origin:string|null,host:string|null):boolean{
- try{const o=new URL(origin??"");const h=new URL("http://"+host);return o.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(o.hostname)&&["localhost","127.0.0.1","[::1]"].includes(h.hostname)&&o.port===h.port&&!o.username&&!o.password;}catch{return false;}
+ try{const o=new URL(origin??"");const h=new URL("http://"+host);return o.protocol==="http:"&&["localhost","127.0.0.1","[::1]"].includes(o.hostname)&&["localhost","127.0.0.1","[::1]"].includes(h.hostname)&&o.hostname===h.hostname&&o.port===h.port&&!o.username&&!o.password;}catch{return false;}
 }

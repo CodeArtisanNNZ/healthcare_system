@@ -14,3 +14,8 @@
 @media(max-width:700px){.top{align-items:flex-start;flex-direction:column}.layout{display:flex;flex-direction:column;gap:12px}.nav{position:relative;top:0;max-height:230px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;box-sizing:border-box}.main{width:100%}.panel{padding:13px}.hero{padding:16px}.heroIcon{width:45px;height:45px;font-size:34px;border-radius:12px}.record{padding:10px}.version{align-items:center}.formGrid{grid-template-columns:1fr}.panelHeading{align-items:flex-start}.modal{padding:15px}.metricGrid{gap:8px}.metric{padding:12px}.quick{grid-template-columns:1fr}}
 @media(max-width:380px){.nav{grid-template-columns:1fr}.metricGrid{grid-template-columns:1fr}.actions button{flex:1}.panelHeading{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.studio button{transition:none}.studio button:active:not(:disabled){transform:none}}
+/* RC: focus and compact accessible checkbox sizing inside modal and mapped import controls. */
+.field input[type="checkbox"]{width:auto;min-height:auto;vertical-align:middle;margin-inline-end:7px;accent-color:#174c47}
+.studio details>summary{cursor:pointer;min-height:32px;padding:4px 0;font-size:13px;color:#174c47;font-weight:650}
+.studio details>summary:focus-visible{outline:2px solid #26876f;outline-offset:3px}
+@media(max-width:700px){.modal .modalActions{position:sticky;bottom:0;background:#fff;padding:10px 0;z-index:1}.modal .modalActions button{flex:1}.filter>.field{flex:1;min-width:0}.filter{flex-wrap:wrap}}

@@ -20,7 +20,7 @@ test("safe-by-default staging flags, strict principals and loopback same-origin"
  assert.equal(authorizeStagingActor({id:actor.id,role:"viewer"},env)?.role,"reader");
  assert.equal(authorizeStagingActor({id:actor.id,role:"publisher"},env),null);
  assert.equal(authorizeStagingActor({id:actor.id,role:"administrator"},env),null);
- assert.equal(allowedOrigin("http://127.0.0.1:3105","localhost:3105"),true);assert.equal(allowedOrigin("https://attacker.invalid","localhost:3105"),false);assert.equal(allowedOrigin("http://localhost:3106","localhost:3105"),false);
+ assert.equal(allowedOrigin("http://127.0.0.1:3105","127.0.0.1:3105"),true);assert.equal(allowedOrigin("http://127.0.0.1:3105","localhost:3105"),false);assert.equal(allowedOrigin("https://attacker.invalid","localhost:3105"),false);assert.equal(allowedOrigin("http://localhost:3106","localhost:3105"),false);
 });
 test("actual multilingual lexical analyzer, negation/history/subject and no clinical output or raw traces",async()=>{
  const c=new StagingController(port(),flags);
@@ -54,4 +54,21 @@ test("strict input, no production activation, rate and session capacity boundari
  const cap=new Sessions(1,1000),summary={status:"unavailable" as const,language:"unknown",mentions:[],message:"test",knowledgeVersion:null,clarification:null};
  cap.put(actor.id,summary);assert.throws(()=>cap.put(editor.id,summary),SessionConflict);
  for(let i=0;i<56;i++)await c.handle(actor,"status",{synthetic:true});await assert.rejects(c.handle(actor,"status",{synthetic:true}),RateLimitError);
+});
+
+test("RC concurrent replacement requires versioned owner-scoped session revision; one winner",async()=>{
+ const c=new StagingController(port(),flags);const original=await analyze(c,"Zyx unknown fixture");
+ await assert.rejects(analyze(c,"I have a headache.",{sessionId:original.sessionId}));
+ await assert.rejects(c.handle(editor,"analyze",{text:"I have a headache.",synthetic:true,sessionId:original.sessionId,expectedRevision:original.revision}),SessionConflict);
+ const pair=await Promise.allSettled([analyze(c,"I have a headache.",{sessionId:original.sessionId,expectedRevision:original.revision}),analyze(c,"আমার মাথা ব্যথা।",{sessionId:original.sessionId,expectedRevision:original.revision})]);
+ assert.equal(pair.filter(v=>v.status==="fulfilled").length,1);assert.equal(pair.filter(v=>v.status==="rejected").length,1);
+ const winner=(pair.find(v=>v.status==="fulfilled") as PromiseFulfilledResult<any>).value;assert.equal(winner.revision,original.revision+1);
+ assert.equal(winner.recommendationsPermitted,false);
+ const switched=await analyze(c,"Amar babar matha betha.",{sessionId:winner.sessionId,expectedRevision:winner.revision});assert.ok(switched.mentions.some((m:any)=>m.subject==="father"));assert.ok(switched.mentions.every((m:any)=>m.subject!=="self"));assert.equal(switched.clinicalEvaluation,"not_performed");
+});
+
+test("RC mutation quota accounted once and cached prior version invalidated by release status",async()=>{
+ const p=port(),c=new StagingController(p,flags);await analyze(c,"I have a headache.");assert.equal(c.releaseStatus(actor,{activeVersionId:p.active!.version.id}).cache.index,"loaded");
+ p.active=snapshot();c.reserveRelease(actor);const r=c.releaseStatus(actor,{activeVersionId:p.active.version.id});assert.equal(r.cache.index,"empty");assert.equal(r.metrics.releaseRequests,1);
+ assert.ok("medianMs" in r.metrics&&"p99Ms" in r.metrics&&"timeouts" in r.metrics);
 });

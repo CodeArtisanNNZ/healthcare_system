@@ -2,7 +2,7 @@ import {NextResponse,type NextRequest} from "next/server";
 import {randomUUID} from "node:crypto";
 import {z} from "zod";
 import {stagingFlags,allowedOrigin} from "@/lib/hcc-brain/staging/policy";
-import {getStagingActor,releaseOperation,stagingServer} from "@/lib/hcc-brain/staging/server";
+import {getStagingActor,releaseOperation,stagingServer,disableStagingRuntime} from "@/lib/hcc-brain/staging/server";
 import {RateLimitError,requestSchemas} from "@/lib/hcc-brain/staging/controller";
 import {SessionConflict} from "@/lib/hcc-brain/staging/session";
 export const runtime="nodejs";
@@ -17,7 +17,7 @@ async function boundedBody(request:NextRequest){
 }
 export async function POST(request:NextRequest,context:{params:Promise<{operation:string}>}){
  const requestId=randomUUID();const fail=(error:string,status:number)=>reply({ok:false,error,requestId},status);
- if(!stagingFlags(process.env).integration)return fail("Isolated staging unavailable.",503);
+ if(!stagingFlags(process.env).integration){disableStagingRuntime();return fail("Isolated staging unavailable.",503);}
  if(!allowedOrigin(request.headers.get("origin"),request.headers.get("host")))return fail("Same-origin request required.",403);
  if(!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))return fail("JSON request required.",415);
  const auth=await getStagingActor().catch(()=>null);if(!auth)return fail("Authorized synthetic staging role required.",403);
