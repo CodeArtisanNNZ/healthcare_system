@@ -129,7 +129,10 @@ export function HealthcareAssistant({
   const conversationIdRef = useRef<string | null>(null);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    // A fresh dashboard must open at the top, not jump past its navigation.
+    if (!messages.length && !busy) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    endRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
   }, [messages, busy]);
 
   async function sendMessage(rawMessage: string) {
@@ -616,6 +619,7 @@ export function HealthcareAssistant({
 
         <div className={styles.inputRow} data-hc-input-row="true">
           <textarea
+            aria-label={bn ? "আপনার উপসর্গ বা প্রশ্ন" : "Your symptoms or question"}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             onKeyDown={handleKeyDown}
