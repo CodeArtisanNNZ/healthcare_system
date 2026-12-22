@@ -44,8 +44,8 @@ export async function POST(request:NextRequest){
   }
   return reply({ok:true,data});
  }catch(e){
-  if(e instanceof StudioConflict)return reply({ok:false,error:"Workspace changed. Refresh the latest revision before saving again."},409);
-  if(e instanceof StudioForbidden)return reply({ok:false,error:"Your Studio role is not allowed to perform this operation."},403);
+  if(e instanceof StudioConflict||(e instanceof Error&&e.name==="StudioConflict"))return reply({ok:false,error:"Workspace changed. Refresh the latest revision before saving again."},409);
+  if(e instanceof StudioForbidden||(e instanceof Error&&e.name==="StudioForbidden"))return reply({ok:false,error:"Your Studio role is not allowed to perform this operation."},403);
   if(e instanceof z.ZodError||e instanceof SyntaxError)return reply({ok:false,error:"Invalid request or record fields. Check required values and data format."},400);
   // Never return DB errors, SQL, stack traces or raw source/user input. Friendly known validation state.
   return reply({ok:false,error:"Operation could not be completed. Check draft state, required fields, duplicate IDs and source references. No partial transaction was committed."},400);
