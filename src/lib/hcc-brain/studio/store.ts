@@ -8,13 +8,14 @@ import { tables, type Table, type KnowledgeTransactions, dryRunStoredKnowledge, 
 import { developmentVocabulary } from "../knowledge/database/development-vocabulary";
 import { knowledgeContentSchema, type KnowledgeSnapshot } from "../contracts/knowledge-provider";
 import { contentHash, deepFreeze } from "../utils/immutable";
+import { makeLocalBackup } from "../recovery/backup";
 
 export const studioActorSchema=z.object({id:z.string().min(1).max(128),role:z.enum(["editor","administrator","reviewer","publisher","viewer"])}).strict();
 export type StudioActor=z.infer<typeof studioActorSchema>;
 export const studioTableSchema=z.enum(Object.keys(tables) as [Table,...Table[]]);
 export const studioMutationSchema=z.object({
- expectedRevision:z.number().int().nonnegative(),action:z.enum(["save","remove","archive-symptom","restore-symptom","fork","create-draft","submit-review","prepare-rollback","request-changes","import"]),
- versionId:z.string().uuid().optional(),table:studioTableSchema.optional(),row:z.record(z.string(),z.unknown()).optional(),id:z.string().uuid().optional(),
+ expectedRevision:z.number().int().nonnegative(),action:z.enum(["save","save-symptom-with-aliases","remove","archive-symptom","restore-symptom","fork","create-draft","submit-review","prepare-rollback","request-changes","import"]),
+ versionId:z.string().uuid().optional(),table:studioTableSchema.optional(),row:z.record(z.string(),z.unknown()).optional(),aliases:z.array(z.record(z.string(),z.unknown())).max(100).optional(),id:z.string().uuid().optional(),
  format:z.enum(["json","csv"]).optional(),input:z.string().max(2_000_000).optional(),description:z.string().trim().max(500).optional()
 }).strict();
 export type StudioMutation=z.infer<typeof studioMutationSchema>;
@@ -167,6 +168,19 @@ export class StudioStore {
     await this.ensureDraft(tx,v);
     switch(m.action){
      case "save":if(!m.table||!m.row)throw Error("Table and record required");entityId=await this.save(tx,v,m.table,m.row);break;
+     case "save-symptom-with-aliases":{
+      if(!m.row||!m.aliases||m.table&&m.table!=="symptoms")throw Error("Symptom and aliases required");
+      entityId=await this.save(tx,v,"symptoms",m.row);
+      for(const alias of m.aliases){
+       if(alias.symptom_id!==undefined&&alias.symptom_id!==entityId)throw Error("Alias belongs to another symptom");
+       if(alias.id!==undefined){
+        const existing=(await tx.query<{symptom_id:string}>("select symptom_id from brain.aliases where version_id=$1 and id=$2",[v,alias.id])).rows[0];
+        if(existing&&existing.symptom_id!==entityId)throw Error("Alias belongs to another symptom");
+       }
+       await this.save(tx,v,"aliases",{...alias,symptom_id:entityId});
+      }
+      break;
+     }
      case "remove":if(!m.table||!m.id||m.table==="symptoms")throw Error("Use archive for symptoms; child record ID required");
       if(!(await tx.query("delete from brain."+m.table+" where version_id=$1 and id=$2 returning id",[v,m.id])).rows.length)throw Error("Record unavailable");break;
      case "archive-symptom":case "restore-symptom":
@@ -183,7 +197,7 @@ export class StudioStore {
    await tx.exec("RESET ROLE");
    if(forkFrom)await tx.query("insert into brain_studio_local.forks values($1,$2)",[v,forkFrom]);
    await tx.query("update brain_studio_local.workspace set revision=revision+1 where id=1");
-   await tx.query("insert into brain_studio_local.events(revision,actor,action,version_id,entity,entity_id,detail) values($1,$2,$3,$4,$5,$6,$7)",[revision+1,a.id,m.action,v,m.table??null,entityId,m.action==="request-changes"?"Editorial change request":null]);
+   await tx.query("insert into brain_studio_local.events(revision,actor,action,version_id,entity,entity_id,detail) values($1,$2,$3,$4,$5,$6,$7)",[revision+1,a.id,m.action,v,m.action==="save-symptom-with-aliases"?"symptoms":m.table??null,entityId,m.action==="request-changes"?"Editorial change request":null]);
    return this.state(tx,v);
   }));
  }
@@ -241,6 +255,11 @@ export class StudioStore {
    await tx.query("update brain_studio_local.workspace set revision=revision+1 where id=1");
    await tx.query("insert into brain_studio_local.events(revision,actor,action,entity) values($1,$2,'write-artifact',$3)",[revision+1,a.id,args.key]);return revision+1;
   }));
+ }
+ /** Offline operator backup only; never exposed as a Studio HTTP action. */
+ async backupLocal(actor:StudioActor,key:Uint8Array){
+  if(!editor(actorCheck(actor)))throw new StudioForbidden();
+  return this.lock(()=>makeLocalBackup(this.db,"studio",key));
  }
  async close(){return this.lock(()=>this.db.close());}
 }

@@ -9,6 +9,7 @@ import {developmentVocabulary} from "../knowledge/database/development-vocabular
 import {DatabaseKnowledgeProvider,computeDraftProjectionHash} from "../knowledge/database-provider";
 import type {KnowledgeSnapshot} from "../contracts/knowledge-provider";
 import type {StudioRecords} from "../studio/store";
+import {makeLocalBackup} from "../recovery/backup";
 
 export const stagingPrincipalsSchema=z.object({editorId:z.string().min(1).max(128),reviewerId:z.string().min(1).max(128),publisherId:z.string().min(1).max(128),readerId:z.string().min(1).max(128)}).strict().refine(p=>new Set(Object.values(p)).size===4,"Distinct staging identities required");
 export type StagingPrincipals=z.infer<typeof stagingPrincipalsSchema>;
@@ -185,6 +186,10 @@ export class StagingReleaseStore{
  }
  async pinVersion(actor:StagingActor,versionId:string,signal=new AbortController().signal):Promise<KnowledgeSnapshot>{
   this.actor(actor);uuid.parse(versionId);return this.serial(async()=>{await this.assume("reader");try{return await this.readerProvider().readSnapshot(versionId,signal);}finally{await this.reset();}});
+ }
+ /** Offline publisher backup only; native published snapshots and audit remain intact. */
+ async backupLocal(actor:StagingActor,key:Uint8Array){
+  this.actor(actor,"publisher");return this.serial(async()=>{await this.reset();return makeLocalBackup(this.db,"staging",key);});
  }
  async close(){return this.serial(()=>this.db.close());}
 }
