@@ -48,6 +48,7 @@ export default async function Admin() {
           <Link className={styles.directoryCard} href="/admin/chats"><div><strong>Patient chats</strong><small>Review assistant conversations</small></div><span>↗</span></Link>
           <Link className={styles.directoryCard} href="/admin/specialties"><div><strong>Specialties</strong><small>Manage clinical categories</small></div><span>↗</span></Link>
           <Link className={styles.directoryCard} href="/admin/symptom_rules"><div><strong>Symptom rules</strong><small>Manage routing rules</small></div><span>↗</span></Link>
+          <Link className={styles.directoryCard} href="/admin/brain-studio"><div><strong>Brain Studio</strong><small>Development knowledge editor and lexical testing</small></div><span>↗</span></Link>
         </div>
       </section>
     </div>
