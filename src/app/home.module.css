@@ -643,11 +643,10 @@
   }
 }
 
-/* Layered home sections and compact, real quick actions. All care paths remain
-   ordinary links; emergency access has no animation, delay or sticky overlay. */
+/* Layered home sections. All care paths remain ordinary links; emergency
+   access has no animation, delay or sticky overlay. */
 .page {
-  --home-header-offset: 76px;
-  --quick-action-offset: 152px;
+  --home-content-offset: 92px;
 }
 
 .heroPhoto {
@@ -658,40 +657,8 @@
   position: relative;
 }
 
-.stickyActions {
-  position: sticky;
-  top: var(--home-header-offset);
-  z-index: 30;
-  margin-top: 18px;
-  padding: 9px 0;
-  border-block: 1px solid #d7e5df;
-  background: #fbfdfa;
-  box-shadow: 0 8px 17px #185f500b;
-}
-
-.stickyActionsInner {
-  display: flex;
-  width: min(var(--hc-section-width), calc(100% - 48px));
-  margin: 0 auto;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 10px;
-}
-
-.stickyLabel {
-  margin-right: auto;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.stickyActions a {
-  min-height: 43px;
-  text-align: center;
-  line-height: 1.25;
-}
-
 .services {
-  scroll-margin-top: var(--quick-action-offset);
+  scroll-margin-top: var(--home-content-offset);
 }
 
 .section,
@@ -699,7 +666,7 @@
 .serviceCard,
 .anatomyDetails summary,
 .recordType a {
-  scroll-margin-top: var(--quick-action-offset);
+  scroll-margin-top: var(--home-content-offset);
 }
 
 .servicesPhoto {
@@ -771,12 +738,12 @@
 @media (min-width: 1001px) and (min-height: 760px) {
   .servicesIntro {
     position: sticky;
-    top: var(--quick-action-offset);
+    top: var(--home-content-offset);
     align-self: start;
   }
   .servicesPhoto {
     position: sticky;
-    top: var(--quick-action-offset);
+    top: var(--home-content-offset);
     align-self: start;
     height: 340px;
   }
@@ -801,35 +768,13 @@
   }
 }
 
-@media (max-width: 1000px) {
-  .stickyActionsInner { width: calc(100% - 48px); }
-}
-
 @media (max-width: 760px) {
   .page {
-    --home-header-offset: 72px;
-    --quick-action-offset: 155px;
-  }
-  .stickyActionsInner {
-    width: calc(100% - 36px);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 8px;
-  }
-  .stickyLabel { display: none; }
-  .stickyActions a {
-    min-width: 0;
-    padding: 8px 9px;
-    font-size: .85rem;
-    overflow-wrap: anywhere;
+    --home-content-offset: 82px;
   }
   .heroPhoto, .servicesPhoto {
     box-shadow: 5px 5px 0 #d1e6da, 0 12px 24px #123e3516;
   }
-}
-
-@media (max-height: 440px) {
-  .stickyActions { position: relative; top: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -843,7 +788,7 @@
 }
 
 @media (forced-colors: active) {
-  .stickyActions, .anatomyDetails summary {
+  .anatomyDetails summary {
     border-color: ButtonText;
     background: Canvas;
   }
@@ -859,7 +804,6 @@
 }
 .serviceMark, .stepNumber { box-shadow: var(--hc-matte-control); }
 .serviceMark { border-radius: var(--hc-radius-control); }
-.stickyActions { box-shadow: 0 5px 12px rgb(18 59 58 / .12); }
 .records { border-radius: 22px; box-shadow: var(--hc-matte-card); }
 .recordType { border-radius: 14px; box-shadow: var(--hc-matte-dark); }
 .anatomyDetails summary { border-radius: var(--hc-radius-button); box-shadow: var(--hc-matte-control); }
