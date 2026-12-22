@@ -738,3 +738,7 @@
   .composer { box-shadow: var(--hc-matte-card) !important; }
   .locationField select, .inputRow textarea { box-shadow: var(--hc-matte-inset) !important; }
 }
+
+/* Scoped admin-only synthetic mode; patient Assistant markup/layout remains unchanged. */
+.pilotBanner{width:min(820px,calc(100% - 28px));margin:12px auto 0;padding:12px 15px;border:1px solid #c9e2d7;border-radius:14px;background:#edf7f2;display:grid;gap:7px;color:#294e43;font-size:12px;line-height:1.5;box-sizing:border-box}
+.pilotBanner label{display:flex;gap:8px;align-items:center;font-weight:650}.pilotBanner input{accent-color:#174c47}.pilotBanner button{justify-self:start;border:1px solid #c4ded1;background:white;color:#174c47;border-radius:9px;padding:8px 11px;min-height:40px;font-weight:650;cursor:pointer}.pilotBanner button:disabled{opacity:.5}.pilotBanner button:focus-visible,.pilotBanner input:focus-visible{outline:2px solid #0b817a;outline-offset:2px}.pilotEvidence{display:grid;gap:8px;color:#365c55;margin:12px 0}.pilotEvidence small,.pilotEvidence summary{font-size:12px}.pilotEvidence details p{font-size:11px;overflow-wrap:anywhere}.shell[data-assistant-pilot="true"] .heading{padding-top:28px}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import {isolatedPilotDeployment} from "@/lib/hcc-brain/pilot/runtime-policy";
 import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { configured } from "@/lib/supabase/server";
@@ -27,6 +28,7 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
+  if(isolatedPilotDeployment(process.env))return <html lang="en"><body><header className={styles.header}><a className={styles.brand} href="/brain-pilot"><img src="/images/logo.png" width={54} height={54} alt=""/><span>Healthcare <strong>Central</strong></span></a><span>Owner-only synthetic HCC Brain pilot</span></header><main id="main">{children}</main></body></html>;
   const [user, language] = await Promise.all([currentUser(), getLanguage()]);
   const bn = language === "bn";
 

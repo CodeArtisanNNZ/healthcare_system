@@ -11,6 +11,7 @@ import {
 import { healthcareLocations } from "@/lib/locations";
 import { ActionGlyph } from "@/components/action-glyph";
 import styles from "./healthcare-assistant.module.css";
+import {requestAssistantPilot,pilotReply,type AssistantPilotMode,type AssistantPilotResult} from "./healthcare-assistant-pilot";
 
 const categories = [
   ["doctor", "Doctor help"],
@@ -97,6 +98,7 @@ type ChatMessage = {
   role: "user" | "assistant";
   content: string;
   response?: AssistantResponse;
+  pilotResponse?: AssistantPilotResult;
 };
 
 function callHref(phone: string) {
@@ -115,8 +117,10 @@ function messageId(prefix: string) {
 
 export function HealthcareAssistant({
   language = "en",
+  pilot,
 }: {
   language?: "en" | "bn";
+  pilot?: {mode:AssistantPilotMode};
 }) {
   const bn = language === "bn";
   const [category, setCategory] = useState<Category>("doctor");
@@ -127,6 +131,7 @@ export function HealthcareAssistant({
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const endRef = useRef<HTMLDivElement | null>(null);
   const conversationIdRef = useRef<string | null>(null);
+  const [pilotConsent,setPilotConsent]=useState(false);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -146,6 +151,7 @@ export function HealthcareAssistant({
       return;
     }
 
+    if(pilot&&!pilotConsent){setError(bn?"শুধু বানানো পরীক্ষামূলক বাক্য ব্যবহার করার সম্মতি দিন।":"Confirm that your input is invented synthetic test text.");return;}
     const userMessage: ChatMessage = {
       id: messageId("user"),
       role: "user",
@@ -162,6 +168,11 @@ export function HealthcareAssistant({
     setError("");
 
     try {
+      if(pilot){
+        const result=await requestAssistantPilot(pilot.mode,message,pilotConsent);
+        setMessages(current=>[...current,{id:messageId("assistant"),role:"assistant",content:pilotReply(result,language),pilotResponse:result}]);
+        return;
+      }
       if (!conversationIdRef.current) {
         conversationIdRef.current = globalThis.crypto.randomUUID();
       }
@@ -238,18 +249,20 @@ export function HealthcareAssistant({
       data-hc-assistant="true"
       data-empty={messages.length === 0 ? "true" : "false"}
       aria-labelledby="assistant-title"
+      data-assistant-pilot={pilot?"true":undefined}
     >
+      {pilot&&<aside className={styles.pilotBanner}><strong>{bn?"অ্যাডমিন পরীক্ষামূলক মোড":"Admin-only Assistant pilot"}</strong><span>{bn?"বাস্তব রোগীর তথ্য নয়। শুধু বানানো ভাষা পরীক্ষা; চিকিৎসা বা সেবা চালু নেই।":"Synthetic text recognition only. No patient records, clinical evaluation, real directory results or service actions."}</span><label><input type="checkbox" checked={pilotConsent} onChange={event=>setPilotConsent(event.target.checked)}/>{bn?"আমি নিশ্চিত করছি, এটি বানানো পরীক্ষামূলক লেখা।":"I confirm this is invented synthetic test input."}</label><button type="button" disabled={busy} onClick={()=>{setMessages([]);setError("");setQuery("");}}>{bn?"নতুন পরীক্ষা":"Reset synthetic conversation"}</button></aside>}
       <div className={styles.heading} data-hc-assistant-heading="true">
         <span className={styles.label}>
-          {bn ? "উপসর্গ নির্দেশনা" : "Symptom guidance"}
+          {pilot?(bn?"পরীক্ষামূলক Assistant":"Synthetic Assistant pilot"):(bn ? "উপসর্গ নির্দেশনা" : "Symptom guidance")}
         </span>
         <h2 id="assistant-title">
-          {bn ? "আপনার কী সমস্যা হচ্ছে?" : "What are you feeling?"}
+          {pilot?(bn?"কোন বানানো বাক্যটি পরীক্ষা করবেন?":"Which invented expression would you like to test?"):(bn ? "আপনার কী সমস্যা হচ্ছে?" : "What are you feeling?")}
         </h2>
         <p className={styles.headingCopy}>
-          {bn
+          {pilot?(bn?"বাংলা, English বা Banglish-এর বানানো শব্দ পরীক্ষা করুন। ক্লিনিক্যাল মূল্যায়ন করা হয় না।":"Test invented English, Bangla or Banglish expressions. Clinical evaluation is not performed."):(bn
             ? "বাংলা, English বা Banglish-এ লিখুন। আমরা জরুরি লক্ষণ আগে যাচাই করি এবং পরের সঠিক পদক্ষেপ বুঝতে সাহায্য করি—এটি রোগ নির্ণয় নয়।"
-            : "Write in English, Bangla or Banglish. We check urgent warning signs first and help you choose the next step — this is not a diagnosis."}
+            : "Write in English, Bangla or Banglish. We check urgent warning signs first and help you choose the next step — this is not a diagnosis.")}
         </p>
       </div>
 
@@ -272,6 +285,7 @@ export function HealthcareAssistant({
             <div className={styles.assistantRow} key={message.id}>
               <div className={styles.assistantBubble}>
                 <p className={styles.replyText}>{message.content}</p>
+                {pilot&&message.pilotResponse&&<div className={styles.pilotEvidence}><p><strong>{bn?"শব্দ শনাক্তকরণ":"Lexical recognition"}</strong> · {message.pilotResponse.status} · {message.pilotResponse.language}</p>{message.pilotResponse.mentions.length>0&&<div className={styles.results}>{message.pilotResponse.mentions.map((mention,index)=><article className={styles.resultCard} key={mention.id+index}><div className={styles.resultMain}><h4>{mention.name}</h4><p className={styles.subtitle}>{mention.assertion} · {mention.temporal} · {mention.subject}{mention.uncertain?" · uncertain":""}</p></div></article>)}</div>}<small>{bn?"ক্লিনিক্যাল মূল্যায়ন করা হয়নি।":"Clinical evaluation: not performed. Recommendations not permitted."}</small><details><summary>{bn?"অনুরোধের তথ্য":"Request information"}</summary><p>Request {message.pilotResponse.requestId} · Knowledge {message.pilotResponse.knowledgeVersion??"unavailable"}</p></details></div>}
 
                 {response?.followUp?.answerType === "choice" &&
                 response.followUp.options.length > 0 ? (
@@ -557,7 +571,7 @@ export function HealthcareAssistant({
       )}
 
       <form className={styles.composer} data-hc-composer="true" onSubmit={submit}>
-        <div className={styles.modeRow}>
+        {!pilot&&<div className={styles.modeRow}>
           <div
             className={`${styles.categoryRow} hc-segmented`}
             data-hc-categories="true"
@@ -612,7 +626,7 @@ export function HealthcareAssistant({
               ))}
             </select>
           </label>
-        </div>
+        </div>}
 
         <div className={styles.inputRow} data-hc-input-row="true">
           <textarea
@@ -622,6 +636,7 @@ export function HealthcareAssistant({
             maxLength={500}
             rows={2}
             placeholder={
+              pilot?(bn?"বানানো পরীক্ষামূলক বাক্য লিখুন...":"Enter an invented synthetic expression..."):
               bn
                 ? "আপনার কী সমস্যা হচ্ছে নিজের ভাষায় লিখুন..."
                 : "Tell me what you are feeling in your own words..."
@@ -632,7 +647,7 @@ export function HealthcareAssistant({
             className={[styles.sendButton, "hc-action-button"].join(" ")}
             data-action="assistant"
             type="submit"
-            disabled={busy || !query.trim()}
+            disabled={busy || !query.trim() || Boolean(pilot&&!pilotConsent)}
             aria-label={bn ? "বার্তা পাঠান" : "Send message"}
           >
             <span>{bn ? "পাঠান" : "Send"}</span>
@@ -648,9 +663,9 @@ export function HealthcareAssistant({
       </form>
 
       <p className={styles.disclaimer}>
-        {bn
+        {pilot?(bn?"শুধু অ্যাডমিনের বিচ্ছিন্ন পরীক্ষামূলক মোড। বাস্তব চিকিৎসা, বুকিং বা রোগীর রেকর্ড নেই।":"Isolated administrator pilot only. No patient records, real clinical evaluation, directory actions, bookings or treatment."):(bn
           ? "Healthcare Central উপসর্গ থেকে উপযুক্ত সেবার ধরন খুঁজতে সাহায্য করে। এটি রোগ নির্ণয় করে না এবং চিকিৎসকের বিকল্প নয়। জরুরি লক্ষণ হলে সরাসরি জরুরি চিকিৎসা নিন। AI language understanding চালু থাকলে আপনার লেখা বোঝার জন্য বার্তার একটি সীমিত অংশ configured AI provider-এর মাধ্যমে server-side process হতে পারে। আপনার chat account-এর সাথে সংরক্ষিত হয় এবং support-এর প্রয়োজনে Healthcare Central administrator দেখতে পারেন।"
-          : "Healthcare Central helps route symptoms to an appropriate type of care. It does not diagnose conditions or replace a clinician. Seek emergency care for urgent symptoms. When AI language understanding is enabled, a limited portion of your message may be processed server-side by the configured AI provider to understand your wording. Your chat is saved to your account and may be reviewed by Healthcare Central administrators for support."}
+          : "Healthcare Central helps route symptoms to an appropriate type of care. It does not diagnose conditions or replace a clinician. Seek emergency care for urgent symptoms. When AI language understanding is enabled, a limited portion of your message may be processed server-side by the configured AI provider to understand your wording. Your chat is saved to your account and may be reviewed by Healthcare Central administrators for support.")}
       </p>
     </section>
   );
