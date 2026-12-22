@@ -12,7 +12,7 @@ export function pilotRuntimeConfig(env:Env):PilotRuntimeConfig|null{
  if(!isolatedPilotDeployment(env))return null;
  if(env.NEXT_PUBLIC_SUPABASE_URL||env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY||env.SUPABASE_SERVICE_ROLE_KEY||Object.keys(env).some(k=>k.startsWith("APPLINK_")&&!!env[k]))return null;
  try{
-  const u=new URL(env.HCC_BRAIN_PILOT_ORIGIN??"");
+  const u=new URL(env.HCC_BRAIN_PILOT_ORIGIN??(env.NODE_ENV!=="development"&&env.VERCEL_URL?`https://${env.VERCEL_URL}`:""));
   if(u.pathname!=="/"||u.search||u.hash||u.username||u.password)return null;
   if(env.NODE_ENV==="development"?!((u.protocol==="http:")&&["localhost","127.0.0.1"].includes(u.hostname)):(u.protocol!=="https:"||!u.hostname.endsWith(".vercel.app")))return null;
   const ownerEmail=env.HCC_BRAIN_PILOT_OWNER_EMAIL?.trim().toLowerCase()??"",cookieSecret=env.NEON_AUTH_COOKIE_SECRET??"";

@@ -18,8 +18,8 @@ try{
  await page.goto(base+"/admin/brain-studio/assistant-pilot",{waitUntil:"domcontentloaded"});
  await page.getByRole("heading",{name:"Which invented expression would you like to test?"}).waitFor();
  const textarea=page.getByPlaceholder("Enter an invented synthetic expression...");
- await textarea.fill("I have a headache.");assert.equal(await page.getByRole("button",{name:"Send message"}).isEnabled(),false);
- await page.getByRole("checkbox",{name:"I confirm this is invented synthetic test input."}).check();await page.getByRole("button",{name:"Send message"}).click();
+ await page.waitForTimeout(2500);await textarea.fill("I have a headache.");assert.equal(await page.getByRole("button",{name:"Send message"}).isEnabled(),false);
+ await page.getByRole("checkbox",{name:"I confirm this is invented synthetic test input."}).check();await textarea.fill("I have a headache. ");await page.getByRole("button",{name:"Send message"}).click();
  await page.getByText("Lexical recognition",{exact:true}).first().waitFor();await page.getByRole("heading",{name:"headache",exact:true}).first().waitFor();
  await textarea.fill("আমার মাথা ব্যথা।");await page.getByRole("button",{name:"Send message"}).click();await page.getByText("Lexical recognition",{exact:true}).nth(1).waitFor();
  await textarea.fill("Amar jor nai.");await page.getByRole("button",{name:"Send message"}).click();await page.getByText("Lexical recognition",{exact:true}).nth(2).waitFor();

@@ -32,9 +32,9 @@ function queryAdapter(client:Pick<PoolClient,"query">):PilotSql{
 }
 /** Real pg interactive transactions use one checked-out connection, never HTTP
  * statements or independently autocommitted queries. Runtime is private, narrow-role. */
-export function createPilotTransactions(connectionString:string):{db:PilotTransactions;close:()=>Promise<void>}{
- // Revalidate by using the same dedicated guard, even direct test callers.
- const url=dedicatedPilotConnection({HCC_BRAIN_HOSTED_PILOT:"1",HCC_BRAIN_PILOT_DATABASE_URL:connectionString});
+export function createPilotTransactions(env:Record<string,string|undefined>=process.env):{db:PilotTransactions;close:()=>Promise<void>}{
+ // Revalidate the explicit hosted flag and dedicated connection for every creation.
+ const url=dedicatedPilotConnection(env);
  const pool=new Pool({
   connectionString:url,ssl:{rejectUnauthorized:true},enableChannelBinding:true,max:2,min:0,
   idleTimeoutMillis:10000,connectionTimeoutMillis:8000,statement_timeout:10000,
@@ -64,11 +64,10 @@ const globalPool=globalThis as typeof globalThis&{__hccBrainPilotPool?:PoolEntry
 /** Called only after verified server owner authentication. No setup, migration or
  * seeding performed here; the runtime role cannot alter schema. */
 export function getPilotStore(ownerId:string):PilotStore{
- const original=process.env.HCC_BRAIN_PILOT_DATABASE_URL;
  const validated=dedicatedPilotConnection(process.env);
  const digest=createHash("sha256").update(validated).digest("hex");
  if(globalPool.__hccBrainPilotPool&&globalPool.__hccBrainPilotPool.digest!==digest)throw Error("Hosted pilot config changed; restart required");
- if(!globalPool.__hccBrainPilotPool)globalPool.__hccBrainPilotPool={digest,db:createPilotTransactions(original!).db};
+ if(!globalPool.__hccBrainPilotPool)globalPool.__hccBrainPilotPool={digest,db:createPilotTransactions(process.env).db};
  return new PilotStore(globalPool.__hccBrainPilotPool.db,{ownerId});
 }
 
