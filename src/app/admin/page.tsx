@@ -48,6 +48,7 @@ export default async function Admin() {
           <Link className={styles.directoryCard} href="/admin/chats"><div><strong>Patient chats</strong><small>Review assistant conversations</small></div><span>↗</span></Link>
           <Link className={styles.directoryCard} href="/admin/specialties"><div><strong>Specialties</strong><small>Manage clinical categories</small></div><span>↗</span></Link>
           <Link className={styles.directoryCard} href="/admin/symptom_rules"><div><strong>Symptom rules</strong><small>Manage routing rules</small></div><span>↗</span></Link>
+          <a className={styles.directoryCard} href="https://hcc-brain-pilot-i9pqpk1v1-healthcarecentral.vercel.app/brain-pilot" target="_blank" rel="noopener noreferrer"><div><strong>Brain Studio / Test Assistant</strong><small>Admin-only pilot; test data only; clinical evaluation disabled. Separate pilot sign-in required.</small></div><span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </div>
