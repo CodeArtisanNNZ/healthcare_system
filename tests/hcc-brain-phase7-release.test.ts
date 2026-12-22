@@ -7,7 +7,7 @@ import {StagingReleaseStore,StagingForbidden,bundleFromStudioRecords,type Stagin
 import {developmentVocabulary} from "../src/lib/hcc-brain/knowledge/database/development-vocabulary";
 import {StudioStore} from "../src/lib/hcc-brain/studio/store";
 const principals={editorId:"test-editor",reviewerId:"test-reviewer",publisherId:"test-publisher",readerId:"test-reader"};
-const editor:StagingActor={id:principals.editorId,role:"editor"},reviewer:StagingActor={id:principals.reviewerId,role:"reviewer"},publisher:StagingActor={id:principals.publisherId,role:"publisher"},reader:StagingActor={id:principals.readerId,role:"reader"};
+const editor={id:principals.editorId,role:"editor" as const},reviewer:StagingActor={id:principals.reviewerId,role:"reviewer"},publisher:StagingActor={id:principals.publisherId,role:"publisher"},reader:StagingActor={id:principals.readerId,role:"reader"};
 test("isolated staging vocabulary publication, role separation, immutable snapshot and rollback",async t=>{
  const path=await mkdtemp(join(tmpdir(),"hcc-brain-stage7-"));let store=await StagingReleaseStore.open(path,principals);
  try{

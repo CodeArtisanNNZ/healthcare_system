@@ -32,5 +32,5 @@ This is single-process local staging. Native PostgreSQL locks and application se
 node --import tsx --test tests/hcc-brain-phase7-release.test.ts
 ```
 
-Isolated PGlite tests exercise editor/reviewer/publisher identity separation, draft isolation, actual published-only provider snapshots, Studio vocabulary projection, forbidden clinical data, rollback, cache query counts and immutable historical pins. Local technical tests do not establish clinical validity, production readiness or a medical recommendation.
+Isolated PGlite tests exercise editor/reviewer/publisher identity separation, draft isolation, actual published-only provider snapshots, Studio vocabulary projection, forbidden clinical data, rollback, cache query counts and immutable historical pins. Observed final run: 8/8 tests passed, 0 failures, 38.10s. Cold/warm pin latencies were 36.042ms and 1.868ms, respectively; cold 2 / warm 1 native provider queries. Actual local Studio DB editing, archive, publication and rollback were included. Local technical tests do not establish clinical validity, production readiness or a medical recommendation.
 

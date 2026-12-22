@@ -1,12 +1,12 @@
 /** Ephemeral synthetic conversation state; no original user text. */
 import {randomUUID} from "node:crypto";
 import {applyAnswer,emptyFollowUpState,resetFollowUp,selectFollowUp,type FollowUpState,type SyntheticQuestion} from "../clinical/follow-up";
-export type StagingMention={id:string;name:string;assertion:string;temporal:string;subject:string;uncertain:boolean;alternatives:string[]};
+export type StagingMention={id:string;name:string;assertion:string;temporal:string;subject:string;uncertain:boolean;alternatives:string[];duration?:{kind:string;value?:number;unit?:string};currentAssertion?:string};
 export type Clarification={id:"confirm-meaning";prompt:string;choices:["yes","no","unknown"]};
 export type TurnSummary={status:"recognized"|"clarification"|"unavailable"|"unsupported"|"directory";language:string;mentions:StagingMention[];message:string;knowledgeVersion:string|null;clarification:Clarification|null};
 type Session={id:string;owner:string;expires:number;revision:number;summary:TurnSummary;questionState:FollowUpState;feedback?:boolean};
 const questions:SyntheticQuestion[]=[{id:"fixture-confirm-meaning",field:"fixture-flag",priority:100,required:true,choices:["fixture-yes","fixture-no","unknown"],dependencies:[],sourceId:"fixture-staging-synthetic",language:"en"}];
-export class SessionConflict extends Error{}
+export class SessionConflict extends Error{constructor(message:string){super(message);this.name="SessionConflict";}}
 export class Sessions{
  private map=new Map<string,Session>();
  constructor(private limit=200,private ttlMs=15*60*1000){}

@@ -6,7 +6,7 @@ import type {KnowledgeSnapshot} from "../contracts/knowledge-provider";
 import {validateClinicalContext} from "../clinical/context-validation";
 import {searchStagingServices} from "./service-adapters";
 import type {StagingActor,StagingFlags} from "./policy";
-import {Sessions,clarification,type TurnSummary} from "./session";
+import {Sessions,SessionConflict,clarification,type TurnSummary} from "./session";
 export type ReleasePort={pinActive(actor:StagingActor,signal?:AbortSignal):Promise<KnowledgeSnapshot|null>;list(actor:StagingActor):Promise<{activeVersionId:string|null}>};
 const input=z.object({text:z.string().trim().min(1).max(500),synthetic:z.literal(true),sessionId:z.string().uuid().optional(),simulation:z.enum(["none","provider-failure","timeout"]).default("none")}).strict();
 export const requestSchemas={
@@ -14,7 +14,7 @@ export const requestSchemas={
  search:z.object({text:z.string().trim().min(1).max(500),synthetic:z.literal(true)}).strict(),
  status:z.object({synthetic:z.literal(true)}).strict(),feedback:z.object({sessionId:z.string().uuid(),helpful:z.boolean(),synthetic:z.literal(true)}).strict()
 };
-export class RateLimitError extends Error{}
+export class RateLimitError extends Error{constructor(){super("Staging request limit");this.name="RateLimitError";}}
 export class StagingController{
  private sessions=new Sessions();private limits=new Map<string,{count:number;until:number}>();private cached:{key:string;analyzer:MultilingualDevelopmentAnalyzer}|null=null;
  private stats={requests:0,errors:0,unavailable:0,clarifications:0,feedbackPositive:0,feedbackNegative:0,cacheHits:0,cacheMisses:0,totalMs:0,maxMs:0,metadataOnly:true as const};private samples:number[]=[];
@@ -29,17 +29,17 @@ export class StagingController{
    if(operation==="status"){requestSchemas.status.parse(body);const release=await this.bounded(()=>this.release.list(actor));const ordered=[...this.samples].sort((a,b)=>a-b);return {...seal,activeVersionId:release.activeVersionId,release,actorRole:actor.role,flags:this.flags,clinicalActivation:"disabled",metrics:{...this.stats,averageMs:this.samples.length?this.samples.reduce((a,b)=>a+b,0)/this.samples.length:0,p95Ms:ordered.length?ordered[Math.ceil(.95*ordered.length)-1]:0,sampleCount:ordered.length},cache:{index:this.cached?"loaded":"empty"}};}
    if(operation==="feedback"){const p=requestSchemas.feedback.parse(body);this.sessions.feedback(actor.id,p.sessionId,p.helpful);if(p.helpful)this.stats.feedbackPositive++;else this.stats.feedbackNegative++;return {...seal,accepted:true};}
    if(operation==="search"){const p=requestSchemas.search.parse(body);return {...seal,directory:await this.bounded(signal=>searchStagingServices(p.text,signal))};}
-   if(operation==="follow-up"){const p=requestSchemas["follow-up"].parse(body),active=await this.snapshot(actor,"none");return {...seal,...this.sessions.answer(actor.id,p.sessionId,p.expectedRevision,p.answer,active?.version.id??null),directory:null};}
+   if(operation==="follow-up"){const p=requestSchemas["follow-up"].parse(body);let active;try{active=await this.snapshot(actor,"none");}catch{throw new SessionConflict("Knowledge unavailable");}return {...seal,...this.sessions.answer(actor.id,p.sessionId,p.expectedRevision,p.answer,active?.version.id??null),directory:null};}
    const p=requestSchemas.analyze.parse(body);let directory:Awaited<ReturnType<typeof searchStagingServices>>|null=null;try{directory=await this.bounded(signal=>searchStagingServices(p.text,signal));}catch{}
    let summary:TurnSummary={status:"unavailable",language:"unknown",mentions:[],clarification:null,knowledgeVersion:null,message:"Synthetic language knowledge unavailable. Explicit directory information remains separate."};
    try{
     if(!this.flags.knowledge||!this.flags.multilingual)throw Error("flags disabled");const snapshot=await this.snapshot(actor,p.simulation);if(!snapshot||snapshot.version.status!=="published"||snapshot.rules.length||snapshot.specialtyMappings.length)throw Error("knowledge unavailable");
     const key=snapshot.version.id+":"+snapshot.version.contentHash+":"+this.flags.fuzzy;if(!this.cached||this.cached.key!==key){this.cached={key,analyzer:new MultilingualDevelopmentAnalyzer(snapshot,{fuzzy:this.flags.fuzzy,timeoutMs:Math.min(250,this.timeoutMs)},"isolated-synthetic-development")};this.stats.cacheMisses++;}else this.stats.cacheHits++;
     const a=this.cached.analyzer.analyze({message:p.text,requestId},"isolated-synthetic-development");const context=validateClinicalContext(a);const uncertain=a.clarificationRequired||context.unresolved||context.unsupported||context.conflict;
-    summary={status:uncertain?"clarification":"recognized",language:a.language,knowledgeVersion:a.knowledgeVersion,mentions:a.mentions.map(m=>({id:m.symptomId,name:m.canonicalName,assertion:m.assertion,temporal:m.temporal,subject:m.subject,uncertain:m.uncertain||m.ambiguity,alternatives:m.ambiguity?m.candidates.map(c=>c.canonicalName):[]})),clarification:uncertain?clarification(a.language):null,message:uncertain?"Synthetic wording is uncertain. Clarify or try an invented example. No medical interpretation.":"Synthetic vocabulary recognized. This is text matching, not a medical evaluation."};
+    summary={status:uncertain?"clarification":"recognized",language:a.language,knowledgeVersion:a.knowledgeVersion,mentions:a.mentions.map(m=>({id:m.symptomId,name:m.canonicalName,assertion:m.assertion,temporal:m.temporal,subject:m.subject,uncertain:m.uncertain||m.ambiguity,alternatives:m.ambiguity?m.candidates.map(c=>c.canonicalName):[],...(m.duration?{duration:{kind:m.duration.kind,value:m.duration.value,unit:m.duration.unit}}:{}),...(m.currentAssertion?{currentAssertion:m.currentAssertion}:{})})),clarification:uncertain?clarification(a.language):null,message:uncertain?"Synthetic wording is uncertain. Clarify or try an invented example. No medical interpretation.":"Synthetic vocabulary recognized. This is text matching, not a medical evaluation."};
    }catch{this.stats.unavailable++;}
    if(directory&&directory.status==="recognized")summary={...summary,status:"directory",clarification:null,message:"Explicit synthetic directory lookup. No booking, treatment or patient recommendation."};if(summary.status==="clarification")this.stats.clarifications++;
-   return {...seal,...this.sessions.put(actor.id,summary,p.sessionId),directory};
+   return {...seal,...this.sessions.put(actor.id,summary,p.sessionId),directory:directory?.status==="unknown"?null:directory};
   }catch(e){this.stats.errors++;throw e;}finally{const ms=performance.now()-start;this.stats.totalMs+=ms;this.stats.maxMs=Math.max(this.stats.maxMs,ms);this.samples.push(ms);if(this.samples.length>256)this.samples.shift();}
  }
 }

@@ -20,7 +20,7 @@ export async function releaseOperation(auth:NonNullable<Awaited<ReturnType<typeo
  await controller.handle(actor,"status",{synthetic:true});
  if(p.operation==="create-draft"){
   if(actor.role!=="editor"||!p.studioVersionId)throw Error("editor and Studio draft required");
-  const store=await getStudioStore(),state=await store.read(auth.studio,p.studioVersionId);const selected=state.versions.find(v=>v.id===p.studioVersionId);
+  const store=await getStudioStore(),state=await store.read(auth.studio,p.studioVersionId);const selected=state.versions.find((v:{id:string;status:string})=>v.id===p.studioVersionId);
   if(!selected||!["draft","in_review"].includes(selected.status))throw Error("Studio draft required");
   const {bundle,excluded}=bundleFromStudioRecords(state.records);const created=await release.createDraft(actor,{bundle,description:"Synthetic lexical projection from isolated Studio draft"});const result=await controller.handle(actor,"status",{synthetic:true});return {...result,excluded,createdVersionId:created.createdVersionId};
  }
