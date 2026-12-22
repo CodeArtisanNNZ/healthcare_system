@@ -20,3 +20,120 @@
   background-repeat: repeat !important;
   background-size: 128px 128px !important;
 }
+
+/* Phone Assistant workspace only. Keep every service in its existing navigation
+   and keep emergency access above the composer. Other pages/tablets/desktop retain
+   their current layout. */
+@media (max-width: 620px) {
+  .frame[data-hc-assistant-workspace="true"] {
+    --hc-grain: none;
+    width: calc(100% - 24px);
+    margin: 8px auto 18px;
+    gap: 10px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .sidebar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "services emergency" "navigation navigation";
+    align-items: center;
+    gap: 0 8px;
+    padding: 6px 8px;
+    border-radius: 14px;
+    background: #edf5f1;
+    box-shadow: 0 2px 6px rgb(18 59 58 / .09);
+  }
+  .frame[data-hc-assistant-workspace="true"] .sideHeading {
+    grid-area: services;
+    min-width: 0;
+    padding: 0;
+  }
+  .frame[data-hc-assistant-workspace="true"] .sideTitle { display: none; }
+  .frame[data-hc-assistant-workspace="true"] .menuToggle {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 44px;
+    padding: 6px 10px;
+    color: var(--deep);
+    font-size: 12px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .menuToggle :global(.hc-glass-icon),
+  .frame[data-hc-assistant-workspace="true"] .emergency :global(.hc-glass-icon) {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .frame[data-hc-assistant-workspace="true"] .navigation {
+    grid-area: navigation;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding-top: 8px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .navigation[data-expanded="false"] {
+    display: none;
+  }
+  .frame[data-hc-assistant-workspace="true"] .navLink {
+    min-height: 44px;
+    padding: 5px 7px;
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 11px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .emergency {
+    grid-area: emergency;
+    justify-self: end;
+    width: auto;
+    min-height: 44px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    border-radius: 10px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .frame[data-hc-assistant-workspace="true"] .workspaceHeader {
+    margin: 0 0 8px;
+    padding: 0 2px;
+    gap: 10px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    min-height: 46px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .workspaceTitle strong {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .frame[data-hc-assistant-workspace="true"] .workspaceLabel { display: none; }
+  .frame[data-hc-assistant-workspace="true"] .profile {
+    min-height: 44px;
+    gap: 6px;
+    padding: 5px 9px 5px 6px;
+    font-size: 12px;
+    background: #e9f4ef;
+    box-shadow: 0 2px 5px rgb(18 59 58 / .10);
+  }
+  .frame[data-hc-assistant-workspace="true"] .avatar { width: 29px; height: 29px; }
+  .frame[data-hc-assistant-workspace="true"] .profile :global(.hc-glass-icon) {
+    width: 29px;
+    height: 29px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .newConversation {
+    justify-content: flex-end;
+    margin: 0 0 10px;
+  }
+  .frame[data-hc-assistant-workspace="true"] .newConversation :global(.button) {
+    min-height: 44px;
+    padding: 7px 13px;
+    font-size: 12px;
+    line-height: 1.2;
+    gap: 5px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgb(18 59 58 / .13);
+  }
+  .frame[data-hc-assistant-workspace="true"] .newIcon {
+    font-size: 18px;
+    line-height: 1;
+    margin: 0;
+  }
+}

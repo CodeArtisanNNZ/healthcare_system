@@ -481,3 +481,38 @@
   background-repeat: repeat !important;
   background-size: 128px 128px !important;
 }
+
+@media (max-width: 620px) {
+  :global(body:has([data-hc-assistant-workspace="true"])) .footer { --hc-grain: none; }
+  :global(body:has([data-hc-assistant-workspace="true"])) .header {
+    --hc-grain: none;
+    min-height: 54px;
+    padding: 6px 12px;
+    gap: 8px;
+    box-shadow: 0 1px 5px rgb(18 59 58 / .08);
+  }
+  :global(body:has([data-hc-assistant-workspace="true"])) .brand {
+    font-size: 14px;
+    gap: 7px;
+    min-width: 0;
+  }
+  :global(body:has([data-hc-assistant-workspace="true"])) .brand img {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  :global(body:has([data-hc-assistant-workspace="true"])) .brand span {
+    display: inline;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  :global(body:has([data-hc-assistant-workspace="true"])) .menuButton {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 12px;
+    box-shadow: 0 2px 5px rgb(18 59 58 / .14);
+  }
+}

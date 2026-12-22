@@ -36,7 +36,7 @@ export function PatientAppFrame({ user, bn, children }: {
   const assistant = path === "/patient";
   const profile = path === "/patient/profile";
   const current = profile ? (bn ? "আমার প্রোফাইল" : "My profile") : path === "/appointments/request" ? (bn ? "অ্যাপয়েন্টমেন্টের অনুরোধ" : "Request an appointment") : active ? (bn ? active.bn : active.en) : (bn ? "আমার স্বাস্থ্যসেবা" : "My healthcare");
-  return <div className={styles.frame} lang={bn ? "bn" : "en"} data-hc-patient-frame="">
+  return <div className={styles.frame} lang={bn ? "bn" : "en"} data-hc-patient-frame="" data-hc-assistant-workspace={assistant ? "true" : undefined}>
     <aside className={styles.sidebar} aria-label={bn ? "রোগীর কর্মক্ষেত্র" : "Patient workspace"}>
       <div className={styles.sideHeading}><span className={styles.sideTitle}>{bn ? "আমার স্বাস্থ্যসেবা" : "My healthcare"}</span>
         <ButtonToggle expanded={expanded} setExpanded={setExpanded} bn={bn}/>

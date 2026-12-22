@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server";
 import { privateBrainOwnerClient } from "@/lib/private-brain-access";
 import { analyzeBundledSeed } from "@/lib/hcc-brain/pilot/bundled-seed";
+import { selectionInputSchema,resolveSelection } from "@/lib/hcc-brain/pilot/selection";
 import { pilotAnalyzeSchema } from "@/lib/hcc-brain/pilot/lexical";
 
 export const runtime="nodejs";
@@ -40,14 +41,20 @@ export async function POST(request:NextRequest){
  try{
   const db=await bounded(privateBrainOwnerClient(),4000);
   if(!db)return fail("Verified owner patient required.",403);
-  let input;
-  try{input=pilotAnalyzeSchema.parse(await limitedJson(request));}
+  let input:ReturnType<typeof pilotAnalyzeSchema.parse>|undefined;
+  let selection:ReturnType<typeof resolveSelection>|undefined;
+  try{const raw=await limitedJson(request);
+   if(raw&&typeof raw==="object"&&"mode" in raw&&raw.mode==="selection"){
+    const parsed=selectionInputSchema.parse(raw);
+    try{selection=resolveSelection(parsed);}catch{return fail("Unknown or unavailable lexical option.",400);}
+   }else input=pilotAnalyzeSchema.parse(raw);
+  }
   catch(error){return error instanceof RangeError?fail("Synthetic request too large.",413):fail("Confirm synthetic test text (up to 500 characters).",400);}
   // Existing authenticated cross-instance quota: 5/minute technical search
   // count only. No user text, billing, SMS, or clinical data are passed.
   const quota=await bounded(Promise.resolve(db.rpc("consume_search_quota").abortSignal(AbortSignal.timeout(2500))),3000);
   if(quota.error)return fail("Private test temporarily unavailable.",503);
   if(quota.data!==true)return fail("Test/search limit reached. Wait a minute.",429);
-  return NextResponse.json({ok:true,data:analyzeBundledSeed(input)},{headers});
+  return NextResponse.json({ok:true,data:selection??analyzeBundledSeed(input)},{headers});
  }catch{return fail("Private test temporarily unavailable.",503);}
 }
