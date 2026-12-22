@@ -750,3 +750,20 @@
   background-repeat: repeat !important;
   background-size: 128px 128px !important;
 }
+
+
+/* Private synthetic chat uses the current Assistant material and layout. */
+.privateBrainModes{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:var(--hc-space-4,16px)}
+.privateBrainModes button{min-height:44px;font-size:13px}
+.privateBrainShell .heading{padding-block:20px 12px}
+.privateBrainShell .chatWindow{min-height:140px;max-height:54dvh}
+.privateBrainShell .assistantBubble{max-width:100%}
+.privateBrainSource,.privateBrainMeta{font-size:12px;line-height:1.45;color:#45615b;margin:8px 0}
+.privateBrainShell .privateBrainComposer{position:relative;bottom:auto;margin-block:12px}
+.privateBrainConsent{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.45;margin-bottom:10px;color:var(--text)}
+.privateBrainConsent input{width:auto;min-height:0;flex:0 0 auto;margin-top:3px}
+.privateBrainComposer .inputRow{display:flex;align-items:flex-end;gap:8px}
+.privateBrainComposer .inputRow textarea{min-width:0;min-height:74px;flex:1}
+.privateBrainComposer .inputRow button{white-space:nowrap;min-height:44px}
+.privateBrainError{color:#9b0d1d;font-size:13px;margin:8px 0}
+@media(max-width:620px){.privateBrainModes{display:grid;grid-template-columns:1fr}.privateBrainComposer .inputRow{flex-direction:column;align-items:stretch}.privateBrainComposer .inputRow button{width:100%}.privateBrainShell .chatWindow{max-height:none;min-height:80px}}
