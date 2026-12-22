@@ -5,8 +5,8 @@ import { clinicalRuleSchema } from "./clinical-rule";
 
 export const knowledgeVersionSchema = z.object({
   id: z.string().uuid(),
-  status: z.enum(["draft", "approved", "published"]),
-  provenance: z.enum(["synthetic-fixture", "development-database", "reviewed-reference-reserved"]),
+  status: z.enum(["draft", "in_review", "approved", "published"]),
+  provenance: z.enum(["synthetic-fixture", "development-database", "studio-development-draft", "reviewed-reference-reserved"]),
   contentHash: z.string().regex(/^[0-9a-f]{64}$/),
   replacesVersionId: z.string().uuid().nullable(),
 }).strict();

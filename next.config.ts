@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   outputFileTracingRoot: process.cwd(),
+  // Keep PGlite Node/WASM file loading native in the local-only Brain Studio API.
+  serverExternalPackages: ["@electric-sql/pglite"],
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async redirects() {
     return [

@@ -15,16 +15,18 @@ export type AnalyticsCounters = { requests:number; invalid:number; unknown:numbe
 const emptyCounters=():AnalyticsCounters=>({requests:0,invalid:0,unknown:0,ambiguous:0,clarification:0,unsupportedLanguage:0,budgetExceeded:0,unmatchedTokenCount:0,comparisons:0,durationMs:0});
 
 /** Strictly version/hash pinned to development DB snapshot; no clinical rules or mappings allowed. */
-function assertSnapshot(snapshot: KnowledgeSnapshot):KnowledgeSnapshot {
+function assertSnapshot(snapshot: KnowledgeSnapshot,audience:string):KnowledgeSnapshot {
   const {version,...rest}=snapshot;
   const v=knowledgeVersionSchema.parse(version), content=knowledgeContentSchema.parse(rest);
-  if(v.status!=="published" || v.provenance!=="development-database" || content.rules.length || content.specialtyMappings.length || contentHash(content)!==v.contentHash){
+  const permitted=audience==="isolated-synthetic-development"&&v.status==="published"&&v.provenance==="development-database"
+    || audience==="isolated-synthetic-draft-development"&&(v.status==="draft"||v.status==="in_review")&&v.provenance==="studio-development-draft";
+  if(!permitted || content.rules.length || content.specialtyMappings.length || contentHash(content)!==v.contentHash){
     throw Error("development knowledge unavailable");
   }
   return deepFreeze({version:v,...content});
 }
 const gate = (audience:string)=> {
-  if(audience!=="isolated-synthetic-development"||process.env.NODE_ENV==="production") throw Error("Phase 4 development analysis disabled");
+  if(!["isolated-synthetic-development","isolated-synthetic-draft-development"].includes(audience)||process.env.NODE_ENV==="production") throw Error("Phase 4 development analysis disabled");
 };
 const compatible = (m:ReturnType<typeof recognizeContext>[ "mentions" ][number] & {symptomId:string;matchMethod:string;textSimilarityScore:number}):SymptomMatch=>{
   const unit = m.duration?.unit?.replace(/s$/u,"");
@@ -42,16 +44,19 @@ const compatible = (m:ReturnType<typeof recognizeContext>[ "mentions" ][number] 
 export class MultilingualDevelopmentAnalyzer {
   private readonly snapshot:KnowledgeSnapshot;
   private readonly search:MultilingualSearchEngine;
+  private readonly audience:string;
   private counters=emptyCounters();
   constructor(snapshot:KnowledgeSnapshot,settings:SearchSettings={},audience="disabled"){
     gate(audience);
-    this.snapshot=assertSnapshot(snapshot);
+    this.audience=audience;
+    this.snapshot=assertSnapshot(snapshot,audience);
     this.search=new MultilingualSearchEngine(settings);
   }
   getMetrics():Readonly<AnalyticsCounters>{return {...this.counters};}
   /** Only caller-controlled synthetic inputs may be passed. No debug/dictionary or raw message logging. */
   analyze(raw:BrainInput,audience="disabled",signal=new AbortController().signal){
     gate(audience);
+    if(audience!==this.audience) throw Error("Development analysis audience mismatch");
     const start=performance.now();
     const input=brainInputSchema.safeParse(raw);
     this.counters.requests++;
