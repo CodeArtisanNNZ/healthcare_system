@@ -2,16 +2,30 @@
    semantic colors remain intact; elevation comes from soft directional
    shadows rather than a shiny rim or a hard extruded edge. */
 :root {
-  --hc-matte-card: -2px -2px 5px rgb(255 255 255 / .62),
-    5px 7px 13px rgb(18 59 58 / .17), 1px 2px 3px rgb(18 59 58 / .09);
-  --hc-matte-card-hover: -2px -2px 5px rgb(255 255 255 / .68),
-    6px 9px 17px rgb(18 59 58 / .23), 1px 2px 4px rgb(18 59 58 / .09);
-  --hc-matte-control: -1px -1px 3px rgb(255 255 255 / .52),
-    3px 4px 7px rgb(18 59 58 / .24), 1px 1px 2px rgb(18 59 58 / .13);
-  --hc-matte-inset: inset 2px 3px 5px rgb(18 59 58 / .22),
-    inset -2px -2px 4px rgb(255 255 255 / .38);
-  --hc-matte-dark: -2px -2px 5px rgb(255 255 255 / .06),
-    4px 6px 10px rgb(11 47 46 / .45);
+  /* A soft moulded edge plus a short directional contact shadow is the
+     material: no gloss, gradient sheen, translucency or extra palette. */
+  --hc-matte-card: inset 1px 1px 1px rgb(255 255 255 / .66),
+    inset -1px -1px 2px rgb(18 59 58 / .15),
+    -3px -3px 8px rgb(255 255 255 / .28),
+    2px 3px 4px rgb(18 59 58 / .16), 7px 9px 15px rgb(18 59 58 / .16);
+  --hc-matte-card-hover: inset 1px 1px 1px rgb(255 255 255 / .72),
+    inset -1px -1px 2px rgb(18 59 58 / .16),
+    -3px -3px 8px rgb(255 255 255 / .30),
+    2px 4px 5px rgb(18 59 58 / .19), 8px 10px 16px rgb(18 59 58 / .19);
+  --hc-matte-control: inset 1px 1px 1px rgb(255 255 255 / .48),
+    inset -1px -1px 1px rgb(18 59 58 / .24),
+    -2px -2px 5px rgb(255 255 255 / .26),
+    1px 2px 3px rgb(18 59 58 / .21), 4px 5px 8px rgb(18 59 58 / .17);
+  --hc-matte-inset: inset 2px 3px 5px rgb(18 59 58 / .24),
+    inset 1px 1px 1px rgb(18 59 58 / .22),
+    inset -2px -2px 4px rgb(255 255 255 / .58),
+    0 1px 1px rgb(255 255 255 / .38);
+  --hc-matte-dark: inset 1px 1px 1px rgb(255 255 255 / .21),
+    inset -1px -1px 2px rgb(11 47 46 / .26),
+    2px 3px 4px rgb(11 47 46 / .30), 4px 6px 10px rgb(11 47 46 / .28);
+  --hc-matte-icon: inset 1px 1px 2px rgb(255 255 255 / .57),
+    inset -1px -1px 1px rgb(18 59 58 / .15),
+    1px 2px 4px rgb(18 59 58 / .17);
   --hc-matte-ease: cubic-bezier(.22,.75,.28,1);
 }
 
@@ -311,6 +325,37 @@ input[type="checkbox"], input[type="radio"], input[type="range"] {
     --hc-matte-control: none;
     --hc-matte-inset: none;
     --hc-matte-dark: none;
+    --hc-matte-icon: none;
   }
   :where(input, select, textarea):focus-visible { outline-color: Highlight; }
+}
+
+
+/* Refined matte hierarchy: rimless solid faces for buttons; a restrained,
+   softly moulded icon tile; selected toggles sit into their track.
+   Avoid native inputs, anatomy/map controls and all emergency interactions. */
+.hc-action-glyph, .icon {
+  box-shadow: var(--hc-matte-icon);
+  background-image: none;
+}
+:is(button[aria-pressed="true"], button[aria-selected="true"],
+  .portal-nav a[aria-current="page"]):not([data-hc-native-control],
+  .hc-segmented > button, [data-action="emergency"], [href^="tel:"]) {
+  box-shadow: var(--hc-matte-inset) !important;
+}
+.hc-segmented[data-selection]::before {
+  box-shadow: var(--hc-matte-control);
+  background-image: none;
+}
+:is(input, select):not([type="hidden"],[type="checkbox"],[type="radio"],
+  [type="range"],[type="color"],[type="file"],[type="submit"],[type="button"],
+  [type="reset"],[data-hc-native-control]) { border-radius: 16px; }
+:where(input, select, textarea):not([data-hc-native-control]):focus-visible {
+  outline: 2px solid #08756d;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  :where(input, select, textarea):not([data-hc-native-control]):focus-visible {
+    outline-color: Highlight;
+  }
 }

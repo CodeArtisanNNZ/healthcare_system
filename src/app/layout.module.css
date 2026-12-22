@@ -457,3 +457,16 @@
 .menuButton, .drawerClose { border-radius: 13px; }
 .drawerBackdrop { box-shadow: none !important; filter: none !important; }
 .drawerNav a:hover, .menuLogout:hover { box-shadow: var(--hc-matte-inset); }
+
+
+/* Opaque, tactile top controls and drawer links, with the existing palette. */
+.accountButton, .menuButton, .drawerClose { background-image: none; }
+.menuPanel { backdrop-filter: none; }
+.drawerNav a:focus-visible, .menuLogout:focus-visible {
+  outline: 2px solid #08756d;
+  outline-offset: 2px;
+}
+.drawerNav a[aria-current="page"] { box-shadow: var(--hc-matte-inset); }
+@media (forced-colors: active) {
+  .drawerNav a:focus-visible, .menuLogout:focus-visible { outline-color: Highlight; }
+}

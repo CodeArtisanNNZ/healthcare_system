@@ -814,3 +814,15 @@
   .serviceCard:hover { box-shadow: var(--hc-matte-card-hover); }
 }
 .serviceCard:active { box-shadow: var(--hc-matte-inset); }
+
+
+/* Use the same quiet moulded detail on home icon tiles, not the photographs. */
+.serviceMark, .stepNumber { box-shadow: var(--hc-matte-icon); }
+.serviceCard, .outlineCta, .solidCta, .recordsCta { background-image: none; }
+.anatomyDetails summary:focus-visible, .serviceCard:focus-visible {
+  outline: 2px solid #08756d;
+  outline-offset: 3px;
+}
+@media (forced-colors: active) {
+  .anatomyDetails summary:focus-visible, .serviceCard:focus-visible { outline-color: Highlight; }
+}
