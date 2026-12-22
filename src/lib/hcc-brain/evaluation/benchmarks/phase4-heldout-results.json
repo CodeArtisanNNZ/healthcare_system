@@ -1,0 +1,5700 @@
+{
+  "scope": "synthetic language evaluation; not clinical validation",
+  "version": "33000000-0000-4000-8000-000000000001",
+  "knowledgeHash": "59a064bc09a5c083ebbaa0671182925f1bbe4148bc4c49d567b6c0dffa1ab29c",
+  "vocabulary": {
+    "symptoms": 65,
+    "aliases": 325
+  },
+  "categories": {
+    "single": 260,
+    "typo": 68,
+    "negation": 41,
+    "temporal": 40,
+    "multiple": 30,
+    "subject": 26,
+    "ambiguity": 26,
+    "negative": 51,
+    "unknown": 12
+  },
+  "metrics": {
+    "all": {
+      "cases": 554,
+      "tp": 294,
+      "fp": 21,
+      "fn": 241,
+      "expected": 535,
+      "top1": 294,
+      "top3": 294,
+      "negationCorrect": 290,
+      "negationTotal": 535,
+      "matchedContextTotal": 294,
+      "temporalCorrect": 287,
+      "temporalTotal": 535,
+      "durationCorrect": 17,
+      "durationTotal": 23,
+      "matchedDurationTotal": 17,
+      "subjectCorrect": 211,
+      "subjectTotal": 535,
+      "negativeCases": 63,
+      "falsePositiveCases": 7,
+      "positiveCases": 465,
+      "falseNegativeCases": 231,
+      "clarifications": 288,
+      "clarificationCorrect": 38,
+      "clarificationTotal": 38,
+      "unknownCorrect": 12,
+      "unknownTotal": 12,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 26,
+      "languageCorrect": 527,
+      "precision": 0.9333333333333333,
+      "recall": 0.5495327102803739,
+      "f1": 0.691764705882353,
+      "top1Accuracy": 0.5495327102803739,
+      "top3Accuracy": 0.5495327102803739,
+      "negationAccuracy": 0.5420560747663551,
+      "temporalAccuracy": 0.5364485981308411,
+      "durationAccuracy": 0.7391304347826086,
+      "subjectAccuracy": 0.394392523364486,
+      "conditionalNegationAccuracy": 0.9863945578231292,
+      "conditionalTemporalAccuracy": 0.9761904761904762,
+      "conditionalSubjectAccuracy": 0.717687074829932,
+      "conditionalDurationAccuracy": 1,
+      "falsePositiveRate": 0.1111111111111111,
+      "falseNegativeRate": 0.4504672897196262,
+      "positiveCaseMissRate": 0.4967741935483871,
+      "clarificationRate": 0.51985559566787,
+      "clarificationAccuracy": 1,
+      "unknownHandling": 1,
+      "ambiguityAccuracy": 0,
+      "languageAccuracy": 0.9512635379061372,
+      "averageMs": 1.023122167870001,
+      "p95Ms": 1.761398000000554
+    },
+    "en": {
+      "cases": 149,
+      "tp": 67,
+      "fp": 2,
+      "fn": 79,
+      "expected": 146,
+      "top1": 67,
+      "top3": 67,
+      "negationCorrect": 65,
+      "negationTotal": 146,
+      "matchedContextTotal": 67,
+      "temporalCorrect": 63,
+      "temporalTotal": 146,
+      "durationCorrect": 4,
+      "durationTotal": 7,
+      "matchedDurationTotal": 4,
+      "subjectCorrect": 47,
+      "subjectTotal": 146,
+      "negativeCases": 18,
+      "falsePositiveCases": 2,
+      "positiveCases": 123,
+      "falseNegativeCases": 72,
+      "clarifications": 90,
+      "clarificationCorrect": 11,
+      "clarificationTotal": 11,
+      "unknownCorrect": 3,
+      "unknownTotal": 3,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 8,
+      "languageCorrect": 147,
+      "precision": 0.9710144927536232,
+      "recall": 0.4589041095890411,
+      "f1": 0.6232558139534884,
+      "top1Accuracy": 0.4589041095890411,
+      "top3Accuracy": 0.4589041095890411,
+      "negationAccuracy": 0.4452054794520548,
+      "temporalAccuracy": 0.4315068493150685,
+      "durationAccuracy": 0.5714285714285714,
+      "subjectAccuracy": 0.3219178082191781,
+      "conditionalNegationAccuracy": 0.9701492537313433,
+      "conditionalTemporalAccuracy": 0.9402985074626866,
+      "conditionalSubjectAccuracy": 0.7014925373134329,
+      "conditionalDurationAccuracy": 1,
+      "falsePositiveRate": 0.1111111111111111,
+      "falseNegativeRate": 0.541095890410959,
+      "positiveCaseMissRate": 0.5853658536585366,
+      "clarificationRate": 0.6040268456375839,
+      "clarificationAccuracy": 1,
+      "unknownHandling": 1,
+      "ambiguityAccuracy": 0,
+      "languageAccuracy": 0.9865771812080537,
+      "averageMs": 1.8198870067113702,
+      "p95Ms": 2.75080700000035
+    },
+    "bn": {
+      "cases": 138,
+      "tp": 72,
+      "fp": 4,
+      "fn": 61,
+      "expected": 133,
+      "top1": 72,
+      "top3": 72,
+      "negationCorrect": 72,
+      "negationTotal": 133,
+      "matchedContextTotal": 72,
+      "temporalCorrect": 71,
+      "temporalTotal": 133,
+      "durationCorrect": 5,
+      "durationTotal": 5,
+      "matchedDurationTotal": 5,
+      "subjectCorrect": 51,
+      "subjectTotal": 133,
+      "negativeCases": 15,
+      "falsePositiveCases": 1,
+      "positiveCases": 116,
+      "falseNegativeCases": 60,
+      "clarifications": 74,
+      "clarificationCorrect": 10,
+      "clarificationTotal": 10,
+      "unknownCorrect": 3,
+      "unknownTotal": 3,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 7,
+      "languageCorrect": 138,
+      "precision": 0.9473684210526315,
+      "recall": 0.5413533834586466,
+      "f1": 0.6889952153110048,
+      "top1Accuracy": 0.5413533834586466,
+      "top3Accuracy": 0.5413533834586466,
+      "negationAccuracy": 0.5413533834586466,
+      "temporalAccuracy": 0.5338345864661654,
+      "durationAccuracy": 1,
+      "subjectAccuracy": 0.38345864661654133,
+      "conditionalNegationAccuracy": 1,
+      "conditionalTemporalAccuracy": 0.9861111111111112,
+      "conditionalSubjectAccuracy": 0.7083333333333334,
+      "conditionalDurationAccuracy": 1,
+      "falsePositiveRate": 0.06666666666666667,
+      "falseNegativeRate": 0.45864661654135336,
+      "positiveCaseMissRate": 0.5172413793103449,
+      "clarificationRate": 0.5362318840579711,
+      "clarificationAccuracy": 1,
+      "unknownHandling": 1,
+      "ambiguityAccuracy": 0,
+      "languageAccuracy": 1,
+      "averageMs": 0.8801202753623633,
+      "p95Ms": 2.0979500000012195
+    },
+    "banglish": {
+      "cases": 137,
+      "tp": 79,
+      "fp": 9,
+      "fn": 51,
+      "expected": 130,
+      "top1": 79,
+      "top3": 79,
+      "negationCorrect": 77,
+      "negationTotal": 130,
+      "matchedContextTotal": 79,
+      "temporalCorrect": 78,
+      "temporalTotal": 130,
+      "durationCorrect": 4,
+      "durationTotal": 5,
+      "matchedDurationTotal": 4,
+      "subjectCorrect": 52,
+      "subjectTotal": 130,
+      "negativeCases": 15,
+      "falsePositiveCases": 2,
+      "positiveCases": 116,
+      "falseNegativeCases": 49,
+      "clarifications": 65,
+      "clarificationCorrect": 9,
+      "clarificationTotal": 9,
+      "unknownCorrect": 3,
+      "unknownTotal": 3,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 6,
+      "languageCorrect": 128,
+      "precision": 0.8977272727272727,
+      "recall": 0.6076923076923076,
+      "f1": 0.7247706422018348,
+      "top1Accuracy": 0.6076923076923076,
+      "top3Accuracy": 0.6076923076923076,
+      "negationAccuracy": 0.5923076923076923,
+      "temporalAccuracy": 0.6,
+      "durationAccuracy": 0.8,
+      "subjectAccuracy": 0.4,
+      "conditionalNegationAccuracy": 0.9746835443037974,
+      "conditionalTemporalAccuracy": 0.9873417721518988,
+      "conditionalSubjectAccuracy": 0.6582278481012658,
+      "conditionalDurationAccuracy": 1,
+      "falsePositiveRate": 0.13333333333333333,
+      "falseNegativeRate": 0.3923076923076923,
+      "positiveCaseMissRate": 0.4224137931034483,
+      "clarificationRate": 0.4744525547445255,
+      "clarificationAccuracy": 1,
+      "unknownHandling": 1,
+      "ambiguityAccuracy": 0,
+      "languageAccuracy": 0.9343065693430657,
+      "averageMs": 0.6677124087590707,
+      "p95Ms": 1.727455000000191
+    },
+    "mixed": {
+      "cases": 130,
+      "tp": 76,
+      "fp": 6,
+      "fn": 50,
+      "expected": 126,
+      "top1": 76,
+      "top3": 76,
+      "negationCorrect": 76,
+      "negationTotal": 126,
+      "matchedContextTotal": 76,
+      "temporalCorrect": 75,
+      "temporalTotal": 126,
+      "durationCorrect": 4,
+      "durationTotal": 6,
+      "matchedDurationTotal": 4,
+      "subjectCorrect": 61,
+      "subjectTotal": 126,
+      "negativeCases": 15,
+      "falsePositiveCases": 2,
+      "positiveCases": 110,
+      "falseNegativeCases": 50,
+      "clarifications": 59,
+      "clarificationCorrect": 8,
+      "clarificationTotal": 8,
+      "unknownCorrect": 3,
+      "unknownTotal": 3,
+      "ambiguousCorrect": 0,
+      "ambiguousTotal": 5,
+      "languageCorrect": 114,
+      "precision": 0.926829268292683,
+      "recall": 0.6031746031746031,
+      "f1": 0.7307692307692307,
+      "top1Accuracy": 0.6031746031746031,
+      "top3Accuracy": 0.6031746031746031,
+      "negationAccuracy": 0.6031746031746031,
+      "temporalAccuracy": 0.5952380952380952,
+      "durationAccuracy": 0.6666666666666666,
+      "subjectAccuracy": 0.48412698412698413,
+      "conditionalNegationAccuracy": 1,
+      "conditionalTemporalAccuracy": 0.9868421052631579,
+      "conditionalSubjectAccuracy": 0.8026315789473685,
+      "conditionalDurationAccuracy": 1,
+      "falsePositiveRate": 0.13333333333333333,
+      "falseNegativeRate": 0.3968253968253968,
+      "positiveCaseMissRate": 0.45454545454545453,
+      "clarificationRate": 0.45384615384615384,
+      "clarificationAccuracy": 1,
+      "unknownHandling": 1,
+      "ambiguityAccuracy": 0,
+      "languageAccuracy": 0.8769230769230769,
+      "averageMs": 0.6362562999999052,
+      "p95Ms": 1.12829899999997
+    }
+  },
+  "failures": [
+    {
+      "id": "holdout-en-002",
+      "language": "en",
+      "category": "single",
+      "text": "There is a pressing feeling in my head.",
+      "expected": [
+        "head-pressure"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:head-pressure",
+        "assertion:head-pressure",
+        "temporal:head-pressure",
+        "subject:head-pressure"
+      ]
+    },
+    {
+      "id": "holdout-en-003",
+      "language": "en",
+      "category": "single",
+      "text": "I'm feeling dizzy when I stand.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-en-005",
+      "language": "en",
+      "category": "single",
+      "text": "Both of my eyes are itching.",
+      "expected": [
+        "eye-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-en-006",
+      "language": "en",
+      "category": "single",
+      "text": "My right eye has gone red.",
+      "expected": [
+        "eye-redness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-redness",
+        "assertion:eye-redness",
+        "temporal:eye-redness",
+        "subject:eye-redness"
+      ]
+    },
+    {
+      "id": "holdout-en-007",
+      "language": "en",
+      "category": "single",
+      "text": "My eyes keep watering indoors.",
+      "expected": [
+        "watery-eyes"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:watery-eyes",
+        "assertion:watery-eyes",
+        "temporal:watery-eyes",
+        "subject:watery-eyes"
+      ]
+    },
+    {
+      "id": "holdout-en-008",
+      "language": "en",
+      "category": "single",
+      "text": "My sight looks blurry today.",
+      "expected": [
+        "blurred-vision"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:blurred-vision",
+        "assertion:blurred-vision",
+        "temporal:blurred-vision",
+        "subject:blurred-vision"
+      ]
+    },
+    {
+      "id": "holdout-en-009",
+      "language": "en",
+      "category": "single",
+      "text": "There is pain in my left eye.",
+      "expected": [
+        "eye-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-pain",
+        "assertion:eye-pain",
+        "temporal:eye-pain",
+        "subject:eye-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-010",
+      "language": "en",
+      "category": "single",
+      "text": "An earache kept me awake.",
+      "expected": [
+        "ear-pain"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-011",
+      "language": "en",
+      "category": "single",
+      "text": "I hear ringing inside my ears.",
+      "expected": [
+        "ear-ringing"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-ringing",
+        "assertion:ear-ringing",
+        "temporal:ear-ringing",
+        "subject:ear-ringing"
+      ]
+    },
+    {
+      "id": "holdout-en-012",
+      "language": "en",
+      "category": "single",
+      "text": "Inside of my ear feels itchy.",
+      "expected": [
+        "ear-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-itch",
+        "assertion:ear-itch",
+        "temporal:ear-itch",
+        "subject:ear-itch"
+      ]
+    },
+    {
+      "id": "holdout-en-013",
+      "language": "en",
+      "category": "single",
+      "text": "My nose won't stop running.",
+      "expected": [
+        "runny-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:runny-nose",
+        "assertion:runny-nose",
+        "temporal:runny-nose",
+        "subject:runny-nose"
+      ]
+    },
+    {
+      "id": "holdout-en-014",
+      "language": "en",
+      "category": "single",
+      "text": "One nostril feels completely stuffy.",
+      "expected": [
+        "blocked-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:blocked-nose",
+        "assertion:blocked-nose",
+        "temporal:blocked-nose",
+        "subject:blocked-nose"
+      ]
+    },
+    {
+      "id": "holdout-en-016",
+      "language": "en",
+      "category": "single",
+      "text": "The inside of my nose is itchy.",
+      "expected": [
+        "nose-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nose-itch",
+        "assertion:nose-itch",
+        "temporal:nose-itch",
+        "subject:nose-itch"
+      ]
+    },
+    {
+      "id": "holdout-en-017",
+      "language": "en",
+      "category": "single",
+      "text": "My throat hurts when I talk.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sore-throat",
+        "assertion:sore-throat",
+        "temporal:sore-throat",
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-en-018",
+      "language": "en",
+      "category": "single",
+      "text": "My throat feels unusually dry.",
+      "expected": [
+        "dry-throat"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-throat",
+        "assertion:dry-throat",
+        "temporal:dry-throat",
+        "subject:dry-throat"
+      ]
+    },
+    {
+      "id": "holdout-en-019",
+      "language": "en",
+      "category": "single",
+      "text": "My voice sounds hoarse this morning.",
+      "expected": [
+        "hoarse-voice"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hoarse-voice",
+        "assertion:hoarse-voice",
+        "temporal:hoarse-voice",
+        "subject:hoarse-voice"
+      ]
+    },
+    {
+      "id": "holdout-en-021",
+      "language": "en",
+      "category": "single",
+      "text": "There's a dry cough that bothers me.",
+      "expected": [
+        "dry-cough"
+      ],
+      "actual": [
+        "dry-cough"
+      ],
+      "issues": [
+        "subject:dry-cough"
+      ]
+    },
+    {
+      "id": "holdout-en-022",
+      "language": "en",
+      "category": "single",
+      "text": "My chest feels tight.",
+      "expected": [
+        "chest-tightness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:chest-tightness",
+        "assertion:chest-tightness",
+        "temporal:chest-tightness",
+        "subject:chest-tightness"
+      ]
+    },
+    {
+      "id": "holdout-en-023",
+      "language": "en",
+      "category": "single",
+      "text": "I feel a pain in the chest.",
+      "expected": [
+        "chest-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:chest-pain",
+        "assertion:chest-pain",
+        "temporal:chest-pain",
+        "subject:chest-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-024",
+      "language": "en",
+      "category": "single",
+      "text": "I am short of breath.",
+      "expected": [
+        "breathlessness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:breathlessness",
+        "assertion:breathlessness",
+        "temporal:breathlessness",
+        "subject:breathlessness"
+      ]
+    },
+    {
+      "id": "holdout-en-025",
+      "language": "en",
+      "category": "single",
+      "text": "My heart is pounding.",
+      "expected": [
+        "palpitations"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:palpitations",
+        "assertion:palpitations",
+        "temporal:palpitations",
+        "subject:palpitations"
+      ]
+    },
+    {
+      "id": "holdout-en-029",
+      "language": "en",
+      "category": "single",
+      "text": "I feel tired all the time lately.",
+      "expected": [
+        "fatigue"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:fatigue",
+        "assertion:fatigue",
+        "temporal:fatigue",
+        "subject:fatigue"
+      ]
+    },
+    {
+      "id": "holdout-en-030",
+      "language": "en",
+      "category": "single",
+      "text": "My body feels weak.",
+      "expected": [
+        "weakness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:weakness",
+        "assertion:weakness",
+        "temporal:weakness",
+        "subject:weakness"
+      ]
+    },
+    {
+      "id": "holdout-en-032",
+      "language": "en",
+      "category": "single",
+      "text": "I threw up after eating.",
+      "expected": [
+        "vomiting"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:vomiting",
+        "assertion:vomiting",
+        "temporal:vomiting",
+        "subject:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-en-034",
+      "language": "en",
+      "category": "single",
+      "text": "My stomach feels bloated tonight.",
+      "expected": [
+        "bloating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:bloating",
+        "assertion:bloating",
+        "temporal:bloating",
+        "subject:bloating"
+      ]
+    },
+    {
+      "id": "holdout-en-036",
+      "language": "en",
+      "category": "single",
+      "text": "The hiccups won't stop.",
+      "expected": [
+        "hiccups"
+      ],
+      "actual": [
+        "hiccups"
+      ],
+      "issues": [
+        "subject:hiccups"
+      ]
+    },
+    {
+      "id": "holdout-en-037",
+      "language": "en",
+      "category": "single",
+      "text": "I've had loose stools today.",
+      "expected": [
+        "diarrhea"
+      ],
+      "actual": [
+        "diarrhea"
+      ],
+      "issues": [
+        "temporal:diarrhea"
+      ]
+    },
+    {
+      "id": "holdout-en-039",
+      "language": "en",
+      "category": "single",
+      "text": "I have no appetite for dinner.",
+      "expected": [
+        "appetite-loss"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:appetite-loss",
+        "assertion:appetite-loss",
+        "temporal:appetite-loss",
+        "subject:appetite-loss"
+      ]
+    },
+    {
+      "id": "holdout-en-041",
+      "language": "en",
+      "category": "single",
+      "text": "My mouth feels dry.",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-en-042",
+      "language": "en",
+      "category": "single",
+      "text": "One of my teeth really hurts.",
+      "expected": [
+        "toothache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:toothache",
+        "assertion:toothache",
+        "temporal:toothache",
+        "subject:toothache"
+      ]
+    },
+    {
+      "id": "holdout-en-043",
+      "language": "en",
+      "category": "single",
+      "text": "The pain is in my gums.",
+      "expected": [
+        "gum-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:gum-pain",
+        "assertion:gum-pain",
+        "temporal:gum-pain",
+        "subject:gum-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-044",
+      "language": "en",
+      "category": "single",
+      "text": "I have a sore inside my mouth.",
+      "expected": [
+        "mouth-ulcer"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:mouth-ulcer",
+        "assertion:mouth-ulcer",
+        "temporal:mouth-ulcer",
+        "subject:mouth-ulcer"
+      ]
+    },
+    {
+      "id": "holdout-en-046",
+      "language": "en",
+      "category": "single",
+      "text": "A rash appeared on my arm.",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-en-047",
+      "language": "en",
+      "category": "single",
+      "text": "The skin on my hands is dry.",
+      "expected": [
+        "dry-skin"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-skin",
+        "assertion:dry-skin",
+        "temporal:dry-skin",
+        "subject:dry-skin"
+      ]
+    },
+    {
+      "id": "holdout-en-048",
+      "language": "en",
+      "category": "single",
+      "text": "My skin looks swollen in one spot.",
+      "expected": [
+        "skin-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-swelling",
+        "assertion:skin-swelling",
+        "temporal:skin-swelling",
+        "subject:skin-swelling"
+      ]
+    },
+    {
+      "id": "holdout-en-050",
+      "language": "en",
+      "category": "single",
+      "text": "My lower back aches today.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:back-pain",
+        "assertion:back-pain",
+        "temporal:back-pain",
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-051",
+      "language": "en",
+      "category": "single",
+      "text": "My neck hurts when I turn.",
+      "expected": [
+        "neck-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:neck-pain",
+        "assertion:neck-pain",
+        "temporal:neck-pain",
+        "subject:neck-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-052",
+      "language": "en",
+      "category": "single",
+      "text": "There is an ache in my shoulder.",
+      "expected": [
+        "shoulder-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:shoulder-pain",
+        "assertion:shoulder-pain",
+        "temporal:shoulder-pain",
+        "subject:shoulder-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-053",
+      "language": "en",
+      "category": "single",
+      "text": "My knee is painful on the stairs.",
+      "expected": [
+        "knee-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:knee-pain",
+        "assertion:knee-pain",
+        "temporal:knee-pain",
+        "subject:knee-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-054",
+      "language": "en",
+      "category": "single",
+      "text": "My joints feel stiff.",
+      "expected": [
+        "joint-stiffness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:joint-stiffness",
+        "assertion:joint-stiffness",
+        "temporal:joint-stiffness",
+        "subject:joint-stiffness"
+      ]
+    },
+    {
+      "id": "holdout-en-055",
+      "language": "en",
+      "category": "single",
+      "text": "My muscles are sore.",
+      "expected": [
+        "muscle-ache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:muscle-ache",
+        "assertion:muscle-ache",
+        "temporal:muscle-ache",
+        "subject:muscle-ache"
+      ]
+    },
+    {
+      "id": "holdout-en-058",
+      "language": "en",
+      "category": "single",
+      "text": "My hand feels numb.",
+      "expected": [
+        "numbness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:numbness",
+        "assertion:numbness",
+        "temporal:numbness",
+        "subject:numbness"
+      ]
+    },
+    {
+      "id": "holdout-en-059",
+      "language": "en",
+      "category": "single",
+      "text": "My hand is swollen.",
+      "expected": [
+        "hand-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hand-swelling",
+        "assertion:hand-swelling",
+        "temporal:hand-swelling",
+        "subject:hand-swelling"
+      ]
+    },
+    {
+      "id": "holdout-en-060",
+      "language": "en",
+      "category": "single",
+      "text": "One of my feet is swollen.",
+      "expected": [
+        "foot-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:foot-swelling",
+        "assertion:foot-swelling",
+        "temporal:foot-swelling",
+        "subject:foot-swelling"
+      ]
+    },
+    {
+      "id": "holdout-en-061",
+      "language": "en",
+      "category": "single",
+      "text": "It burns when I urinate.",
+      "expected": [
+        "urinary-burning"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:urinary-burning",
+        "assertion:urinary-burning",
+        "temporal:urinary-burning",
+        "subject:urinary-burning"
+      ]
+    },
+    {
+      "id": "holdout-en-062",
+      "language": "en",
+      "category": "single",
+      "text": "I'm urinating more often.",
+      "expected": [
+        "frequent-urination"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:frequent-urination",
+        "assertion:frequent-urination",
+        "temporal:frequent-urination",
+        "subject:frequent-urination"
+      ]
+    },
+    {
+      "id": "holdout-en-063",
+      "language": "en",
+      "category": "single",
+      "text": "I can't fall asleep at night.",
+      "expected": [
+        "sleep-difficulty"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleep-difficulty",
+        "assertion:sleep-difficulty",
+        "temporal:sleep-difficulty",
+        "subject:sleep-difficulty"
+      ]
+    },
+    {
+      "id": "holdout-en-064",
+      "language": "en",
+      "category": "single",
+      "text": "I'm drowsy in the daytime.",
+      "expected": [
+        "sleepiness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleepiness",
+        "assertion:sleepiness",
+        "temporal:sleepiness",
+        "subject:sleepiness"
+      ]
+    },
+    {
+      "id": "holdout-en-065",
+      "language": "en",
+      "category": "single",
+      "text": "I can't settle down; I feel restless.",
+      "expected": [
+        "restlessness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:restlessness",
+        "assertion:restlessness",
+        "temporal:restlessness",
+        "subject:restlessness"
+      ]
+    },
+    {
+      "id": "holdout-en-068",
+      "language": "en",
+      "category": "typo",
+      "text": "This couhg is bothering me.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-en-070",
+      "language": "en",
+      "category": "typo",
+      "text": "I am feeling dizy today.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-en-074",
+      "language": "en",
+      "category": "typo",
+      "text": "There's abdomnal pain.",
+      "expected": [
+        "abdominal-pain"
+      ],
+      "actual": [
+        "abdominal-pain"
+      ],
+      "issues": [
+        "subject:abdominal-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-077",
+      "language": "en",
+      "category": "typo",
+      "text": "This bak pain is annoying.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [
+        "back-pain"
+      ],
+      "issues": [
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-078",
+      "language": "en",
+      "category": "typo",
+      "text": "I'm so sleeeepy.",
+      "expected": [
+        "sleepiness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleepiness",
+        "assertion:sleepiness",
+        "temporal:sleepiness",
+        "subject:sleepiness"
+      ]
+    },
+    {
+      "id": "holdout-en-079",
+      "language": "en",
+      "category": "typo",
+      "text": "My ear achs.",
+      "expected": [
+        "ear-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-081",
+      "language": "en",
+      "category": "typo",
+      "text": "Suffering from a dry mouht.",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [
+        "dry-mouth"
+      ],
+      "issues": [
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-en-084",
+      "language": "en",
+      "category": "typo",
+      "text": "Experiencing palpitaions.",
+      "expected": [
+        "palpitations"
+      ],
+      "actual": [
+        "palpitations"
+      ],
+      "issues": [
+        "subject:palpitations"
+      ]
+    },
+    {
+      "id": "holdout-en-087",
+      "language": "en",
+      "category": "negation",
+      "text": "No cough, but my head hurts.",
+      "expected": [
+        "cough",
+        "headache"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough",
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-en-088",
+      "language": "en",
+      "category": "negation",
+      "text": "Not nauseated, although I threw up.",
+      "expected": [
+        "nausea",
+        "vomiting"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "miss:vomiting",
+        "assertion:vomiting",
+        "temporal:vomiting",
+        "subject:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-en-089",
+      "language": "en",
+      "category": "negation",
+      "text": "No chest pain, just a tight sensation.",
+      "expected": [
+        "chest-pain",
+        "chest-tightness"
+      ],
+      "actual": [
+        "chest-pain"
+      ],
+      "issues": [
+        "subject:chest-pain",
+        "miss:chest-tightness",
+        "assertion:chest-tightness",
+        "temporal:chest-tightness",
+        "subject:chest-tightness"
+      ]
+    },
+    {
+      "id": "holdout-en-090",
+      "language": "en",
+      "category": "negation",
+      "text": "My throat isn't sore but my nose is blocked.",
+      "expected": [
+        "sore-throat",
+        "blocked-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sore-throat",
+        "assertion:sore-throat",
+        "temporal:sore-throat",
+        "subject:sore-throat",
+        "miss:blocked-nose",
+        "assertion:blocked-nose",
+        "temporal:blocked-nose",
+        "subject:blocked-nose"
+      ]
+    },
+    {
+      "id": "holdout-en-091",
+      "language": "en",
+      "category": "negation",
+      "text": "Not diarrhea; I have constipation.",
+      "expected": [
+        "diarrhea",
+        "constipation"
+      ],
+      "actual": [
+        "diarrhea",
+        "constipation"
+      ],
+      "issues": [
+        "subject:diarrhea"
+      ]
+    },
+    {
+      "id": "holdout-en-092",
+      "language": "en",
+      "category": "negation",
+      "text": "My skin is not itching.",
+      "expected": [
+        "skin-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-itch",
+        "assertion:skin-itch",
+        "temporal:skin-itch",
+        "subject:skin-itch"
+      ]
+    },
+    {
+      "id": "holdout-en-093",
+      "language": "en",
+      "category": "negation",
+      "text": "I am not dizzy.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-en-094",
+      "language": "en",
+      "category": "negation",
+      "text": "Neither headache nor fever today.",
+      "expected": [
+        "headache",
+        "fever"
+      ],
+      "actual": [
+        "headache",
+        "fever"
+      ],
+      "issues": [
+        "subject:headache",
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-en-095",
+      "language": "en",
+      "category": "negation",
+      "text": "My back does not hurt.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:back-pain",
+        "assertion:back-pain",
+        "temporal:back-pain",
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-096",
+      "language": "en",
+      "category": "negation",
+      "text": "There isn't a dry cough.",
+      "expected": [
+        "dry-cough"
+      ],
+      "actual": [
+        "dry-cough"
+      ],
+      "issues": [
+        "assertion:dry-cough",
+        "subject:dry-cough"
+      ]
+    },
+    {
+      "id": "holdout-en-099",
+      "language": "en",
+      "category": "temporal",
+      "text": "My head has ached for three days.",
+      "expected": [
+        "headache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache",
+        "duration:headache"
+      ]
+    },
+    {
+      "id": "holdout-en-100",
+      "language": "en",
+      "category": "temporal",
+      "text": "I've felt nauseous for 20 minutes.",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "duration:nausea"
+      ]
+    },
+    {
+      "id": "holdout-en-101",
+      "language": "en",
+      "category": "temporal",
+      "text": "For 2 weeks my back has hurt.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:back-pain",
+        "assertion:back-pain",
+        "temporal:back-pain",
+        "subject:back-pain",
+        "duration:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-102",
+      "language": "en",
+      "category": "temporal",
+      "text": "My sore throat started 5 hours ago.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "temporal:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-en-103",
+      "language": "en",
+      "category": "temporal",
+      "text": "Every so often I get dizzy.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-en-105",
+      "language": "en",
+      "category": "temporal",
+      "text": "My ear hurt yesterday but not today.",
+      "expected": [
+        "ear-pain",
+        "ear-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain",
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-106",
+      "language": "en",
+      "category": "temporal",
+      "text": "A cough has persisted for one month.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-en-107",
+      "language": "en",
+      "category": "multiple",
+      "text": "My mouth is dry and I'm thirsty.",
+      "expected": [
+        "dry-mouth",
+        "thirst"
+      ],
+      "actual": [
+        "thirst"
+      ],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-en-109",
+      "language": "en",
+      "category": "multiple",
+      "text": "I've been coughing for two days; the fever began six hours ago.",
+      "expected": [
+        "cough",
+        "fever"
+      ],
+      "actual": [
+        "cough",
+        "fever"
+      ],
+      "issues": [
+        "temporal:fever",
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-en-111",
+      "language": "en",
+      "category": "multiple",
+      "text": "My fingers are both numb and tingling.",
+      "expected": [
+        "numbness",
+        "tingling"
+      ],
+      "actual": [
+        "tingling"
+      ],
+      "issues": [
+        "miss:numbness",
+        "assertion:numbness",
+        "temporal:numbness",
+        "subject:numbness"
+      ]
+    },
+    {
+      "id": "holdout-en-112",
+      "language": "en",
+      "category": "multiple",
+      "text": "My ear feels itchy and there's a ringing sound.",
+      "expected": [
+        "ear-itch",
+        "ear-ringing"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-itch",
+        "assertion:ear-itch",
+        "temporal:ear-itch",
+        "subject:ear-itch",
+        "miss:ear-ringing",
+        "assertion:ear-ringing",
+        "temporal:ear-ringing",
+        "subject:ear-ringing"
+      ]
+    },
+    {
+      "id": "holdout-en-113",
+      "language": "en",
+      "category": "multiple",
+      "text": "Queasy with belly pain and bloating.",
+      "expected": [
+        "nausea",
+        "abdominal-pain",
+        "bloating"
+      ],
+      "actual": [
+        "nausea",
+        "bloating"
+      ],
+      "issues": [
+        "subject:nausea",
+        "miss:abdominal-pain",
+        "assertion:abdominal-pain",
+        "temporal:abdominal-pain",
+        "subject:abdominal-pain",
+        "subject:bloating"
+      ]
+    },
+    {
+      "id": "holdout-en-114",
+      "language": "en",
+      "category": "multiple",
+      "text": "Both my neck and shoulder hurt.",
+      "expected": [
+        "neck-pain",
+        "shoulder-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:neck-pain",
+        "assertion:neck-pain",
+        "temporal:neck-pain",
+        "subject:neck-pain",
+        "miss:shoulder-pain",
+        "assertion:shoulder-pain",
+        "temporal:shoulder-pain",
+        "subject:shoulder-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-115",
+      "language": "en",
+      "category": "multiple",
+      "text": "I'm sneezing, my nose runs and my eyes itch.",
+      "expected": [
+        "sneezing",
+        "runny-nose",
+        "eye-itch"
+      ],
+      "actual": [
+        "sneezing"
+      ],
+      "issues": [
+        "miss:runny-nose",
+        "assertion:runny-nose",
+        "temporal:runny-nose",
+        "subject:runny-nose",
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-en-116",
+      "language": "en",
+      "category": "multiple",
+      "text": "My tooth hurts along with my gums.",
+      "expected": [
+        "toothache",
+        "gum-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:toothache",
+        "assertion:toothache",
+        "temporal:toothache",
+        "subject:toothache",
+        "miss:gum-pain",
+        "assertion:gum-pain",
+        "temporal:gum-pain",
+        "subject:gum-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-117",
+      "language": "en",
+      "category": "subject",
+      "text": "My aunt had a fever yesterday.",
+      "expected": [
+        "fever"
+      ],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-en-118",
+      "language": "en",
+      "category": "subject",
+      "text": "My brother's head aches, and I have a cough.",
+      "expected": [
+        "headache",
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-en-119",
+      "language": "en",
+      "category": "subject",
+      "text": "My little sister has a rash.",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-en-120",
+      "language": "en",
+      "category": "subject",
+      "text": "Earache again, who is this about?",
+      "expected": [
+        "ear-pain"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "assertion:ear-pain",
+        "temporal:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-121",
+      "language": "en",
+      "category": "subject",
+      "text": "Dad has no fever; I have one.",
+      "expected": [
+        "fever",
+        "fever"
+      ],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "subject:fever",
+        "miss:fever",
+        "assertion:fever",
+        "temporal:fever",
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-en-122",
+      "language": "en",
+      "category": "subject",
+      "text": "My brother is coughing and my sister's head hurts.",
+      "expected": [
+        "cough",
+        "headache"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-en-123",
+      "language": "en",
+      "category": "subject",
+      "text": "Mum's back hurts, but I am asking for her.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:back-pain",
+        "assertion:back-pain",
+        "temporal:back-pain",
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-en-124",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "My head feels funny and floaty.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-125",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "Something uncomfortable around my chest.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-126",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "I just feel drained.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-127",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "My skin is acting up.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-128",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "Something off with my belly.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-129",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "There's a strange sensation in my fingers.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-130",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "My throat doesn't feel normal.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-131",
+      "language": "en",
+      "category": "ambiguity",
+      "text": "A raised patch appeared on my skin.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-en-134",
+      "language": "en",
+      "category": "negative",
+      "text": "The fever chart is a spreadsheet title.",
+      "expected": [],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "extra:fever"
+      ]
+    },
+    {
+      "id": "holdout-en-144",
+      "language": "en",
+      "category": "negative",
+      "text": "The word cough is five letters.",
+      "expected": [],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "extra:cough"
+      ]
+    },
+    {
+      "id": "holdout-bn-001",
+      "language": "bn",
+      "category": "single",
+      "text": "আজ আমার মাথাটা ব্যথা করছে।",
+      "expected": [
+        "headache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-bn-002",
+      "language": "bn",
+      "category": "single",
+      "text": "মাথার মধ্যে চাপ অনুভব করছি।",
+      "expected": [
+        "head-pressure"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:head-pressure",
+        "assertion:head-pressure",
+        "temporal:head-pressure",
+        "subject:head-pressure"
+      ]
+    },
+    {
+      "id": "holdout-bn-003",
+      "language": "bn",
+      "category": "single",
+      "text": "উঠে দাঁড়ালেই মাথা ঘুরছে।",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-bn-004",
+      "language": "bn",
+      "category": "single",
+      "text": "হঠাৎ মাথা হালকা হালকা লাগছে।",
+      "expected": [
+        "lightheadedness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:lightheadedness",
+        "assertion:lightheadedness",
+        "temporal:lightheadedness",
+        "subject:lightheadedness"
+      ]
+    },
+    {
+      "id": "holdout-bn-005",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার চোখ দুটো ভীষণ চুলকাচ্ছে।",
+      "expected": [
+        "eye-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-006",
+      "language": "bn",
+      "category": "single",
+      "text": "সকাল থেকে বাঁ চোখটা লাল।",
+      "expected": [
+        "eye-redness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-redness",
+        "assertion:eye-redness",
+        "temporal:eye-redness",
+        "subject:eye-redness"
+      ]
+    },
+    {
+      "id": "holdout-bn-007",
+      "language": "bn",
+      "category": "single",
+      "text": "অনবরত চোখ বেয়ে পানি ঝরছে।",
+      "expected": [
+        "watery-eyes"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:watery-eyes",
+        "assertion:watery-eyes",
+        "temporal:watery-eyes",
+        "subject:watery-eyes"
+      ]
+    },
+    {
+      "id": "holdout-bn-008",
+      "language": "bn",
+      "category": "single",
+      "text": "আজ সবকিছু ঝাপসা দেখছি।",
+      "expected": [
+        "blurred-vision"
+      ],
+      "actual": [
+        "blurred-vision"
+      ],
+      "issues": [
+        "subject:blurred-vision"
+      ]
+    },
+    {
+      "id": "holdout-bn-009",
+      "language": "bn",
+      "category": "single",
+      "text": "ডান চোখে ব্যথা অনুভব করছি।",
+      "expected": [
+        "eye-pain"
+      ],
+      "actual": [
+        "eye-pain"
+      ],
+      "issues": [
+        "subject:eye-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-011",
+      "language": "bn",
+      "category": "single",
+      "text": "কানের ভেতরে যেন শব্দ হচ্ছে।",
+      "expected": [
+        "ear-ringing"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-ringing",
+        "assertion:ear-ringing",
+        "temporal:ear-ringing",
+        "subject:ear-ringing"
+      ]
+    },
+    {
+      "id": "holdout-bn-012",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার কানের ভেতরটা চুলকায়।",
+      "expected": [
+        "ear-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-itch",
+        "assertion:ear-itch",
+        "temporal:ear-itch",
+        "subject:ear-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-013",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার নাক বেয়ে পানি ঝরছে।",
+      "expected": [
+        "runny-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:runny-nose",
+        "assertion:runny-nose",
+        "temporal:runny-nose",
+        "subject:runny-nose"
+      ]
+    },
+    {
+      "id": "holdout-bn-014",
+      "language": "bn",
+      "category": "single",
+      "text": "এক পাশের নাক বন্ধ হয়ে আছে।",
+      "expected": [
+        "blocked-nose"
+      ],
+      "actual": [
+        "blocked-nose"
+      ],
+      "issues": [
+        "subject:blocked-nose"
+      ]
+    },
+    {
+      "id": "holdout-bn-015",
+      "language": "bn",
+      "category": "single",
+      "text": "বারবার হাঁচি দিচ্ছি।",
+      "expected": [
+        "sneezing"
+      ],
+      "actual": [
+        "sneezing"
+      ],
+      "issues": [
+        "temporal:sneezing",
+        "subject:sneezing"
+      ]
+    },
+    {
+      "id": "holdout-bn-016",
+      "language": "bn",
+      "category": "single",
+      "text": "নাকের ভেতরটা চুলকাচ্ছে।",
+      "expected": [
+        "nose-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nose-itch",
+        "assertion:nose-itch",
+        "temporal:nose-itch",
+        "subject:nose-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-017",
+      "language": "bn",
+      "category": "single",
+      "text": "কথা বলতে গেলে গলায় ব্যথা লাগে।",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-bn-018",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার গলা শুকিয়ে যাচ্ছে।",
+      "expected": [
+        "dry-throat"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-throat",
+        "assertion:dry-throat",
+        "temporal:dry-throat",
+        "subject:dry-throat"
+      ]
+    },
+    {
+      "id": "holdout-bn-019",
+      "language": "bn",
+      "category": "single",
+      "text": "আজ আমার গলার স্বর ভেঙে গেছে।",
+      "expected": [
+        "hoarse-voice"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hoarse-voice",
+        "assertion:hoarse-voice",
+        "temporal:hoarse-voice",
+        "subject:hoarse-voice"
+      ]
+    },
+    {
+      "id": "holdout-bn-020",
+      "language": "bn",
+      "category": "single",
+      "text": "কিছুক্ষণ পরপর কাশি হচ্ছে আমার।",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-bn-021",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার এই শুকনো কাশিটা বিরক্ত করছে।",
+      "expected": [
+        "dry-cough"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-cough",
+        "assertion:dry-cough",
+        "temporal:dry-cough",
+        "subject:dry-cough"
+      ]
+    },
+    {
+      "id": "holdout-bn-022",
+      "language": "bn",
+      "category": "single",
+      "text": "বুকের মধ্যে চাপ চাপ লাগে।",
+      "expected": [
+        "chest-tightness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:chest-tightness",
+        "assertion:chest-tightness",
+        "temporal:chest-tightness",
+        "subject:chest-tightness"
+      ]
+    },
+    {
+      "id": "holdout-bn-023",
+      "language": "bn",
+      "category": "single",
+      "text": "বুকে ব্যথা করছে আমার।",
+      "expected": [
+        "chest-pain"
+      ],
+      "actual": [
+        "chest-pain"
+      ],
+      "issues": [
+        "subject:chest-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-024",
+      "language": "bn",
+      "category": "single",
+      "text": "নিঃশ্বাস নিতে কষ্ট হচ্ছে আমার।",
+      "expected": [
+        "breathlessness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:breathlessness",
+        "assertion:breathlessness",
+        "temporal:breathlessness",
+        "subject:breathlessness"
+      ]
+    },
+    {
+      "id": "holdout-bn-025",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার বুকটা ধড়ফড় করছে।",
+      "expected": [
+        "palpitations"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:palpitations",
+        "assertion:palpitations",
+        "temporal:palpitations",
+        "subject:palpitations"
+      ]
+    },
+    {
+      "id": "holdout-bn-028",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার শরীর থেকে প্রচুর ঘাম বের হচ্ছে।",
+      "expected": [
+        "sweating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sweating",
+        "assertion:sweating",
+        "temporal:sweating",
+        "subject:sweating"
+      ]
+    },
+    {
+      "id": "holdout-bn-030",
+      "language": "bn",
+      "category": "single",
+      "text": "শরীরটা দুর্বল দুর্বল লাগছে।",
+      "expected": [
+        "weakness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:weakness",
+        "assertion:weakness",
+        "temporal:weakness",
+        "subject:weakness"
+      ]
+    },
+    {
+      "id": "holdout-bn-031",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার বমি বমি লাগছে।",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "vomiting",
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "extra:vomiting",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-bn-033",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার পেটের মধ্যে ব্যথা।",
+      "expected": [
+        "abdominal-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:abdominal-pain",
+        "assertion:abdominal-pain",
+        "temporal:abdominal-pain",
+        "subject:abdominal-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-034",
+      "language": "bn",
+      "category": "single",
+      "text": "পেটটা ফেঁপে আছে।",
+      "expected": [
+        "bloating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:bloating",
+        "assertion:bloating",
+        "temporal:bloating",
+        "subject:bloating"
+      ]
+    },
+    {
+      "id": "holdout-bn-035",
+      "language": "bn",
+      "category": "single",
+      "text": "খাওয়ার পর আমার বুক জ্বালা করছে।",
+      "expected": [
+        "heartburn"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:heartburn",
+        "assertion:heartburn",
+        "temporal:heartburn",
+        "subject:heartburn"
+      ]
+    },
+    {
+      "id": "holdout-bn-036",
+      "language": "bn",
+      "category": "single",
+      "text": "একটানা হেঁচকি উঠছে আমার।",
+      "expected": [
+        "hiccups"
+      ],
+      "actual": [
+        "hiccups"
+      ],
+      "issues": [
+        "subject:hiccups"
+      ]
+    },
+    {
+      "id": "holdout-bn-038",
+      "language": "bn",
+      "category": "single",
+      "text": "কোষ্ঠকাঠিন্যের সমস্যায় আছি আমি।",
+      "expected": [
+        "constipation"
+      ],
+      "actual": [
+        "constipation"
+      ],
+      "issues": [
+        "subject:constipation"
+      ]
+    },
+    {
+      "id": "holdout-bn-039",
+      "language": "bn",
+      "category": "single",
+      "text": "খাবারের প্রতি আমার কোনো রুচি নেই।",
+      "expected": [
+        "appetite-loss"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:appetite-loss",
+        "assertion:appetite-loss",
+        "temporal:appetite-loss",
+        "subject:appetite-loss"
+      ]
+    },
+    {
+      "id": "holdout-bn-040",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার খুব পিপাসা লাগছে।",
+      "expected": [
+        "thirst"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:thirst",
+        "assertion:thirst",
+        "temporal:thirst",
+        "subject:thirst"
+      ]
+    },
+    {
+      "id": "holdout-bn-041",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার মুখটা শুকিয়ে গেছে।",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-bn-044",
+      "language": "bn",
+      "category": "single",
+      "text": "মুখের ভেতরে ঘা হয়েছে আমার।",
+      "expected": [
+        "mouth-ulcer"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:mouth-ulcer",
+        "assertion:mouth-ulcer",
+        "temporal:mouth-ulcer",
+        "subject:mouth-ulcer"
+      ]
+    },
+    {
+      "id": "holdout-bn-045",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার গায়ের ত্বক চুলকাচ্ছে।",
+      "expected": [
+        "skin-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-itch",
+        "assertion:skin-itch",
+        "temporal:skin-itch",
+        "subject:skin-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-046",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার হাতে ফুসকুড়ি উঠেছে।",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-bn-047",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার ত্বক খুব শুষ্ক লাগছে।",
+      "expected": [
+        "dry-skin"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-skin",
+        "assertion:dry-skin",
+        "temporal:dry-skin",
+        "subject:dry-skin"
+      ]
+    },
+    {
+      "id": "holdout-bn-048",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার ত্বকের একটা অংশ ফুলে আছে।",
+      "expected": [
+        "skin-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-swelling",
+        "assertion:skin-swelling",
+        "temporal:skin-swelling",
+        "subject:skin-swelling"
+      ]
+    },
+    {
+      "id": "holdout-bn-050",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার পিঠে বেশ ব্যথা।",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:back-pain",
+        "assertion:back-pain",
+        "temporal:back-pain",
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-051",
+      "language": "bn",
+      "category": "single",
+      "text": "ঘাড় ঘোরাতে গেলে আমার ব্যথা লাগে।",
+      "expected": [
+        "neck-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:neck-pain",
+        "assertion:neck-pain",
+        "temporal:neck-pain",
+        "subject:neck-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-054",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার গাঁটগুলো শক্ত শক্ত লাগছে।",
+      "expected": [
+        "joint-stiffness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:joint-stiffness",
+        "assertion:joint-stiffness",
+        "temporal:joint-stiffness",
+        "subject:joint-stiffness"
+      ]
+    },
+    {
+      "id": "holdout-bn-058",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার হাতটা অবশ লাগছে।",
+      "expected": [
+        "numbness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:numbness",
+        "assertion:numbness",
+        "temporal:numbness",
+        "subject:numbness"
+      ]
+    },
+    {
+      "id": "holdout-bn-059",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার ডান হাত ফুলে গেছে।",
+      "expected": [
+        "hand-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hand-swelling",
+        "assertion:hand-swelling",
+        "temporal:hand-swelling",
+        "subject:hand-swelling"
+      ]
+    },
+    {
+      "id": "holdout-bn-060",
+      "language": "bn",
+      "category": "single",
+      "text": "আমার পায়ের পাতা ফুলে আছে।",
+      "expected": [
+        "foot-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:foot-swelling",
+        "assertion:foot-swelling",
+        "temporal:foot-swelling",
+        "subject:foot-swelling"
+      ]
+    },
+    {
+      "id": "holdout-bn-061",
+      "language": "bn",
+      "category": "single",
+      "text": "প্রস্রাব করার সময় আমার জ্বালা করে।",
+      "expected": [
+        "urinary-burning"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:urinary-burning",
+        "assertion:urinary-burning",
+        "temporal:urinary-burning",
+        "subject:urinary-burning"
+      ]
+    },
+    {
+      "id": "holdout-bn-062",
+      "language": "bn",
+      "category": "single",
+      "text": "বারবার প্রস্রাব করতে হচ্ছে আমার।",
+      "expected": [
+        "frequent-urination"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:frequent-urination",
+        "assertion:frequent-urination",
+        "temporal:frequent-urination",
+        "subject:frequent-urination"
+      ]
+    },
+    {
+      "id": "holdout-bn-063",
+      "language": "bn",
+      "category": "single",
+      "text": "রাতে ঘুম আসছে না আমার।",
+      "expected": [
+        "sleep-difficulty"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleep-difficulty",
+        "assertion:sleep-difficulty",
+        "temporal:sleep-difficulty",
+        "subject:sleep-difficulty"
+      ]
+    },
+    {
+      "id": "holdout-bn-064",
+      "language": "bn",
+      "category": "single",
+      "text": "দিনেও আমার ঘুম ঘুম লাগে।",
+      "expected": [
+        "sleepiness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleepiness",
+        "assertion:sleepiness",
+        "temporal:sleepiness",
+        "subject:sleepiness"
+      ]
+    },
+    {
+      "id": "holdout-bn-066",
+      "language": "bn",
+      "category": "typo",
+      "text": "আজকে মাথা বেথা করতেছে।",
+      "expected": [
+        "headache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-bn-067",
+      "language": "bn",
+      "category": "typo",
+      "text": "আমার জর আসছে।",
+      "expected": [
+        "fever"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:fever",
+        "assertion:fever",
+        "temporal:fever",
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-bn-068",
+      "language": "bn",
+      "category": "typo",
+      "text": "আমার কাসি থামতেছে না।",
+      "expected": [
+        "cough"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:cough",
+        "assertion:cough",
+        "temporal:cough",
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-bn-070",
+      "language": "bn",
+      "category": "typo",
+      "text": "পাতলা পায়খানা হোচ্ছে আমার।",
+      "expected": [
+        "diarrhea"
+      ],
+      "actual": [
+        "diarrhea"
+      ],
+      "issues": [
+        "subject:diarrhea"
+      ]
+    },
+    {
+      "id": "holdout-bn-071",
+      "language": "bn",
+      "category": "typo",
+      "text": "আমার দাত ব্যাথা করছে।",
+      "expected": [
+        "toothache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:toothache",
+        "assertion:toothache",
+        "temporal:toothache",
+        "subject:toothache"
+      ]
+    },
+    {
+      "id": "holdout-bn-073",
+      "language": "bn",
+      "category": "typo",
+      "text": "আমার চখ চুলকাচ্ছে।",
+      "expected": [
+        "eye-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-076",
+      "language": "bn",
+      "category": "typo",
+      "text": "আমার হাত ঝিনজিন করে।",
+      "expected": [
+        "tingling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:tingling",
+        "assertion:tingling",
+        "temporal:tingling",
+        "subject:tingling"
+      ]
+    },
+    {
+      "id": "holdout-bn-077",
+      "language": "bn",
+      "category": "typo",
+      "text": "বমিভাব্ব হচ্ছে আমার।",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea"
+      ]
+    },
+    {
+      "id": "holdout-bn-078",
+      "language": "bn",
+      "category": "typo",
+      "text": "কানে বেথা লাগছে।",
+      "expected": [
+        "ear-pain"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-079",
+      "language": "bn",
+      "category": "typo",
+      "text": "মুক শুকায় যাচ্ছে।",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-bn-080",
+      "language": "bn",
+      "category": "typo",
+      "text": "মাতা ঘুরছে আমার।",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-bn-081",
+      "language": "bn",
+      "category": "typo",
+      "text": "রাতে ঘুমাতে অসুবিদা হয় আমার।",
+      "expected": [
+        "sleep-difficulty"
+      ],
+      "actual": [
+        "sleep-difficulty"
+      ],
+      "issues": [
+        "subject:sleep-difficulty"
+      ]
+    },
+    {
+      "id": "holdout-bn-083",
+      "language": "bn",
+      "category": "typo",
+      "text": "বুকে চাঁপ লাগে।",
+      "expected": [
+        "chest-tightness"
+      ],
+      "actual": [
+        "chest-tightness"
+      ],
+      "issues": [
+        "subject:chest-tightness"
+      ]
+    },
+    {
+      "id": "holdout-bn-085",
+      "language": "bn",
+      "category": "negation",
+      "text": "কাশি নাই, তবে আমার মাথা ব্যথা করছে।",
+      "expected": [
+        "cough",
+        "headache"
+      ],
+      "actual": [
+        "cough",
+        "headache"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-bn-086",
+      "language": "bn",
+      "category": "negation",
+      "text": "চোখ ব্যথা হয় না আমার, শুধু চুলকায়।",
+      "expected": [
+        "eye-pain",
+        "eye-itch"
+      ],
+      "actual": [
+        "eye-pain"
+      ],
+      "issues": [
+        "subject:eye-pain",
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-088",
+      "language": "bn",
+      "category": "negation",
+      "text": "আমার গলায় কোনো ব্যথা নেই।",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "miss:sore-throat",
+        "assertion:sore-throat",
+        "temporal:sore-throat",
+        "subject:sore-throat",
+        "extra:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-089",
+      "language": "bn",
+      "category": "negation",
+      "text": "পাতলা পায়খানা নয়, আমার কোষ্ঠকাঠিন্য।",
+      "expected": [
+        "diarrhea",
+        "constipation"
+      ],
+      "actual": [
+        "diarrhea",
+        "constipation"
+      ],
+      "issues": [
+        "subject:diarrhea"
+      ]
+    },
+    {
+      "id": "holdout-bn-091",
+      "language": "bn",
+      "category": "negation",
+      "text": "আমার মাথা ব্যথাও নেই, জ্বরও নেই।",
+      "expected": [
+        "headache",
+        "fever"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache",
+        "miss:fever",
+        "assertion:fever",
+        "temporal:fever",
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-bn-095",
+      "language": "bn",
+      "category": "temporal",
+      "text": "আগের কাশিটা আমার সেরে গেছে।",
+      "expected": [
+        "cough"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:cough",
+        "assertion:cough",
+        "temporal:cough",
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-bn-097",
+      "language": "bn",
+      "category": "temporal",
+      "text": "১০ মিনিট ধরে বমিভাব হচ্ছে আমার।",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "nausea"
+      ],
+      "issues": [
+        "subject:nausea"
+      ]
+    },
+    {
+      "id": "holdout-bn-100",
+      "language": "bn",
+      "category": "temporal",
+      "text": "মাঝে মাঝেই আমার মাথা ঘুরে।",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-bn-102",
+      "language": "bn",
+      "category": "temporal",
+      "text": "গত রাতে আমার কানে ব্যথা ছিল, এখন নেই।",
+      "expected": [
+        "ear-pain",
+        "ear-pain"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-104",
+      "language": "bn",
+      "category": "multiple",
+      "text": "আমার তৃষ্ণা লাগছে আর মুখ শুকিয়ে যাচ্ছে।",
+      "expected": [
+        "thirst",
+        "dry-mouth"
+      ],
+      "actual": [
+        "thirst"
+      ],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-bn-106",
+      "language": "bn",
+      "category": "multiple",
+      "text": "পেট ব্যথা, পেট ফাঁপা আর বমিভাব আমার।",
+      "expected": [
+        "abdominal-pain",
+        "bloating",
+        "nausea"
+      ],
+      "actual": [
+        "abdominal-pain",
+        "bloating",
+        "nausea"
+      ],
+      "issues": [
+        "subject:abdominal-pain",
+        "subject:bloating",
+        "subject:nausea"
+      ]
+    },
+    {
+      "id": "holdout-bn-107",
+      "language": "bn",
+      "category": "multiple",
+      "text": "আমার ঘাড় ও কাঁধে ব্যথা।",
+      "expected": [
+        "neck-pain",
+        "shoulder-pain"
+      ],
+      "actual": [
+        "shoulder-pain"
+      ],
+      "issues": [
+        "miss:neck-pain",
+        "assertion:neck-pain",
+        "temporal:neck-pain",
+        "subject:neck-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-108",
+      "language": "bn",
+      "category": "multiple",
+      "text": "আমার নাক দিয়ে পানি পড়ছে, হাঁচি হচ্ছে, চোখ চুলকাচ্ছে।",
+      "expected": [
+        "runny-nose",
+        "sneezing",
+        "eye-itch"
+      ],
+      "actual": [
+        "runny-nose",
+        "sneezing"
+      ],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-bn-109",
+      "language": "bn",
+      "category": "multiple",
+      "text": "আমার দাঁত আর মাড়ি ব্যথা করছে।",
+      "expected": [
+        "toothache",
+        "gum-pain"
+      ],
+      "actual": [
+        "gum-pain"
+      ],
+      "issues": [
+        "miss:toothache",
+        "assertion:toothache",
+        "temporal:toothache",
+        "subject:toothache"
+      ]
+    },
+    {
+      "id": "holdout-bn-113",
+      "language": "bn",
+      "category": "subject",
+      "text": "আমার চাচার হাঁটুতে ব্যথা।",
+      "expected": [
+        "knee-pain"
+      ],
+      "actual": [
+        "knee-pain"
+      ],
+      "issues": [
+        "subject:knee-pain"
+      ]
+    },
+    {
+      "id": "holdout-bn-117",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "মাথাটা কেমন জানি লাগছে আমার।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-118",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "আমার শরীরে কুলাচ্ছে না।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-119",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "বুকে কেমন যেন অস্বস্তি।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-120",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "গায়ের ত্বকে একটা সমস্যা হচ্ছে।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-121",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "পেটটা কেমন কেমন করছে।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-122",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "কানের ভেতর অদ্ভুত একটা অনুভূতি।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-123",
+      "language": "bn",
+      "category": "ambiguity",
+      "text": "মুখ গলার দিকটা কেমন শুকনা শুকনা লাগে।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-bn-127",
+      "language": "bn",
+      "category": "negative",
+      "text": "কাশি নামের শব্দটি একটা বইয়ে পড়েছি।",
+      "expected": [],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "extra:cough"
+      ]
+    },
+    {
+      "id": "holdout-banglish-001",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar mathata dhore ache shokal theke.",
+      "expected": [
+        "headache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:headache",
+        "assertion:headache",
+        "temporal:headache",
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-banglish-002",
+      "language": "banglish",
+      "category": "single",
+      "text": "Mathar vitore chap porar moto lage.",
+      "expected": [
+        "head-pressure"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:head-pressure",
+        "assertion:head-pressure",
+        "temporal:head-pressure",
+        "subject:head-pressure"
+      ]
+    },
+    {
+      "id": "holdout-banglish-003",
+      "language": "banglish",
+      "category": "single",
+      "text": "Bichana theke uthtei matha ghure.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [
+        "dizziness"
+      ],
+      "issues": [
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-004",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar matha kemon halka lagche.",
+      "expected": [
+        "lightheadedness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:lightheadedness",
+        "assertion:lightheadedness",
+        "temporal:lightheadedness",
+        "subject:lightheadedness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-005",
+      "language": "banglish",
+      "category": "single",
+      "text": "Chokh duita eto chulkay je pora hoy na.",
+      "expected": [
+        "eye-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-banglish-007",
+      "language": "banglish",
+      "category": "single",
+      "text": "Ami kadchi na, tao chokh diye pani portese.",
+      "expected": [
+        "watery-eyes"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:watery-eyes",
+        "assertion:watery-eyes",
+        "temporal:watery-eyes",
+        "subject:watery-eyes"
+      ]
+    },
+    {
+      "id": "holdout-banglish-009",
+      "language": "banglish",
+      "category": "single",
+      "text": "Dan chokher vitore betha.",
+      "expected": [
+        "eye-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-pain",
+        "assertion:eye-pain",
+        "temporal:eye-pain",
+        "subject:eye-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-011",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar kane shon shon shobdo.",
+      "expected": [
+        "ear-ringing"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-ringing",
+        "assertion:ear-ringing",
+        "temporal:ear-ringing",
+        "subject:ear-ringing"
+      ]
+    },
+    {
+      "id": "holdout-banglish-012",
+      "language": "banglish",
+      "category": "single",
+      "text": "Kaner vitorta chulkaitese.",
+      "expected": [
+        "ear-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-itch",
+        "assertion:ear-itch",
+        "temporal:ear-itch",
+        "subject:ear-itch"
+      ]
+    },
+    {
+      "id": "holdout-banglish-013",
+      "language": "banglish",
+      "category": "single",
+      "text": "Ami nak muchei jacchi, pani pore.",
+      "expected": [
+        "runny-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:runny-nose",
+        "assertion:runny-nose",
+        "temporal:runny-nose",
+        "subject:runny-nose"
+      ]
+    },
+    {
+      "id": "holdout-banglish-014",
+      "language": "banglish",
+      "category": "single",
+      "text": "Nak pura bondho amar.",
+      "expected": [
+        "blocked-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:blocked-nose",
+        "assertion:blocked-nose",
+        "temporal:blocked-nose",
+        "subject:blocked-nose"
+      ]
+    },
+    {
+      "id": "holdout-banglish-016",
+      "language": "banglish",
+      "category": "single",
+      "text": "Naker vitore khali chulkay.",
+      "expected": [
+        "nose-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nose-itch",
+        "assertion:nose-itch",
+        "temporal:nose-itch",
+        "subject:nose-itch"
+      ]
+    },
+    {
+      "id": "holdout-banglish-017",
+      "language": "banglish",
+      "category": "single",
+      "text": "Dhok gilar shomoy gola betha kore.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-banglish-018",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar gola ekdom shukai jay.",
+      "expected": [
+        "dry-throat"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-throat",
+        "assertion:dry-throat",
+        "temporal:dry-throat",
+        "subject:dry-throat"
+      ]
+    },
+    {
+      "id": "holdout-banglish-019",
+      "language": "banglish",
+      "category": "single",
+      "text": "Kotha bolte gele gola vanga vanga shonay.",
+      "expected": [
+        "hoarse-voice"
+      ],
+      "actual": [
+        "hoarse-voice"
+      ],
+      "issues": [
+        "subject:hoarse-voice"
+      ]
+    },
+    {
+      "id": "holdout-banglish-020",
+      "language": "banglish",
+      "category": "single",
+      "text": "Rat e kashi diya uthsi.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-banglish-023",
+      "language": "banglish",
+      "category": "single",
+      "text": "Buke betha feel kori.",
+      "expected": [
+        "chest-pain"
+      ],
+      "actual": [
+        "chest-pain"
+      ],
+      "issues": [
+        "subject:chest-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-024",
+      "language": "banglish",
+      "category": "single",
+      "text": "Nishash nite amar kosto hoy.",
+      "expected": [
+        "breathlessness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:breathlessness",
+        "assertion:breathlessness",
+        "temporal:breathlessness",
+        "subject:breathlessness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-025",
+      "language": "banglish",
+      "category": "single",
+      "text": "Buk ta dhorfor kortese amar.",
+      "expected": [
+        "palpitations"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:palpitations",
+        "assertion:palpitations",
+        "temporal:palpitations",
+        "subject:palpitations"
+      ]
+    },
+    {
+      "id": "holdout-banglish-028",
+      "language": "banglish",
+      "category": "single",
+      "text": "Fan er nicheo amar gham hocche.",
+      "expected": [
+        "sweating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sweating",
+        "assertion:sweating",
+        "temporal:sweating",
+        "subject:sweating"
+      ]
+    },
+    {
+      "id": "holdout-banglish-030",
+      "language": "banglish",
+      "category": "single",
+      "text": "Kemon jani durbol durbol lage amar.",
+      "expected": [
+        "weakness"
+      ],
+      "actual": [
+        "weakness"
+      ],
+      "issues": [
+        "subject:weakness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-031",
+      "language": "banglish",
+      "category": "single",
+      "text": "Khete gele amar bomi bomi lage.",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "vomiting",
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "extra:vomiting",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-banglish-033",
+      "language": "banglish",
+      "category": "single",
+      "text": "Pet er niche amar betha.",
+      "expected": [
+        "abdominal-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:abdominal-pain",
+        "assertion:abdominal-pain",
+        "temporal:abdominal-pain",
+        "subject:abdominal-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-034",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar pet fule fape achhe.",
+      "expected": [
+        "bloating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:bloating",
+        "assertion:bloating",
+        "temporal:bloating",
+        "subject:bloating"
+      ]
+    },
+    {
+      "id": "holdout-banglish-039",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar kono kichu khete iccha kore na.",
+      "expected": [
+        "appetite-loss"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:appetite-loss",
+        "assertion:appetite-loss",
+        "temporal:appetite-loss",
+        "subject:appetite-loss"
+      ]
+    },
+    {
+      "id": "holdout-banglish-040",
+      "language": "banglish",
+      "category": "single",
+      "text": "Pani khaowar poreo amar pipasha lage.",
+      "expected": [
+        "thirst"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:thirst",
+        "assertion:thirst",
+        "temporal:thirst",
+        "subject:thirst"
+      ]
+    },
+    {
+      "id": "holdout-banglish-041",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar mukh ta shukai gese.",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-banglish-042",
+      "language": "banglish",
+      "category": "single",
+      "text": "Daat e betha paitesi.",
+      "expected": [
+        "toothache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:toothache",
+        "assertion:toothache",
+        "temporal:toothache",
+        "subject:toothache"
+      ]
+    },
+    {
+      "id": "holdout-banglish-044",
+      "language": "banglish",
+      "category": "single",
+      "text": "Mukher bhitore amar gha hoise.",
+      "expected": [
+        "mouth-ulcer"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:mouth-ulcer",
+        "assertion:mouth-ulcer",
+        "temporal:mouth-ulcer",
+        "subject:mouth-ulcer"
+      ]
+    },
+    {
+      "id": "holdout-banglish-045",
+      "language": "banglish",
+      "category": "single",
+      "text": "Shoriler chamra chulkay amar.",
+      "expected": [
+        "skin-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-itch",
+        "assertion:skin-itch",
+        "temporal:skin-itch",
+        "subject:skin-itch"
+      ]
+    },
+    {
+      "id": "holdout-banglish-046",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar hat e fushkuri uthse.",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-banglish-047",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar chamra khub shushko.",
+      "expected": [
+        "dry-skin"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-skin",
+        "assertion:dry-skin",
+        "temporal:dry-skin",
+        "subject:dry-skin"
+      ]
+    },
+    {
+      "id": "holdout-banglish-048",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar chamrar jaygata fule gese.",
+      "expected": [
+        "skin-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-swelling",
+        "assertion:skin-swelling",
+        "temporal:skin-swelling",
+        "subject:skin-swelling"
+      ]
+    },
+    {
+      "id": "holdout-banglish-050",
+      "language": "banglish",
+      "category": "single",
+      "text": "Boshe thakle pith betha kore.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [
+        "back-pain"
+      ],
+      "issues": [
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-051",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar ghar ghuraile betha lage.",
+      "expected": [
+        "neck-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:neck-pain",
+        "assertion:neck-pain",
+        "temporal:neck-pain",
+        "subject:neck-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-052",
+      "language": "banglish",
+      "category": "single",
+      "text": "Bag nile kadhe betha.",
+      "expected": [
+        "shoulder-pain"
+      ],
+      "actual": [
+        "shoulder-pain"
+      ],
+      "issues": [
+        "subject:shoulder-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-057",
+      "language": "banglish",
+      "category": "single",
+      "text": "Hater angul amar jhinjhin kortese.",
+      "expected": [
+        "tingling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:tingling",
+        "assertion:tingling",
+        "temporal:tingling",
+        "subject:tingling"
+      ]
+    },
+    {
+      "id": "holdout-banglish-058",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar angul obosh hoye ashe.",
+      "expected": [
+        "numbness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:numbness",
+        "assertion:numbness",
+        "temporal:numbness",
+        "subject:numbness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-059",
+      "language": "banglish",
+      "category": "single",
+      "text": "Aj dekhi amar hat fule ache.",
+      "expected": [
+        "hand-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hand-swelling",
+        "assertion:hand-swelling",
+        "temporal:hand-swelling",
+        "subject:hand-swelling"
+      ]
+    },
+    {
+      "id": "holdout-banglish-060",
+      "language": "banglish",
+      "category": "single",
+      "text": "Amar paer pata fule gese.",
+      "expected": [
+        "foot-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:foot-swelling",
+        "assertion:foot-swelling",
+        "temporal:foot-swelling",
+        "subject:foot-swelling"
+      ]
+    },
+    {
+      "id": "holdout-banglish-061",
+      "language": "banglish",
+      "category": "single",
+      "text": "Prosrab korle amar jala kore.",
+      "expected": [
+        "urinary-burning"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:urinary-burning",
+        "assertion:urinary-burning",
+        "temporal:urinary-burning",
+        "subject:urinary-burning"
+      ]
+    },
+    {
+      "id": "holdout-banglish-063",
+      "language": "banglish",
+      "category": "single",
+      "text": "Raat e chesta korleo amar ghum ashe na.",
+      "expected": [
+        "sleep-difficulty"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleep-difficulty",
+        "assertion:sleep-difficulty",
+        "temporal:sleep-difficulty",
+        "subject:sleep-difficulty"
+      ]
+    },
+    {
+      "id": "holdout-banglish-064",
+      "language": "banglish",
+      "category": "single",
+      "text": "Class er majheo amar ghum ghum lage.",
+      "expected": [
+        "sleepiness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleepiness",
+        "assertion:sleepiness",
+        "temporal:sleepiness",
+        "subject:sleepiness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-066",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Matha betah amar.",
+      "expected": [
+        "headache"
+      ],
+      "actual": [
+        "headache"
+      ],
+      "issues": [
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-banglish-067",
+      "language": "banglish",
+      "category": "typo",
+      "text": "amar jorr hoise.",
+      "expected": [
+        "fever"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:fever",
+        "assertion:fever",
+        "temporal:fever",
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-banglish-069",
+      "language": "banglish",
+      "category": "typo",
+      "text": "amr mattha ghure.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-070",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Gola bethaaa kore.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-banglish-071",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Dat bytha amar.",
+      "expected": [
+        "toothache"
+      ],
+      "actual": [
+        "toothache"
+      ],
+      "issues": [
+        "subject:toothache"
+      ]
+    },
+    {
+      "id": "holdout-banglish-072",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Bomi bhabb lage.",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-banglish-073",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Patla paikhna hoitese.",
+      "expected": [
+        "diarrhea"
+      ],
+      "actual": [
+        "diarrhea"
+      ],
+      "issues": [
+        "subject:diarrhea"
+      ]
+    },
+    {
+      "id": "holdout-banglish-074",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Kosto kathinno amar.",
+      "expected": [
+        "constipation"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:constipation",
+        "assertion:constipation",
+        "temporal:constipation",
+        "subject:constipation"
+      ]
+    },
+    {
+      "id": "holdout-banglish-076",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Kanne btha ami pai.",
+      "expected": [
+        "ear-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-077",
+      "language": "banglish",
+      "category": "typo",
+      "text": "mukh sukaiya jaay amar.",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [
+        "dry-mouth"
+      ],
+      "issues": [
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-banglish-078",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Pithh betha kortase.",
+      "expected": [
+        "back-pain"
+      ],
+      "actual": [
+        "back-pain"
+      ],
+      "issues": [
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-080",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Trisna lagtesse.",
+      "expected": [
+        "thirst"
+      ],
+      "actual": [
+        "thirst"
+      ],
+      "issues": [
+        "subject:thirst"
+      ]
+    },
+    {
+      "id": "holdout-banglish-081",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Haat obos lagse.",
+      "expected": [
+        "numbness"
+      ],
+      "actual": [
+        "numbness"
+      ],
+      "issues": [
+        "subject:numbness"
+      ]
+    },
+    {
+      "id": "holdout-banglish-082",
+      "language": "banglish",
+      "category": "typo",
+      "text": "Fuskuri uthse amar.",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-banglish-085",
+      "language": "banglish",
+      "category": "negation",
+      "text": "Kashi nai bhai, amar shudhu matha betha.",
+      "expected": [
+        "cough",
+        "headache"
+      ],
+      "actual": [
+        "cough",
+        "headache"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-banglish-087",
+      "language": "banglish",
+      "category": "negation",
+      "text": "Bomi bhab nai amar, tobe bomi hoise.",
+      "expected": [
+        "nausea",
+        "vomiting"
+      ],
+      "actual": [
+        "nausea",
+        "vomiting"
+      ],
+      "issues": [
+        "subject:nausea",
+        "subject:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-banglish-089",
+      "language": "banglish",
+      "category": "negation",
+      "text": "Gola betha nai, amar nak bondho.",
+      "expected": [
+        "sore-throat",
+        "blocked-nose"
+      ],
+      "actual": [
+        "sore-throat",
+        "blocked-nose"
+      ],
+      "issues": [
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-banglish-091",
+      "language": "banglish",
+      "category": "negation",
+      "text": "Na amar matha betha ache na jor ache.",
+      "expected": [
+        "headache",
+        "fever"
+      ],
+      "actual": [
+        "headache",
+        "fever"
+      ],
+      "issues": [
+        "assertion:headache"
+      ]
+    },
+    {
+      "id": "holdout-banglish-092",
+      "language": "banglish",
+      "category": "negation",
+      "text": "Amar ga chulkay na.",
+      "expected": [
+        "skin-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-itch",
+        "assertion:skin-itch",
+        "temporal:skin-itch",
+        "subject:skin-itch"
+      ]
+    },
+    {
+      "id": "holdout-banglish-095",
+      "language": "banglish",
+      "category": "temporal",
+      "text": "Amar kashi ekhon ar nai.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "assertion:cough",
+        "temporal:cough"
+      ]
+    },
+    {
+      "id": "holdout-banglish-099",
+      "language": "banglish",
+      "category": "temporal",
+      "text": "Age kane betha chilo amar, ekhon nai.",
+      "expected": [
+        "ear-pain",
+        "ear-pain"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "subject:ear-pain",
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-100",
+      "language": "banglish",
+      "category": "temporal",
+      "text": "Ami ১৫ minit dhore bomi bomi feel kortesi.",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "vomiting",
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "duration:nausea",
+        "extra:vomiting",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-banglish-104",
+      "language": "banglish",
+      "category": "multiple",
+      "text": "Matha betha ar jor, tar sathe kashi amar.",
+      "expected": [
+        "headache",
+        "fever",
+        "cough"
+      ],
+      "actual": [
+        "headache",
+        "fever",
+        "cough"
+      ],
+      "issues": [
+        "subject:headache",
+        "subject:fever",
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-banglish-105",
+      "language": "banglish",
+      "category": "multiple",
+      "text": "Amar pet betha plus bomi bomi lagche.",
+      "expected": [
+        "abdominal-pain",
+        "nausea"
+      ],
+      "actual": [
+        "abdominal-pain",
+        "vomiting",
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "extra:vomiting",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-banglish-106",
+      "language": "banglish",
+      "category": "multiple",
+      "text": "Ami pith o ghare betha pacchi.",
+      "expected": [
+        "back-pain",
+        "neck-pain"
+      ],
+      "actual": [
+        "neck-pain"
+      ],
+      "issues": [
+        "miss:back-pain",
+        "assertion:back-pain",
+        "temporal:back-pain",
+        "subject:back-pain"
+      ]
+    },
+    {
+      "id": "holdout-banglish-108",
+      "language": "banglish",
+      "category": "multiple",
+      "text": "Pipasha lagche, abar amar mukho shukai jacche.",
+      "expected": [
+        "thirst",
+        "dry-mouth"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:thirst",
+        "assertion:thirst",
+        "temporal:thirst",
+        "subject:thirst",
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-banglish-109",
+      "language": "banglish",
+      "category": "multiple",
+      "text": "Amar buk dhorfor kortese ar gham hocche.",
+      "expected": [
+        "palpitations",
+        "sweating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:palpitations",
+        "assertion:palpitations",
+        "temporal:palpitations",
+        "subject:palpitations",
+        "miss:sweating",
+        "assertion:sweating",
+        "temporal:sweating",
+        "subject:sweating"
+      ]
+    },
+    {
+      "id": "holdout-banglish-111",
+      "language": "banglish",
+      "category": "subject",
+      "text": "Apu shokal theke kashi ditesi.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-banglish-113",
+      "language": "banglish",
+      "category": "subject",
+      "text": "Amader basar bachchar fushkuri hoise.",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-banglish-114",
+      "language": "banglish",
+      "category": "subject",
+      "text": "Bhaiyar matha betha, amar kashi.",
+      "expected": [
+        "headache",
+        "cough"
+      ],
+      "actual": [
+        "headache",
+        "cough"
+      ],
+      "issues": [
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-banglish-115",
+      "language": "banglish",
+      "category": "subject",
+      "text": "Amar choto bhai er jor, ami shudhu jiggesh kortesi.",
+      "expected": [
+        "fever"
+      ],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-banglish-117",
+      "language": "banglish",
+      "category": "ambiguity",
+      "text": "Matha amar kemon jani kore.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-banglish-118",
+      "language": "banglish",
+      "category": "ambiguity",
+      "text": "Amar shoril ta dhoyra ashe na.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-banglish-119",
+      "language": "banglish",
+      "category": "ambiguity",
+      "text": "Amar buke osposto oshosti.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-banglish-120",
+      "language": "banglish",
+      "category": "ambiguity",
+      "text": "Chamray problem hocche amar.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-banglish-121",
+      "language": "banglish",
+      "category": "ambiguity",
+      "text": "Amar pet e oshosti lagche.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-banglish-122",
+      "language": "banglish",
+      "category": "ambiguity",
+      "text": "Amar mukh gola pani pani chay, bujhte partesi na konta.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-banglish-124",
+      "language": "banglish",
+      "category": "negative",
+      "text": "jor kore amar kaj korio na.",
+      "expected": [],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "extra:fever"
+      ]
+    },
+    {
+      "id": "holdout-banglish-133",
+      "language": "banglish",
+      "category": "negative",
+      "text": "Jor shobder banan ki?",
+      "expected": [],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "extra:fever"
+      ]
+    },
+    {
+      "id": "holdout-mixed-005",
+      "language": "mixed",
+      "category": "single",
+      "text": "My চোখ চুলকাচ্ছে so much.",
+      "expected": [
+        "eye-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-mixed-007",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার eyes keep watering.",
+      "expected": [
+        "watery-eyes"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:watery-eyes",
+        "assertion:watery-eyes",
+        "temporal:watery-eyes",
+        "subject:watery-eyes"
+      ]
+    },
+    {
+      "id": "holdout-mixed-009",
+      "language": "mixed",
+      "category": "single",
+      "text": "Chokh betha amar when I look left.",
+      "expected": [
+        "eye-pain"
+      ],
+      "actual": [
+        "eye-pain"
+      ],
+      "issues": [
+        "subject:eye-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-011",
+      "language": "mixed",
+      "category": "single",
+      "text": "I hear a ringing কানের ভিতর।",
+      "expected": [
+        "ear-ringing"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-ringing",
+        "assertion:ear-ringing",
+        "temporal:ear-ringing",
+        "subject:ear-ringing"
+      ]
+    },
+    {
+      "id": "holdout-mixed-012",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar ear er ভিতর চুলকায়।",
+      "expected": [
+        "ear-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-itch",
+        "assertion:ear-itch",
+        "temporal:ear-itch",
+        "subject:ear-itch"
+      ]
+    },
+    {
+      "id": "holdout-mixed-013",
+      "language": "mixed",
+      "category": "single",
+      "text": "My nak দিয়ে পানি পড়ছে constantly.",
+      "expected": [
+        "runny-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:runny-nose",
+        "assertion:runny-nose",
+        "temporal:runny-nose",
+        "subject:runny-nose"
+      ]
+    },
+    {
+      "id": "holdout-mixed-014",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar nose ta blocked at night.",
+      "expected": [
+        "blocked-nose"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:blocked-nose",
+        "assertion:blocked-nose",
+        "temporal:blocked-nose",
+        "subject:blocked-nose"
+      ]
+    },
+    {
+      "id": "holdout-mixed-016",
+      "language": "mixed",
+      "category": "single",
+      "text": "My নাকটা keeps itching.",
+      "expected": [
+        "nose-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:nose-itch",
+        "assertion:nose-itch",
+        "temporal:nose-itch",
+        "subject:nose-itch"
+      ]
+    },
+    {
+      "id": "holdout-mixed-017",
+      "language": "mixed",
+      "category": "single",
+      "text": "Gola betha amar especially while speaking.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-mixed-019",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar voice ta vanga vanga today.",
+      "expected": [
+        "hoarse-voice"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hoarse-voice",
+        "assertion:hoarse-voice",
+        "temporal:hoarse-voice",
+        "subject:hoarse-voice"
+      ]
+    },
+    {
+      "id": "holdout-mixed-023",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar chest e ektu ব্যথা.",
+      "expected": [
+        "chest-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:chest-pain",
+        "assertion:chest-pain",
+        "temporal:chest-pain",
+        "subject:chest-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-024",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার breathing e kosto হচ্ছে।",
+      "expected": [
+        "breathlessness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:breathlessness",
+        "assertion:breathlessness",
+        "temporal:breathlessness",
+        "subject:breathlessness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-028",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার gham হচ্ছে while sitting.",
+      "expected": [
+        "sweating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sweating",
+        "assertion:sweating",
+        "temporal:sweating",
+        "subject:sweating"
+      ]
+    },
+    {
+      "id": "holdout-mixed-030",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার শরীর very weak লাগে।",
+      "expected": [
+        "weakness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:weakness",
+        "assertion:weakness",
+        "temporal:weakness",
+        "subject:weakness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-031",
+      "language": "mixed",
+      "category": "single",
+      "text": "Feeling bomi bomi after breakfast.",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "vomiting",
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "extra:vomiting",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-mixed-033",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার belly pain হচ্ছে।",
+      "expected": [
+        "abdominal-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:abdominal-pain",
+        "assertion:abdominal-pain",
+        "temporal:abdominal-pain",
+        "subject:abdominal-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-034",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar pet feels bloated.",
+      "expected": [
+        "bloating"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:bloating",
+        "assertion:bloating",
+        "temporal:bloating",
+        "subject:bloating"
+      ]
+    },
+    {
+      "id": "holdout-mixed-035",
+      "language": "mixed",
+      "category": "single",
+      "text": "খাওয়ার পর heartburn hocche amar.",
+      "expected": [
+        "heartburn"
+      ],
+      "actual": [
+        "heartburn"
+      ],
+      "issues": [
+        "subject:heartburn"
+      ]
+    },
+    {
+      "id": "holdout-mixed-039",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার appetite একদম নেই।",
+      "expected": [
+        "appetite-loss"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:appetite-loss",
+        "assertion:appetite-loss",
+        "temporal:appetite-loss",
+        "subject:appetite-loss"
+      ]
+    },
+    {
+      "id": "holdout-mixed-040",
+      "language": "mixed",
+      "category": "single",
+      "text": "I feel পিপাসা all afternoon.",
+      "expected": [
+        "thirst"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:thirst",
+        "assertion:thirst",
+        "temporal:thirst",
+        "subject:thirst"
+      ]
+    },
+    {
+      "id": "holdout-mixed-041",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar mukh খুব শুকিয়ে যাচ্ছে।",
+      "expected": [
+        "dry-mouth"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-mixed-042",
+      "language": "mixed",
+      "category": "single",
+      "text": "The দাঁত ব্যথা is mine.",
+      "expected": [
+        "toothache"
+      ],
+      "actual": [
+        "toothache"
+      ],
+      "issues": [
+        "subject:toothache"
+      ]
+    },
+    {
+      "id": "holdout-mixed-043",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar gums e ব্যথা।",
+      "expected": [
+        "gum-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:gum-pain",
+        "assertion:gum-pain",
+        "temporal:gum-pain",
+        "subject:gum-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-044",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার মুখে একটা ulcer উঠেছে।",
+      "expected": [
+        "mouth-ulcer"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:mouth-ulcer",
+        "assertion:mouth-ulcer",
+        "temporal:mouth-ulcer",
+        "subject:mouth-ulcer"
+      ]
+    },
+    {
+      "id": "holdout-mixed-045",
+      "language": "mixed",
+      "category": "single",
+      "text": "My skin চুলকাচ্ছে।",
+      "expected": [
+        "skin-itch"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-itch",
+        "assertion:skin-itch",
+        "temporal:skin-itch",
+        "subject:skin-itch"
+      ]
+    },
+    {
+      "id": "holdout-mixed-046",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar skin e ফুসকুড়ি.",
+      "expected": [
+        "skin-rash"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-rash",
+        "assertion:skin-rash",
+        "temporal:skin-rash",
+        "subject:skin-rash"
+      ]
+    },
+    {
+      "id": "holdout-mixed-047",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার skin is dry and rough.",
+      "expected": [
+        "dry-skin"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dry-skin",
+        "assertion:dry-skin",
+        "temporal:dry-skin",
+        "subject:dry-skin"
+      ]
+    },
+    {
+      "id": "holdout-mixed-048",
+      "language": "mixed",
+      "category": "single",
+      "text": "My ত্বক is swollen.",
+      "expected": [
+        "skin-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:skin-swelling",
+        "assertion:skin-swelling",
+        "temporal:skin-swelling",
+        "subject:skin-swelling"
+      ]
+    },
+    {
+      "id": "holdout-mixed-052",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar shoulder e ব্যথা when carrying things.",
+      "expected": [
+        "shoulder-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:shoulder-pain",
+        "assertion:shoulder-pain",
+        "temporal:shoulder-pain",
+        "subject:shoulder-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-053",
+      "language": "mixed",
+      "category": "single",
+      "text": "এই knee pain টা আমার.",
+      "expected": [
+        "knee-pain"
+      ],
+      "actual": [
+        "knee-pain"
+      ],
+      "issues": [
+        "subject:knee-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-054",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar joints sokto feel kore.",
+      "expected": [
+        "joint-stiffness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:joint-stiffness",
+        "assertion:joint-stiffness",
+        "temporal:joint-stiffness",
+        "subject:joint-stiffness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-055",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার muscles ache.",
+      "expected": [
+        "muscle-ache"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:muscle-ache",
+        "assertion:muscle-ache",
+        "temporal:muscle-ache",
+        "subject:muscle-ache"
+      ]
+    },
+    {
+      "id": "holdout-mixed-056",
+      "language": "mixed",
+      "category": "single",
+      "text": "A muscle cramp, আমার পেশিতে টান।",
+      "expected": [
+        "muscle-cramp"
+      ],
+      "actual": [
+        "muscle-cramp",
+        "muscle-cramp"
+      ],
+      "issues": [
+        "subject:muscle-cramp",
+        "extra:muscle-cramp"
+      ]
+    },
+    {
+      "id": "holdout-mixed-059",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার hand ফুলে গেছে।",
+      "expected": [
+        "hand-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:hand-swelling",
+        "assertion:hand-swelling",
+        "temporal:hand-swelling",
+        "subject:hand-swelling"
+      ]
+    },
+    {
+      "id": "holdout-mixed-060",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar foot looks swollen.",
+      "expected": [
+        "foot-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:foot-swelling",
+        "assertion:foot-swelling",
+        "temporal:foot-swelling",
+        "subject:foot-swelling"
+      ]
+    },
+    {
+      "id": "holdout-mixed-061",
+      "language": "mixed",
+      "category": "single",
+      "text": "প্রস্রাব করলে আমার burning feel হয়।",
+      "expected": [
+        "urinary-burning"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:urinary-burning",
+        "assertion:urinary-burning",
+        "temporal:urinary-burning",
+        "subject:urinary-burning"
+      ]
+    },
+    {
+      "id": "holdout-mixed-062",
+      "language": "mixed",
+      "category": "single",
+      "text": "Ami urinate korte jai ঘনঘন।",
+      "expected": [
+        "frequent-urination"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:frequent-urination",
+        "assertion:frequent-urination",
+        "temporal:frequent-urination",
+        "subject:frequent-urination"
+      ]
+    },
+    {
+      "id": "holdout-mixed-063",
+      "language": "mixed",
+      "category": "single",
+      "text": "আমার ঘুম আসতে trouble হচ্ছে।",
+      "expected": [
+        "sleep-difficulty"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleep-difficulty",
+        "assertion:sleep-difficulty",
+        "temporal:sleep-difficulty",
+        "subject:sleep-difficulty"
+      ]
+    },
+    {
+      "id": "holdout-mixed-064",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar sleepy লাগে during lecture.",
+      "expected": [
+        "sleepiness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleepiness",
+        "assertion:sleepiness",
+        "temporal:sleepiness",
+        "subject:sleepiness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-065",
+      "language": "mixed",
+      "category": "single",
+      "text": "Amar restless লাগছে।",
+      "expected": [
+        "restlessness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:restlessness",
+        "assertion:restlessness",
+        "temporal:restlessness",
+        "subject:restlessness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-069",
+      "language": "mixed",
+      "category": "typo",
+      "text": "গলা sore thorat er moto.",
+      "expected": [
+        "sore-throat"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "subject:sore-throat"
+      ]
+    },
+    {
+      "id": "holdout-mixed-071",
+      "language": "mixed",
+      "category": "typo",
+      "text": "Amar bomi vhaab hocche, can't focus.",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "vomiting"
+      ],
+      "issues": [
+        "miss:nausea",
+        "assertion:nausea",
+        "temporal:nausea",
+        "subject:nausea",
+        "extra:vomiting"
+      ]
+    },
+    {
+      "id": "holdout-mixed-073",
+      "language": "mixed",
+      "category": "typo",
+      "text": "Amar মাথা ghurtesse, feeling dizy.",
+      "expected": [
+        "dizziness"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:dizziness",
+        "assertion:dizziness",
+        "temporal:dizziness",
+        "subject:dizziness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-075",
+      "language": "mixed",
+      "category": "typo",
+      "text": "Amar বুক ধড়ফর kortese.",
+      "expected": [
+        "palpitations"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:palpitations",
+        "assertion:palpitations",
+        "temporal:palpitations",
+        "subject:palpitations"
+      ]
+    },
+    {
+      "id": "holdout-mixed-076",
+      "language": "mixed",
+      "category": "typo",
+      "text": "My kan e বেথা হচ্ছে।",
+      "expected": [
+        "ear-pain"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-077",
+      "language": "mixed",
+      "category": "typo",
+      "text": "Ami sneezz korchi বার বার।",
+      "expected": [
+        "sneezing"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sneezing",
+        "assertion:sneezing",
+        "temporal:sneezing",
+        "subject:sneezing"
+      ]
+    },
+    {
+      "id": "holdout-mixed-080",
+      "language": "mixed",
+      "category": "negation",
+      "text": "No buke betha, only বুক চাপ।",
+      "expected": [
+        "chest-pain",
+        "chest-tightness"
+      ],
+      "actual": [
+        "chest-pain",
+        "chest-tightness"
+      ],
+      "issues": [
+        "subject:chest-pain",
+        "subject:chest-tightness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-083",
+      "language": "mixed",
+      "category": "negation",
+      "text": "Gola betha nai but আমার nose running.",
+      "expected": [
+        "sore-throat",
+        "runny-nose"
+      ],
+      "actual": [
+        "sore-throat"
+      ],
+      "issues": [
+        "subject:sore-throat",
+        "miss:runny-nose",
+        "assertion:runny-nose",
+        "temporal:runny-nose",
+        "subject:runny-nose"
+      ]
+    },
+    {
+      "id": "holdout-mixed-086",
+      "language": "mixed",
+      "category": "negation",
+      "text": "My chokh betha nai, শুধু itch হচ্ছে।",
+      "expected": [
+        "eye-pain",
+        "eye-itch"
+      ],
+      "actual": [
+        "eye-pain"
+      ],
+      "issues": [
+        "miss:eye-itch",
+        "assertion:eye-itch",
+        "temporal:eye-itch",
+        "subject:eye-itch"
+      ]
+    },
+    {
+      "id": "holdout-mixed-090",
+      "language": "mixed",
+      "category": "temporal",
+      "text": "Bomi bhab amar last 30 মিনিট।",
+      "expected": [
+        "nausea"
+      ],
+      "actual": [
+        "nausea"
+      ],
+      "issues": [
+        "subject:nausea"
+      ]
+    },
+    {
+      "id": "holdout-mixed-092",
+      "language": "mixed",
+      "category": "temporal",
+      "text": "Yesterday kane betha chilo, আজ নেই।",
+      "expected": [
+        "ear-pain",
+        "ear-pain"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "subject:ear-pain",
+        "miss:ear-pain",
+        "assertion:ear-pain",
+        "temporal:ear-pain",
+        "subject:ear-pain"
+      ]
+    },
+    {
+      "id": "holdout-mixed-093",
+      "language": "mixed",
+      "category": "temporal",
+      "text": "Amar কাশি comes and goes.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "temporal:cough"
+      ]
+    },
+    {
+      "id": "holdout-mixed-095",
+      "language": "mixed",
+      "category": "temporal",
+      "text": "Amar muscle e টান dhorse for 2 minutes.",
+      "expected": [
+        "muscle-cramp"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:muscle-cramp",
+        "assertion:muscle-cramp",
+        "temporal:muscle-cramp",
+        "subject:muscle-cramp",
+        "duration:muscle-cramp"
+      ]
+    },
+    {
+      "id": "holdout-mixed-097",
+      "language": "mixed",
+      "category": "temporal",
+      "text": "I have ঘুমের অসুবিধা for one week.",
+      "expected": [
+        "sleep-difficulty"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:sleep-difficulty",
+        "assertion:sleep-difficulty",
+        "temporal:sleep-difficulty",
+        "subject:sleep-difficulty",
+        "duration:sleep-difficulty"
+      ]
+    },
+    {
+      "id": "holdout-mixed-098",
+      "language": "mixed",
+      "category": "multiple",
+      "text": "Amar dry cough with গলা শুকিয়ে যায়।",
+      "expected": [
+        "dry-cough",
+        "dry-throat"
+      ],
+      "actual": [
+        "dry-cough"
+      ],
+      "issues": [
+        "miss:dry-throat",
+        "assertion:dry-throat",
+        "temporal:dry-throat",
+        "subject:dry-throat"
+      ]
+    },
+    {
+      "id": "holdout-mixed-100",
+      "language": "mixed",
+      "category": "multiple",
+      "text": "Ami ক্লান্ত ar weak feel kortesi.",
+      "expected": [
+        "fatigue",
+        "weakness"
+      ],
+      "actual": [
+        "fatigue"
+      ],
+      "issues": [
+        "miss:weakness",
+        "assertion:weakness",
+        "temporal:weakness",
+        "subject:weakness"
+      ]
+    },
+    {
+      "id": "holdout-mixed-102",
+      "language": "mixed",
+      "category": "multiple",
+      "text": "My কানে ব্যথা and ringing.",
+      "expected": [
+        "ear-pain",
+        "ear-ringing"
+      ],
+      "actual": [
+        "ear-pain"
+      ],
+      "issues": [
+        "miss:ear-ringing",
+        "assertion:ear-ringing",
+        "temporal:ear-ringing",
+        "subject:ear-ringing"
+      ]
+    },
+    {
+      "id": "holdout-mixed-103",
+      "language": "mixed",
+      "category": "multiple",
+      "text": "Amar hat ফুলছে and jhinjhin kore.",
+      "expected": [
+        "hand-swelling",
+        "tingling"
+      ],
+      "actual": [
+        "tingling"
+      ],
+      "issues": [
+        "miss:hand-swelling",
+        "assertion:hand-swelling",
+        "temporal:hand-swelling",
+        "subject:hand-swelling"
+      ]
+    },
+    {
+      "id": "holdout-mixed-105",
+      "language": "mixed",
+      "category": "multiple",
+      "text": "Fever আছে আমার সাথে কাশি also.",
+      "expected": [
+        "fever",
+        "cough"
+      ],
+      "actual": [
+        "fever",
+        "cough"
+      ],
+      "issues": [
+        "subject:fever"
+      ]
+    },
+    {
+      "id": "holdout-mixed-107",
+      "language": "mixed",
+      "category": "subject",
+      "text": "Amar father er মাথা ব্যথা.",
+      "expected": [
+        "headache"
+      ],
+      "actual": [
+        "headache"
+      ],
+      "issues": [
+        "subject:headache"
+      ]
+    },
+    {
+      "id": "holdout-mixed-108",
+      "language": "mixed",
+      "category": "subject",
+      "text": "My বোন coughing today.",
+      "expected": [
+        "cough"
+      ],
+      "actual": [
+        "cough"
+      ],
+      "issues": [
+        "subject:cough"
+      ]
+    },
+    {
+      "id": "holdout-mixed-109",
+      "language": "mixed",
+      "category": "subject",
+      "text": "আমার uncle's foot is swollen.",
+      "expected": [
+        "foot-swelling"
+      ],
+      "actual": [],
+      "issues": [
+        "miss:foot-swelling",
+        "assertion:foot-swelling",
+        "temporal:foot-swelling",
+        "subject:foot-swelling"
+      ]
+    },
+    {
+      "id": "holdout-mixed-110",
+      "language": "mixed",
+      "category": "subject",
+      "text": "My friend's দাঁত ব্যথা, amar mukh dry.",
+      "expected": [
+        "toothache",
+        "dry-mouth"
+      ],
+      "actual": [
+        "toothache"
+      ],
+      "issues": [
+        "miss:dry-mouth",
+        "assertion:dry-mouth",
+        "temporal:dry-mouth",
+        "subject:dry-mouth"
+      ]
+    },
+    {
+      "id": "holdout-mixed-111",
+      "language": "mixed",
+      "category": "ambiguity",
+      "text": "আমার head feels off balance or floaty.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-mixed-112",
+      "language": "mixed",
+      "category": "ambiguity",
+      "text": "Shoril ta feels worn out.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-mixed-113",
+      "language": "mixed",
+      "category": "ambiguity",
+      "text": "My chest e অস্বস্তি।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-mixed-114",
+      "language": "mixed",
+      "category": "ambiguity",
+      "text": "Amar skin feels irritated.",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-mixed-115",
+      "language": "mixed",
+      "category": "ambiguity",
+      "text": "My পেটে কিছু একটা weird লাগছে।",
+      "expected": [],
+      "actual": [],
+      "issues": [
+        "ambiguity"
+      ]
+    },
+    {
+      "id": "holdout-mixed-119",
+      "language": "mixed",
+      "category": "negative",
+      "text": "Show me Bangla synonyms for the word fever.",
+      "expected": [],
+      "actual": [
+        "fever"
+      ],
+      "issues": [
+        "extra:fever"
+      ]
+    },
+    {
+      "id": "holdout-mixed-123",
+      "language": "mixed",
+      "category": "negative",
+      "text": "Matha ghora phrase ta translate into English.",
+      "expected": [],
+      "actual": [
+        "dizziness"
+      ],
+      "issues": [
+        "extra:dizziness"
+      ]
+    }
+  ],
+  "privacySafeCounters": {
+    "requests": 554,
+    "invalid": 0,
+    "unknown": 280,
+    "ambiguous": 0,
+    "clarification": 288,
+    "unsupportedLanguage": 5,
+    "budgetExceeded": 0,
+    "unmatchedTokenCount": 2458,
+    "comparisons": 905,
+    "durationMs": 566.8096809999806
+  }
+}
