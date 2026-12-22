@@ -470,3 +470,6 @@
 @media (forced-colors: active) {
   .drawerNav a:focus-visible, .menuLogout:focus-visible { outline-color: Highlight; }
 }
+
+:global(body:has(#hcc-home)) .header,
+:global(body:has(#hcc-home)) .footer { background: #e3eeeb !important; }

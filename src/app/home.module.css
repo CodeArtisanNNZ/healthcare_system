@@ -826,3 +826,13 @@
 @media (forced-colors: active) {
   .anatomyDetails summary:focus-visible, .serviceCard:focus-visible { outline-color: Highlight; }
 }
+
+/* Solid low-gloss sage faces from the existing palette make the raised
+   moulded edges legible. Emergency red and photos remain untouched. */
+.hero { background: #edf5ef; }
+.services { background: #e6f1e9; }
+.serviceCard { background-color: #ebf3f0; }
+.outlineCta { background-color: #e3f0e8; }
+@media (hover: hover) {
+  .serviceCard:hover { background-color: #f1f8f4; }
+}

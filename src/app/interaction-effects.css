@@ -4,28 +4,33 @@
 :root {
   /* A soft moulded edge plus a short directional contact shadow is the
      material: no gloss, gradient sheen, translucency or extra palette. */
-  --hc-matte-card: inset 1px 1px 1px rgb(255 255 255 / .66),
-    inset -1px -1px 2px rgb(18 59 58 / .15),
-    -3px -3px 8px rgb(255 255 255 / .28),
-    2px 3px 4px rgb(18 59 58 / .16), 7px 9px 15px rgb(18 59 58 / .16);
-  --hc-matte-card-hover: inset 1px 1px 1px rgb(255 255 255 / .72),
-    inset -1px -1px 2px rgb(18 59 58 / .16),
-    -3px -3px 8px rgb(255 255 255 / .30),
-    2px 4px 5px rgb(18 59 58 / .19), 8px 10px 16px rgb(18 59 58 / .19);
-  --hc-matte-control: inset 1px 1px 1px rgb(255 255 255 / .48),
-    inset -1px -1px 1px rgb(18 59 58 / .24),
-    -2px -2px 5px rgb(255 255 255 / .26),
-    1px 2px 3px rgb(18 59 58 / .21), 4px 5px 8px rgb(18 59 58 / .17);
-  --hc-matte-inset: inset 2px 3px 5px rgb(18 59 58 / .24),
-    inset 1px 1px 1px rgb(18 59 58 / .22),
-    inset -2px -2px 4px rgb(255 255 255 / .58),
-    0 1px 1px rgb(255 255 255 / .38);
-  --hc-matte-dark: inset 1px 1px 1px rgb(255 255 255 / .21),
-    inset -1px -1px 2px rgb(11 47 46 / .26),
-    2px 3px 4px rgb(11 47 46 / .30), 4px 6px 10px rgb(11 47 46 / .28);
-  --hc-matte-icon: inset 1px 1px 2px rgb(255 255 255 / .57),
-    inset -1px -1px 1px rgb(18 59 58 / .15),
-    1px 2px 4px rgb(18 59 58 / .17);
+  --hc-matte-card: inset 1px 2px 1px rgb(255 255 255 / .72),
+    inset -1px -1px 1px rgb(18 59 58 / .18),
+    -3px -3px 9px rgb(255 255 255 / .27),
+    0 4px 0 rgb(18 59 58 / .13), 0 5px 1px rgb(18 59 58 / .20),
+    5px 9px 13px rgb(18 59 58 / .20);
+  --hc-matte-card-hover: inset 1px 2px 1px rgb(255 255 255 / .78),
+    inset -1px -1px 1px rgb(18 59 58 / .18),
+    -3px -3px 9px rgb(255 255 255 / .30),
+    0 4px 0 rgb(18 59 58 / .15), 0 5px 1px rgb(18 59 58 / .22),
+    6px 11px 15px rgb(18 59 58 / .22);
+  --hc-matte-control: inset 1px 2px 1px rgb(255 255 255 / .51),
+    inset -1px -1px 1px rgb(18 59 58 / .25),
+    -2px -2px 5px rgb(255 255 255 / .25),
+    0 3px 0 rgb(18 59 58 / .23), 0 4px 1px rgb(18 59 58 / .20),
+    3px 7px 9px rgb(18 59 58 / .21);
+  --hc-matte-inset: inset 3px 4px 7px rgb(18 59 58 / .29),
+    inset 1px 2px 1px rgb(18 59 58 / .30),
+    inset -2px -2px 3px rgb(255 255 255 / .71),
+    0 1px 1px rgb(255 255 255 / .40);
+  --hc-matte-dark: inset 1px 2px 1px rgb(255 255 255 / .22),
+    inset -1px -1px 1px rgb(11 47 46 / .30),
+    0 4px 0 rgb(11 47 46 / .42), 0 5px 1px rgb(11 47 46 / .32),
+    4px 8px 11px rgb(11 47 46 / .31);
+  --hc-matte-icon: inset 1px 2px 1px rgb(255 255 255 / .65),
+    inset -1px -1px 1px rgb(18 59 58 / .17),
+    0 2px 0 rgb(18 59 58 / .17), 0 3px 1px rgb(18 59 58 / .13),
+    2px 4px 6px rgb(18 59 58 / .18);
   --hc-matte-ease: cubic-bezier(.22,.75,.28,1);
 }
 
@@ -349,7 +354,7 @@ input[type="checkbox"], input[type="radio"], input[type="range"] {
 }
 :is(input, select):not([type="hidden"],[type="checkbox"],[type="radio"],
   [type="range"],[type="color"],[type="file"],[type="submit"],[type="button"],
-  [type="reset"],[data-hc-native-control]) { border-radius: 16px; }
+  [type="reset"],[data-hc-native-control]) { border-radius: 999px; }
 :where(input, select, textarea):not([data-hc-native-control]):focus-visible {
   outline: 2px solid #08756d;
   outline-offset: 3px;
