@@ -332,3 +332,9 @@
 
 .search, .sellerCard { box-shadow: var(--hc-matte-card); }
 .search textarea { box-shadow: var(--hc-matte-inset); }
+
+.search, .sellerCard, .search textarea {
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}

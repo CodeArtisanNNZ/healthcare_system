@@ -836,3 +836,13 @@
 @media (hover: hover) {
   .serviceCard:hover { background-color: #f1f8f4; }
 }
+
+/* Grain only on actual moulded material, never the clinical photos or
+   emergency banner. It sits behind the lettering and glyphs. */
+.page, .hero, .services, .serviceCard, .serviceMark, .stepNumber,
+.solidCta, .outlineCta, .recordsCta, .records, .recordType,
+.anatomyDetails summary {
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}

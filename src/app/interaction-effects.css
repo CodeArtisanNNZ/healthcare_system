@@ -364,3 +364,33 @@ input[type="checkbox"], input[type="radio"], input[type="range"] {
     outline-color: Highlight;
   }
 }
+
+/* Fine static ceramic aggregate. One 128px alpha tile, repeated at native
+   CSS-pixel scale. The existing background colors remain visible underneath;
+   text, logos, photos and clinical graphics are never filtered or overlaid. */
+:root { --hc-grain: url("/images/matte-grain.png"); }
+body, main,
+.card, .aware-about, .callout, .aware-shell, .admin-doctor-filters,
+.table-wrap, .empty, .portal-nav a, .icon, .hc-action-glyph,
+.hc-segmented[data-selection],
+:is(.button, .hc-action-button, a[data-hc-tactile], button[type="submit"]):not(
+  [data-hc-native-control], .hc-emergency-control,
+  [data-action="emergency"], [href="/emergency"], [href^="tel:"],
+  [class*="emergency" i], [class*="urgent" i], [class*="danger" i]
+),
+:is(input, select, textarea):not([type="hidden"], [type="file"],
+  [type="checkbox"], [type="radio"], [type="range"], [type="color"],
+  [type="submit"], [type="button"], [type="reset"], [type="image"],
+  [data-hc-native-control]) {
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}
+.hc-segmented[data-selection]::before {
+  background-image: var(--hc-grain);
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  :root { --hc-grain: none; }
+}

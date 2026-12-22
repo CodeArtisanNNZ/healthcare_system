@@ -14,3 +14,11 @@
 }
 .metrics > div, .segment, .selected { box-shadow: var(--hc-matte-inset); }
 .segment button[aria-pressed=true], .nav a, .editLink { box-shadow: var(--hc-matte-control); }
+
+/* Preserve medical colors and leave the actual anatomical atlas untextured. */
+.space, .clock, .records, .summary > div, .measurements > div,
+.metrics > div, .segment {
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}

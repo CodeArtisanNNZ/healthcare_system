@@ -738,3 +738,12 @@
   .composer { box-shadow: var(--hc-matte-card) !important; }
   .locationField select, .inputRow textarea { box-shadow: var(--hc-matte-inset) !important; }
 }
+
+/* Do not texture emergency resources, diagrams or chat text itself. */
+.shell, .composer,
+.resultCard:not(.emergencyResources .resultCard),
+.locationField select, .quickPrompts button {
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}

@@ -473,3 +473,11 @@
 
 :global(body:has(#hcc-home)) .header,
 :global(body:has(#hcc-home)) .footer { background: #e3eeeb !important; }
+
+.header, .footer, .menuPanel, .accountButton, .menuButton, .drawerClose,
+:global(body:has(#hcc-home)) .header,
+:global(body:has(#hcc-home)) .footer {
+  background-image: var(--hc-grain) !important;
+  background-repeat: repeat !important;
+  background-size: 128px 128px !important;
+}
