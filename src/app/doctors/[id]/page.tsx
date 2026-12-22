@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -39,7 +40,7 @@ export default async function DoctorProfile({
   const image = await fileUrl("directory-images", doctor.image_path);
 
   return (
-    <div className="container section">
+    <PageContainer>
       <Link className="button secondary" href="/doctors">← Back to doctors</Link>
       <Heading eyebrow={specialty} title={doctor.full_name}>
         {doctor.hospital_name || doctor.location || "Healthcare Central doctor profile"}
@@ -84,6 +85,6 @@ export default async function DoctorProfile({
           </Link>
         </div>
       </article>
-    </div>
+    </PageContainer>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import type { ReactNode } from "react";
+import { Button, type ButtonVariant } from "./design-system";
 import type { FormAction } from "@/lib/form-state";
 
 export function ActionForm({
@@ -11,6 +12,7 @@ export function ActionForm({
   pendingLabel = "Please wait…",
   confirm,
   className = "stack",
+  variant = "primary",
 }: {
   action: FormAction;
   children: ReactNode;
@@ -18,6 +20,7 @@ export function ActionForm({
   pendingLabel?: string;
   confirm?: string;
   className?: string;
+  variant?: ButtonVariant;
 }) {
   const [state, submit, pending] = useActionState(action, {});
 
@@ -42,14 +45,15 @@ export function ActionForm({
         )}
       </div>
 
-      <button
+      <Button
+        variant={variant}
         className={pending ? "hc-button-pending" : undefined}
         disabled={pending}
         type="submit"
       >
         {pending && <span className="hc-mini-spinner" aria-hidden="true" />}
         <span>{pending ? pendingLabel : label}</span>
-      </button>
+      </Button>
     </form>
   );
 }

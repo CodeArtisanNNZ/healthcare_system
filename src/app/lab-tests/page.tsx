@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import { requireUser } from "@/lib/auth";
 import { directory, queryParams, type Params } from "@/lib/data";
 import { DirectoryCard, Empty, Heading, Pager, Search } from "@/components/ui";
@@ -13,7 +14,7 @@ export default async function LabTestsPage({
   const rows = await directory("lab_tests", q, page, location);
 
   return (
-    <div className="container section">
+    <PageContainer>
       <Heading title="Lab tests & diagnostic centres" eyebrow="HEALTHCARE DIRECTORY">
         Browse available diagnostic tests and the centres that provide them, or search by test, laboratory or location.
       </Heading>
@@ -49,6 +50,6 @@ export default async function LabTestsPage({
         location={location}
         path="/lab-tests"
       />
-    </div>
+    </PageContainer>
   );
 }

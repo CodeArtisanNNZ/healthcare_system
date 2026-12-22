@@ -1,3 +1,4 @@
+import { Card } from "@/components/design-system";
 import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
 import { getLanguage } from "@/lib/language";
@@ -13,7 +14,7 @@ export default async function Login({
   const bn = language === "bn";
 
   return (
-    <section className="auth card">
+    <Card as="section" className="auth">
       <p className="eyebrow">{bn ? "আবার স্বাগতম" : "WELCOME BACK"}</p>
 
       <h1>
@@ -64,6 +65,6 @@ export default async function Login({
           {bn ? "অ্যাকাউন্ট তৈরি করুন" : "Create an account"}
         </Link>
       </p>
-    </section>
+    </Card>
   );
 }

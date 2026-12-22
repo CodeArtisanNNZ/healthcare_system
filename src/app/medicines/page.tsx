@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
@@ -19,7 +20,7 @@ export default async function Medicines({
     typeof params.q === "string" ? params.q.trim().slice(0, 1_000) : "";
 
   return (
-    <div className={`container section ${styles.page}`}>
+    <PageContainer className={styles.page}>
       <Link className={styles.back} href="/patient">
         ← {bn ? "ড্যাশবোর্ডে ফিরুন" : "Back to dashboard"}
       </Link>
@@ -41,6 +42,6 @@ export default async function Medicines({
       </section>
 
       <LiveMedicines initialQuery={initialQuery} language={language} />
-    </div>
+    </PageContainer>
   );
 }

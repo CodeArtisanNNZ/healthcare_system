@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import { requireUser } from "@/lib/auth";
 import { directory, lookups, queryParams, type Params } from "@/lib/data";
 import { healthcareLocations } from "@/lib/locations";
@@ -20,7 +21,7 @@ export default async function DoctorsPage({
   );
 
   return (
-    <div className="container section">
+    <PageContainer>
       <Heading title="Doctors" eyebrow="HEALTHCARE DIRECTORY">
         Search by doctor name, specialty, symptom or Dhaka area. Exact names are ranked first and close spellings are matched automatically.
       </Heading>
@@ -77,6 +78,6 @@ export default async function DoctorsPage({
         path="/doctors"
         filters={{ specialty }}
       />
-    </div>
+    </PageContainer>
   );
 }

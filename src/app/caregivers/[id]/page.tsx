@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { z } from "zod";
@@ -29,7 +30,7 @@ export default async function CaregiverProfile({
   const image = await fileUrl("directory-images", caregiver.image_path);
 
   return (
-    <div className="container section">
+    <PageContainer>
       <Link className="button secondary" href="/caregivers">
         ← Back to caregiver support
       </Link>
@@ -107,6 +108,6 @@ export default async function CaregiverProfile({
           </Link>
         </div>
       </article>
-    </div>
+    </PageContainer>
   );
 }

@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
@@ -65,7 +66,7 @@ export default async function CaregiverRequestPage({
     .slice(0, 10);
 
   return (
-    <div className="container section">
+    <PageContainer>
       <p>
         <Link className="button secondary" href={`/caregivers?lang=${language}`}>
           {bn ? "← কেয়ারগিভার সেবা" : "← Caregiver services"}
@@ -261,6 +262,6 @@ export default async function CaregiverRequestPage({
           {bn ? "আমার কেয়ারগিভার অনুরোধগুলো দেখুন" : "View my caregiver requests"}
         </Link>
       </p>
-    </div>
+    </PageContainer>
   );
 }

@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { GlassIcon, type IconKind } from "@/components/design-system";
 import styles from "./admin-shell.module.css";
 
+const groupIcons: Record<string, IconKind> = {"/admin":"grid","/admin/appointments":"appointment","/admin/caregiver-requests":"care","/admin/chats":"assistant","/admin/doctors":"doctor","/admin/hospitals":"hospital","/admin/caregivers":"care","/admin/ambulances":"emergency","/admin/lab_tests":"lab","/admin/medicines":"medicine","/admin/medicine_offers":"medicine","/admin/users":"profile","/admin/specialties":"grid","/admin/symptom_rules":"settings"};
 const groups = [
   { title: "Workspace", links: [["/admin", "Overview", "▦"], ["/admin/appointments", "Appointments", "▤"], ["/admin/caregiver-requests", "Care requests", "♡"], ["/admin/chats", "Patient chats", "▢"]] },
   { title: "Healthcare directory", links: [["/admin/doctors", "Doctors", "✚"], ["/admin/hospitals", "Hospitals", "▥"], ["/admin/caregivers", "Caregivers", "♡"], ["/admin/ambulances", "Ambulances", "✚"], ["/admin/lab_tests", "Lab tests", "◉"], ["/admin/medicines", "Medicines", "◈"], ["/admin/medicine_offers", "Medicine offers", "◇"]] },
@@ -27,7 +29,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {groups.map(group => {
               const links = group.links.filter(([, label]) => label.toLowerCase().includes(search.trim().toLowerCase()));
               if (!links.length) return null;
-              return <div className={styles.group} key={group.title}><p>{group.title}</p>{links.map(([href,label,glyph]) => <Link className={pathname === href ? styles.active : styles.navLink} aria-current={pathname === href ? "page" : undefined} key={href} href={href} onClick={() => {setExpanded(false); setSearch("");}}><span aria-hidden="true">{glyph}</span>{label}</Link>)}</div>;
+              return <div className={styles.group} key={group.title}><p>{group.title}</p>{links.map(([href,label]) => <Link className={pathname === href ? styles.active : styles.navLink} aria-current={pathname === href ? "page" : undefined} key={href} href={href} onClick={() => {setExpanded(false); setSearch("");}}><GlassIcon kind={groupIcons[href] || "grid"}/>{label}</Link>)}</div>;
             })}
             {!groups.some(group => group.links.some(([,label]) => label.toLowerCase().includes(search.trim().toLowerCase()))) && <p className={styles.noMatch}>No matching section.</p>}
           </nav>

@@ -11,10 +11,8 @@
   align-items: stretch;
   padding: 42px;
   border: 1px solid #d6e5e1;
-  border-radius: 28px;
-  background:
-    radial-gradient(circle at 88% 14%, rgba(24, 145, 135, 0.12), transparent 25%),
-    linear-gradient(145deg, #f8fbfa, #e9f3f0);
+  border-radius: var(--hc-radius-card);
+  background: var(--hc-panel);
   box-shadow: 0 20px 54px rgba(28, 87, 81, 0.08);
 }
 
@@ -38,7 +36,7 @@
   max-width: 650px;
   margin: 12px 0 14px;
   color: #143f3b;
-  font-size: clamp(38px, 4.8vw, 58px);
+  font-size: var(--hc-hero-size);
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
@@ -232,7 +230,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border: 1px solid #dce8e5;
-  border-radius: 18px;
+  border-radius: var(--hc-radius-card);
   overflow: hidden;
   background: #ffffff;
 }
@@ -332,7 +330,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   border: 1px solid #dce8e5;
-  border-radius: 18px;
+  border-radius: var(--hc-radius-card);
   overflow: hidden;
   background: #ffffff;
 }
@@ -405,7 +403,7 @@
 .scheduleChips span {
   padding: 7px 10px;
   border: 1px solid #d4e4e0;
-  border-radius: 999px;
+  border-radius: var(--hc-radius-button);
   background: #f4f9f7;
   color: #416762;
   font-size: 10px;
@@ -427,7 +425,7 @@
   min-height: 170px;
   padding: 20px;
   border: 1px solid #dbe7e4;
-  border-radius: 18px;
+  border-radius: var(--hc-radius-card);
   background: #fbfdfc;
 }
 
@@ -618,15 +616,18 @@
 .heroGuide, .situationCard, .compareGrid, .providerCard, .finalCta {
   box-shadow: var(--hc-matte-card);
 }
-.situationCard, .providerCard { border-radius: 18px; }
+.situationCard, .providerCard { border-radius: var(--hc-radius-card); }
 .iconBox, .compareIcon, .cardTag, .scheduleChips span, .quickNumber {
   box-shadow: var(--hc-matte-control);
 }
 .primaryAction, .secondaryAction {
-  border-radius: 999px;
+  border-radius: var(--hc-radius-button);
   box-shadow: var(--hc-matte-control);
 }
 .primaryAction:active, .secondaryAction:active { box-shadow: var(--hc-matte-inset); }
 @media (hover: hover) {
   .situationCard:hover { box-shadow: var(--hc-matte-card-hover); }
 }
+
+@container hc-workspace (max-width: 900px) { .hero {grid-template-columns: minmax(0,1fr); padding: var(--hc-space-5); } .page { width:100%; padding-top:0; } }
+@container hc-workspace (max-width: 640px) { .situationGrid,.compareGrid,.steps,.providerGrid{grid-template-columns:minmax(0,1fr)} .finalCta{flex-direction:column;align-items:flex-start} .hero{padding:var(--hc-space-4)} }

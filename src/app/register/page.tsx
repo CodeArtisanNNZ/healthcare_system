@@ -1,3 +1,4 @@
+import { Card } from "@/components/design-system";
 import Link from "next/link";
 import { ActionForm } from "@/components/action-form";
 import { getLanguage } from "@/lib/language";
@@ -12,7 +13,7 @@ export default async function Register({
   const bn = language === "bn";
 
   return (
-    <section className="auth card">
+    <Card as="section" className="auth">
       <p className="eyebrow">
         {bn ? "আপনার স্বাস্থ্যসেবা এখান থেকে শুরু" : "YOUR HEALTHCARE STARTS HERE"}
       </p>
@@ -73,6 +74,6 @@ export default async function Register({
         {bn ? "আগে থেকেই অ্যাকাউন্ট আছে? " : "Already registered? "}
         <Link href="/login">{bn ? "লগ ইন করুন" : "Sign in"}</Link>
       </p>
-    </section>
+    </Card>
   );
 }

@@ -1,3 +1,4 @@
+import { PageContainer } from "@/components/design-system";
 import { requireUser } from "@/lib/auth";
 import { supabase } from "@/lib/supabase/server";
 import { Heading, DirectoryCard, Empty } from "@/components/ui";
@@ -12,7 +13,7 @@ export default async function Doctor() {
     .maybeSingle();
   if (error) throw new Error(error.message);
   return (
-    <div className="container section">
+    <PageContainer>
       <Heading eyebrow="DOCTOR PORTAL" title={`Welcome, ${user.full_name}.`}>
         Your professional directory profile.
       </Heading>
@@ -28,6 +29,6 @@ export default async function Doctor() {
         Contact your administrator to update directory details. Appointment
         management and access to patient records are not part of this portal.
       </p>
-    </div>
+    </PageContainer>
   );
 }

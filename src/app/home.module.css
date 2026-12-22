@@ -3,18 +3,18 @@
   --muted: #45615b;
   --accent: #185f50;
   --border: #d7e5df;
-  --paper: #fbfdfa;
+  --paper: var(--hc-page-bg);
   background: var(--paper);
   color: var(--ink);
 }
 
 .container {
-  width: min(1160px, calc(100% - 80px));
+  width: min(var(--hc-section-width), calc(100% - 48px));
   margin-inline: auto;
 }
 
 .hero {
-  background: radial-gradient(ellipse at top, #f7fbf8 0%, #edf5ef 86%);
+  background: #edf5ef;
   padding-block: clamp(42px, 6vw, 84px);
 }
 
@@ -30,7 +30,7 @@
   overflow: hidden;
   aspect-ratio: 1.48;
   border: 1px solid #ccded2;
-  border-radius: 18px;
+  border-radius: var(--hc-radius-card);
   background: #d9e7dc;
 }
 
@@ -41,7 +41,7 @@
 
 .heroCopy h1 {
   margin-bottom: 22px;
-  font-size: clamp(3.25rem, 5.2vw, 5.4rem);
+  font-size: var(--hc-hero-size);
   line-height: 0.99;
   letter-spacing: -0.059em;
 }
@@ -181,7 +181,7 @@
   margin-top: clamp(32px, 5.6vw, 72px);
   padding-block: clamp(32px, 5.2vw, 74px);
   scroll-margin-top: 94px;
-  background: linear-gradient(115deg, #e6f1e9, #c8dfd1);
+  background: #e6f1e9;
   color: var(--ink);
 }
 
@@ -671,7 +671,7 @@
 
 .stickyActionsInner {
   display: flex;
-  width: min(1160px, calc(100% - 80px));
+  width: min(var(--hc-section-width), calc(100% - 48px));
   margin: 0 auto;
   align-items: center;
   justify-content: flex-end;
@@ -851,18 +851,18 @@
 
 /* Matte ceramic home surfaces; keep every card, image and existing fill. */
 .heroPhoto, .servicesPhoto { box-shadow: var(--hc-matte-card); }
-.solidCta, .outlineCta, .recordsCta { border-radius: 999px; }
+.solidCta, .outlineCta, .recordsCta { border-radius: var(--hc-radius-button); }
 .outlineCta { box-shadow: var(--hc-matte-control); }
 .serviceCard {
-  border-radius: 18px;
+  border-radius: var(--hc-radius-card);
   box-shadow: var(--hc-matte-card);
 }
 .serviceMark, .stepNumber { box-shadow: var(--hc-matte-control); }
-.serviceMark { border-radius: 11px; }
+.serviceMark { border-radius: var(--hc-radius-control); }
 .stickyActions { box-shadow: 0 5px 12px rgb(18 59 58 / .12); }
 .records { border-radius: 22px; box-shadow: var(--hc-matte-card); }
 .recordType { border-radius: 14px; box-shadow: var(--hc-matte-dark); }
-.anatomyDetails summary { border-radius: 999px; box-shadow: var(--hc-matte-control); }
+.anatomyDetails summary { border-radius: var(--hc-radius-button); box-shadow: var(--hc-matte-control); }
 .anatomyDetails[open] summary { box-shadow: var(--hc-matte-inset); }
 @media (hover: hover) {
   .serviceCard:hover { box-shadow: var(--hc-matte-card-hover); }

@@ -330,5 +330,5 @@
   .loadingDot { animation: none; }
 }
 
-.search, .sellerCard { box-shadow: var(--hc-matte-card); }
+.search, .sellerCard { box-shadow: var(--hc-matte-card); border-radius: var(--hc-radius-card); }
 .search textarea { box-shadow: var(--hc-matte-inset); }

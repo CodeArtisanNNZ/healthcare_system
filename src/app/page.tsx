@@ -3,12 +3,13 @@ import Link from "next/link";
 import { currentUser } from "@/lib/auth";
 import { getLanguage } from "@/lib/language";
 import { AnatomyViewer } from "./anatomy-viewer";
+import { GlassIcon, type IconKind } from "@/components/design-system";
 import styles from "./home.module.css";
 
 const services = [
   {
     href: "/doctors",
-    mark: "+",
+    icon: "doctor",
     title: ["Find a doctor", "ডাক্তার খুঁজুন"],
     description: [
       "Search by name, specialty or area.",
@@ -17,7 +18,7 @@ const services = [
   },
   {
     href: "/hospitals",
-    mark: "H",
+    icon: "hospital",
     title: ["Hospitals", "হাসপাতাল"],
     description: [
       "Browse facilities and departments.",
@@ -26,7 +27,7 @@ const services = [
   },
   {
     href: "/lab-tests",
-    mark: "≡",
+    icon: "lab",
     title: ["Lab tests", "ল্যাব টেস্ট"],
     description: [
       "Look up tests and diagnostic centres.",
@@ -35,7 +36,7 @@ const services = [
   },
   {
     href: "/caregivers",
-    mark: "⌂",
+    icon: "care",
     title: ["Home care", "হোম কেয়ার"],
     description: [
       "Explore nursing and caregiver support.",
@@ -44,7 +45,7 @@ const services = [
   },
   {
     href: "/medicines",
-    mark: "−",
+    icon: "medicine",
     title: ["Medicine search", "ওষুধ খুঁজুন"],
     description: [
       "Compare listings across pharmacies.",
@@ -53,7 +54,7 @@ const services = [
   },
   {
     href: "/patient#assistant-title",
-    mark: "?",
+    icon: "assistant",
     title: ["Symptom guidance", "উপসর্গ নিয়ে সহায়তা"],
     description: [
       "Describe symptoms and explore where to seek care.",
@@ -189,11 +190,9 @@ export default async function Home({
             </p>
           </div>
           <div className={styles.serviceGrid}>
-            {services.map(({ href, title, description, mark }) => (
+            {services.map(({ href, title, description, icon }) => (
               <Link key={href} href={href} className={styles.serviceCard}>
-                <span className={styles.serviceMark} aria-hidden="true">
-                  {mark}
-                </span>
+                <GlassIcon kind={icon as IconKind} className={styles.serviceMark}/>
                 <h3>{localized(title)}</h3>
                 <p>{localized(description)}</p>
                 <span className={styles.serviceArrow} aria-hidden="true">
