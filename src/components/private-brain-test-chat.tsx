@@ -45,7 +45,7 @@ function PrivateBrainTestChat({language}:{language:"en"|"bn"}){
   <div className={styles.heading}>
    <span className={styles.label}>PRIVATE • SYNTHETIC TEST</span><h2 id="private-brain-title">HCC Brain language test</h2>
    <p className={styles.headingCopy}>English, বাংলা and Banglish vocabulary matching only. Use invented examples, never personal medical information.</p>
-   <p className={styles.privateBrainSource}><strong>Knowledge source:</strong> Expanded bundled lexical training set (unreviewed). Saved Brain Studio edits are not connected to this test. Clinical evaluation is disabled.</p>
+   <p className={styles.privateBrainSource}><strong>Knowledge source:</strong> Expanded multilingual observation vocabulary (original, unreviewed lexical labels). Saved Brain Studio edits are not connected to this test. Clinical evaluation is disabled.</p>
   </div>
   <div className={styles.chatWindow} aria-live="polite">
    {turns.map(turn=><div key={turn.id}>

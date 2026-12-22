@@ -1,0 +1,3873 @@
+{
+  "scope": "Independently authored synthetic lexical observation utterances only; not clinical or patient validation",
+  "method": "Before evaluation, exact deterministic reconciliation of normalized code, English canonical, English alias and explicit consolidation map; hyphen/space normalized. No fuzzy/semantic inference, no relabeling, unresolved labels counted as misses. Strict emitted-mention scores include uncertain extra mentions; alternatives separately scored. Matched-only context. Warm in-process sequential latency, not HTTP.",
+  "fixtures": [
+    {
+      "file": "brain-v2-independent-holdout.json",
+      "sha256": "e8dfaa06bba7a6623ccadf329a8e179a8db79c0996b3ec038a5b586bb406edc1",
+      "authorMethod": "Independently hand-authored 96 distinct synthetic utterances before evaluation; 32 each EN, BN, Banglish. No implementation, other authors' new vocabulary, or own trunk shard consulted. Labels represent explicitly described lexical observations only, not diagnoses, patient reports, medical advice or clinical evidence. Expected labels are familiar stable lexical slugs or plain canonical English descriptions chosen before evaluation; unknown/ambiguous/negative have no asserted expected code. Do not alter labels after observing outputs; semantically equivalent code mapping may be frozen before measuring.",
+      "cases": 96
+    },
+    {
+      "file": "brain-v2-trunk-independent-holdout.json",
+      "sha256": "920359ae9baebb792bd1d507c62a2ef2e16e04c0fc4511c463e2af9e740be8d4",
+      "authorMethod": "Independently authored synthetic lexical evaluation cases without consulting V2 vocabulary/engine/other shards. Twenty cases each in English, Bangla, Banglish; labels represent intended observations, not diagnoses; negation and historical context marked when explicit. Ambiguous inputs have no asserted observation and require clarification. Ordinary negative examples intentionally resemble medical vocabulary in nonmedical contexts. Canonical slugs are provisional semantic labels for independent reconciliation.",
+      "cases": 60
+    }
+  ],
+  "cases": 156,
+  "labelReconciliationHash": "809f44246a88da00fb16def9d82b39e713cf6e65533121af07e34a84f9b0f7a1",
+  "labelReconciliation": {
+    "distinctLabels": 105,
+    "unmappedOrAmbiguousDistinct": 21,
+    "unmappedOrAmbiguousExpectedOccurrences": 30,
+    "entries": [
+      {
+        "label": "abdominal-cramping",
+        "code": "abdominal-cramping",
+        "status": "exact",
+        "candidateCodes": [
+          "abdominal-cramping"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "acid-regurgitation",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "appetite-loss",
+        "code": "appetite-loss",
+        "status": "exact",
+        "candidateCodes": [
+          "appetite-loss"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "bloating",
+        "code": "bloating",
+        "status": "exact",
+        "candidateCodes": [
+          "bloating"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "blocked-nose",
+        "code": "blocked-nose",
+        "status": "exact",
+        "candidateCodes": [
+          "blocked-nose"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "blood-in-stool",
+        "code": "blood-in-stool",
+        "status": "exact",
+        "candidateCodes": [
+          "blood-in-stool"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "blood-in-urine",
+        "code": "blood-in-urine",
+        "status": "exact",
+        "candidateCodes": [
+          "blood-in-urine"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "blurred-vision",
+        "code": "blurred-vision",
+        "status": "exact",
+        "candidateCodes": [
+          "blurred-vision"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "breathlessness",
+        "code": "breathlessness",
+        "status": "exact",
+        "candidateCodes": [
+          "breathlessness"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "broken nails",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "bruising",
+        "code": "bruising",
+        "status": "exact",
+        "candidateCodes": [
+          "bruising"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "chest-pain",
+        "code": "chest-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "chest-pain"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "chest-tightness",
+        "code": "chest-tightness",
+        "status": "exact",
+        "candidateCodes": [
+          "chest-tightness"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "chills",
+        "code": "chills",
+        "status": "exact",
+        "candidateCodes": [
+          "chills"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "cloudy-urine",
+        "code": "cloudy-urine",
+        "status": "exact",
+        "candidateCodes": [
+          "cloudy-urine"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "constipation",
+        "code": "constipation",
+        "status": "exact",
+        "candidateCodes": [
+          "constipation"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "cough",
+        "code": "cough",
+        "status": "exact",
+        "candidateCodes": [
+          "cough"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "cracked lips",
+        "code": "cracked-lips",
+        "status": "exact",
+        "candidateCodes": [
+          "cracked-lips"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "diarrhea",
+        "code": "diarrhea",
+        "status": "exact",
+        "candidateCodes": [
+          "diarrhea"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "difficulty concentrating",
+        "code": "difficulty-concentrating",
+        "status": "exact",
+        "candidateCodes": [
+          "difficulty-concentrating"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "difficulty maintaining balance",
+        "code": "difficulty-balancing",
+        "status": "exact",
+        "candidateCodes": [
+          "difficulty-balancing"
+        ],
+        "methods": [
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "difficulty remembering words",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "difficulty-swallowing",
+        "code": "difficulty-swallowing",
+        "status": "exact",
+        "candidateCodes": [
+          "difficulty-swallowing"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "dizziness",
+        "code": "dizziness",
+        "status": "exact",
+        "candidateCodes": [
+          "dizziness"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "double vision",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "dropping objects",
+        "code": "dropping-objects",
+        "status": "exact",
+        "candidateCodes": [
+          "dropping-objects"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "dry-cough",
+        "code": "dry-cough",
+        "status": "exact",
+        "candidateCodes": [
+          "dry-cough"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "dry-skin",
+        "code": "dry-skin",
+        "status": "exact",
+        "candidateCodes": [
+          "dry-skin"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "dry-throat",
+        "code": "dry-throat",
+        "status": "exact",
+        "candidateCodes": [
+          "dry-throat"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "ear discharge",
+        "code": "ear-discharge",
+        "status": "exact",
+        "candidateCodes": [
+          "ear-discharge"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "ear fullness",
+        "code": "ear-fullness",
+        "status": "exact",
+        "candidateCodes": [
+          "ear-fullness"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "ear-pain",
+        "code": "ear-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "ear-pain"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "ear-ringing",
+        "code": "ear-ringing",
+        "status": "exact",
+        "candidateCodes": [
+          "ear-ringing"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias"
+        ]
+      },
+      {
+        "label": "early-satiety",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "excessive-belching",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "eye-itch",
+        "code": "eye-itch",
+        "status": "exact",
+        "candidateCodes": [
+          "eye-itch"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "eye-pain",
+        "code": "eye-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "eye-pain"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "eye-redness",
+        "code": "eye-redness",
+        "status": "exact",
+        "candidateCodes": [
+          "eye-redness"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias"
+        ]
+      },
+      {
+        "label": "fatigue",
+        "code": "fatigue",
+        "status": "exact",
+        "candidateCodes": [
+          "fatigue"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "fever",
+        "code": "fever",
+        "status": "exact",
+        "candidateCodes": [
+          "fever"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "foot-swelling",
+        "code": "foot-swelling",
+        "status": "exact",
+        "candidateCodes": [
+          "foot-swelling"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "foreign-body-sensation-in-throat",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "frequent-urination",
+        "code": "frequent-urination",
+        "status": "exact",
+        "candidateCodes": [
+          "frequent-urination"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "gum-pain",
+        "code": "gum-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "gum-pain"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "hair loss",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "hand tremor",
+        "code": "hand-tremor",
+        "status": "exact",
+        "candidateCodes": [
+          "hand-tremor"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "head-pressure",
+        "code": "head-pressure",
+        "status": "exact",
+        "candidateCodes": [
+          "head-pressure"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "headache",
+        "code": "headache",
+        "status": "exact",
+        "candidateCodes": [
+          "headache"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "heartburn",
+        "code": "heartburn",
+        "status": "exact",
+        "candidateCodes": [
+          "heartburn"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "heavy menstrual bleeding",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "hoarse-voice",
+        "code": "hoarse-voice",
+        "status": "exact",
+        "candidateCodes": [
+          "hoarse-voice"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "incomplete-bowel-evacuation",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "intermittent-urine-stream",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "irregular menstrual timing",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "itchy-throat",
+        "code": "itchy-throat",
+        "status": "exact",
+        "candidateCodes": [
+          "itchy-throat"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "joint clicking",
+        "code": "joint-clicking",
+        "status": "exact",
+        "candidateCodes": [
+          "joint-clicking"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "joint-stiffness",
+        "code": "joint-stiffness",
+        "status": "exact",
+        "candidateCodes": [
+          "joint-stiffness"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "knee-pain",
+        "code": "knee-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "knee-pain"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "light sensitivity",
+        "code": "light-sensitivity",
+        "status": "exact",
+        "candidateCodes": [
+          "light-sensitivity"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "lightheadedness",
+        "code": "lightheadedness",
+        "status": "exact",
+        "candidateCodes": [
+          "lightheadedness"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "loss of smell",
+        "code": "loss-of-smell",
+        "status": "exact",
+        "candidateCodes": [
+          "loss-of-smell"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "loss-of-smell",
+        "code": "loss-of-smell",
+        "status": "exact",
+        "candidateCodes": [
+          "loss-of-smell"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "memory difficulty",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "menstrual spotting",
+        "code": "menstrual-spotting",
+        "status": "exact",
+        "candidateCodes": [
+          "menstrual-spotting"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "mouth-ulcer",
+        "code": "mouth-ulcer",
+        "status": "exact",
+        "candidateCodes": [
+          "mouth-ulcer"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "muscle-cramp",
+        "code": "muscle-cramp",
+        "status": "exact",
+        "candidateCodes": [
+          "muscle-cramp"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "nail splitting",
+        "code": "nail-splitting",
+        "status": "exact",
+        "candidateCodes": [
+          "nail-splitting"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "nausea",
+        "code": "nausea",
+        "status": "exact",
+        "candidateCodes": [
+          "nausea"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "neck-pain",
+        "code": "neck-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "neck-pain"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "night-sweating",
+        "code": "night-sweating",
+        "status": "exact",
+        "candidateCodes": [
+          "night-sweating"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "nocturia",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "nosebleed",
+        "code": "nosebleed",
+        "status": "exact",
+        "candidateCodes": [
+          "nosebleed"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "numbness",
+        "code": "numbness",
+        "status": "exact",
+        "candidateCodes": [
+          "numbness"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "painful-swallowing",
+        "code": "painful-swallowing",
+        "status": "exact",
+        "candidateCodes": [
+          "painful-swallowing"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "palpitations",
+        "code": "palpitations",
+        "status": "exact",
+        "candidateCodes": [
+          "palpitations"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "post-void-dribbling",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "productive-cough",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "reduced hearing",
+        "code": "reduced-hearing",
+        "status": "exact",
+        "candidateCodes": [
+          "reduced-hearing"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "reduced range of joint movement",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "runny-nose",
+        "code": "runny-nose",
+        "status": "exact",
+        "candidateCodes": [
+          "runny-nose"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "scalp itching",
+        "code": "scalp-itch",
+        "status": "exact",
+        "candidateCodes": [
+          "scalp-itch"
+        ],
+        "methods": [
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "sensitivity to light",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "shoulder-pain",
+        "code": "shoulder-pain",
+        "status": "exact",
+        "candidateCodes": [
+          "shoulder-pain"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "skin blister",
+        "code": "skin-blister",
+        "status": "exact",
+        "candidateCodes": [
+          "skin-blister"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code"
+        ]
+      },
+      {
+        "label": "skin peeling",
+        "code": "skin-peeling",
+        "status": "exact",
+        "candidateCodes": [
+          "skin-peeling"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "skin-itch",
+        "code": "skin-itch",
+        "status": "exact",
+        "candidateCodes": [
+          "skin-itch"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "skin-rash",
+        "code": "skin-rash",
+        "status": "exact",
+        "candidateCodes": [
+          "skin-rash"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "skipped-heartbeats",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "sleep-difficulty",
+        "code": "sleep-difficulty",
+        "status": "exact",
+        "candidateCodes": [
+          "sleep-difficulty"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "sleepiness",
+        "code": "sleepiness",
+        "status": "exact",
+        "candidateCodes": [
+          "sleepiness"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "sneezing",
+        "code": "sneezing",
+        "status": "exact",
+        "candidateCodes": [
+          "sneezing"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "sore-throat",
+        "code": "sore-throat",
+        "status": "exact",
+        "candidateCodes": [
+          "sore-throat"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "thirst",
+        "code": "thirst",
+        "status": "exact",
+        "candidateCodes": [
+          "thirst"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "throat-clearing",
+        "code": "throat-clearing",
+        "status": "exact",
+        "candidateCodes": [
+          "throat-clearing"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "tingling",
+        "code": "tingling",
+        "status": "exact",
+        "candidateCodes": [
+          "tingling"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "toothache",
+        "code": "toothache",
+        "status": "exact",
+        "candidateCodes": [
+          "toothache"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "unsteady walking",
+        "code": "unsteady-walking",
+        "status": "exact",
+        "candidateCodes": [
+          "unsteady-walking"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "upper-abdominal-burning",
+        "code": "upper-abdominal-burning",
+        "status": "exact",
+        "candidateCodes": [
+          "upper-abdominal-burning"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "urinary-burning",
+        "code": "urinary-burning",
+        "status": "exact",
+        "candidateCodes": [
+          "urinary-burning"
+        ],
+        "methods": [
+          "code"
+        ]
+      },
+      {
+        "label": "urinary-hesitancy",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "urinary-incontinence",
+        "code": null,
+        "status": "unmapped",
+        "candidateCodes": [],
+        "methods": []
+      },
+      {
+        "label": "vomiting",
+        "code": "vomiting",
+        "status": "exact",
+        "candidateCodes": [
+          "vomiting"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "watery-eyes",
+        "code": "watery-eyes",
+        "status": "exact",
+        "candidateCodes": [
+          "watery-eyes"
+        ],
+        "methods": [
+          "code",
+          "consolidated-code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "weak-urine-stream",
+        "code": "weak-urine-stream",
+        "status": "exact",
+        "candidateCodes": [
+          "weak-urine-stream"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      },
+      {
+        "label": "wheezing",
+        "code": "wheezing",
+        "status": "exact",
+        "candidateCodes": [
+          "wheezing"
+        ],
+        "methods": [
+          "code",
+          "english-alias",
+          "english-canonical"
+        ]
+      }
+    ]
+  },
+  "baseline": {
+    "version": "V1 original trainingVocabulary, default preparePilotAnalyzer options on shared implementation",
+    "concepts": 80,
+    "aliases": 499,
+    "contentHash": "5294cf0aa5406519d1339664d75cac70e44cd85c89999fb89e597aee224d66e6",
+    "overall": {
+      "cases": 156,
+      "goldMentions": 162,
+      "tp": 32,
+      "fp": 7,
+      "fn": 130,
+      "unmappedExpected": 30,
+      "negative": 12,
+      "negativeFP": 2,
+      "unknown": 2,
+      "unknownClarified": 2,
+      "clarificationN": 8,
+      "clarificationOK": 8,
+      "clarificationCases": 127,
+      "assertionN": 32,
+      "assertionOK": 31,
+      "temporalN": 32,
+      "temporalOK": 30,
+      "subjectN": 32,
+      "subjectOK": 19,
+      "ambiguityN": 3,
+      "ambiguityOK": 0,
+      "clinicalLeaks": 0,
+      "precision": 0.820513,
+      "recall": 0.197531,
+      "f1": 0.318408,
+      "negativeFPR": 0.166667,
+      "assertionOnMatched": 0.96875,
+      "temporalOnMatched": 0.9375,
+      "subjectOnMatched": 0.59375,
+      "clarificationAccuracy": 1,
+      "clarificationRate": 0.814103,
+      "unknownClarificationAccuracy": 1,
+      "ambiguityAlternativeCoverage": 0,
+      "averageMs": 2.544,
+      "medianMs": 0.847,
+      "p95Ms": 8.405,
+      "p99Ms": 49.543
+    },
+    "byLanguage": {
+      "en": {
+        "cases": 52,
+        "goldMentions": 53,
+        "tp": 4,
+        "fp": 2,
+        "fn": 49,
+        "unmappedExpected": 13,
+        "negative": 4,
+        "negativeFP": 1,
+        "unknown": 1,
+        "unknownClarified": 1,
+        "clarificationN": 3,
+        "clarificationOK": 3,
+        "clarificationCases": 48,
+        "assertionN": 4,
+        "assertionOK": 4,
+        "temporalN": 4,
+        "temporalOK": 4,
+        "subjectN": 4,
+        "subjectOK": 4,
+        "ambiguityN": 1,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.666667,
+        "recall": 0.075472,
+        "f1": 0.135593,
+        "negativeFPR": 0.25,
+        "assertionOnMatched": 1,
+        "temporalOnMatched": 1,
+        "subjectOnMatched": 1,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.923077,
+        "unknownClarificationAccuracy": 1,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 3.732,
+        "medianMs": 0.979,
+        "p95Ms": 21.64,
+        "p99Ms": 68.448
+      },
+      "bn": {
+        "cases": 52,
+        "goldMentions": 52,
+        "tp": 14,
+        "fp": 2,
+        "fn": 38,
+        "unmappedExpected": 9,
+        "negative": 4,
+        "negativeFP": 0,
+        "unknown": 1,
+        "unknownClarified": 1,
+        "clarificationN": 3,
+        "clarificationOK": 3,
+        "clarificationCases": 40,
+        "assertionN": 14,
+        "assertionOK": 13,
+        "temporalN": 14,
+        "temporalOK": 13,
+        "subjectN": 14,
+        "subjectOK": 6,
+        "ambiguityN": 1,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.875,
+        "recall": 0.269231,
+        "f1": 0.411765,
+        "negativeFPR": 0,
+        "assertionOnMatched": 0.928571,
+        "temporalOnMatched": 0.928571,
+        "subjectOnMatched": 0.428571,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.769231,
+        "unknownClarificationAccuracy": 1,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 1.865,
+        "medianMs": 0.721,
+        "p95Ms": 4.112,
+        "p99Ms": 49.543
+      },
+      "banglish": {
+        "cases": 52,
+        "goldMentions": 57,
+        "tp": 14,
+        "fp": 3,
+        "fn": 43,
+        "unmappedExpected": 8,
+        "negative": 4,
+        "negativeFP": 1,
+        "unknown": 0,
+        "unknownClarified": 0,
+        "clarificationN": 2,
+        "clarificationOK": 2,
+        "clarificationCases": 39,
+        "assertionN": 14,
+        "assertionOK": 14,
+        "temporalN": 14,
+        "temporalOK": 13,
+        "subjectN": 14,
+        "subjectOK": 9,
+        "ambiguityN": 1,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.823529,
+        "recall": 0.245614,
+        "f1": 0.378378,
+        "negativeFPR": 0.25,
+        "assertionOnMatched": 1,
+        "temporalOnMatched": 0.928571,
+        "subjectOnMatched": 0.642857,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.75,
+        "unknownClarificationAccuracy": null,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 2.034,
+        "medianMs": 1.014,
+        "p95Ms": 4.86,
+        "p99Ms": 20.453
+      }
+    },
+    "byFixture": {
+      "brain-v2-independent-holdout.json": {
+        "cases": 96,
+        "goldMentions": 94,
+        "tp": 16,
+        "fp": 3,
+        "fn": 78,
+        "unmappedExpected": 13,
+        "negative": 3,
+        "negativeFP": 2,
+        "unknown": 2,
+        "unknownClarified": 2,
+        "clarificationN": 5,
+        "clarificationOK": 5,
+        "clarificationCases": 82,
+        "assertionN": 16,
+        "assertionOK": 16,
+        "temporalN": 16,
+        "temporalOK": 14,
+        "subjectN": 16,
+        "subjectOK": 14,
+        "ambiguityN": 3,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.842105,
+        "recall": 0.170213,
+        "f1": 0.283186,
+        "negativeFPR": 0.666667,
+        "assertionOnMatched": 1,
+        "temporalOnMatched": 0.875,
+        "subjectOnMatched": 0.875,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.854167,
+        "unknownClarificationAccuracy": 1,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 3.079,
+        "medianMs": 0.877,
+        "p95Ms": 9.654,
+        "p99Ms": 68.448
+      },
+      "brain-v2-trunk-independent-holdout.json": {
+        "cases": 60,
+        "goldMentions": 68,
+        "tp": 16,
+        "fp": 4,
+        "fn": 52,
+        "unmappedExpected": 17,
+        "negative": 9,
+        "negativeFP": 0,
+        "unknown": 0,
+        "unknownClarified": 0,
+        "clarificationN": 3,
+        "clarificationOK": 3,
+        "clarificationCases": 45,
+        "assertionN": 16,
+        "assertionOK": 15,
+        "temporalN": 16,
+        "temporalOK": 16,
+        "subjectN": 16,
+        "subjectOK": 5,
+        "ambiguityN": 0,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.8,
+        "recall": 0.235294,
+        "f1": 0.363636,
+        "negativeFPR": 0,
+        "assertionOnMatched": 0.9375,
+        "temporalOnMatched": 1,
+        "subjectOnMatched": 0.3125,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.75,
+        "unknownClarificationAccuracy": null,
+        "ambiguityAlternativeCoverage": null,
+        "averageMs": 1.686,
+        "medianMs": 0.83,
+        "p95Ms": 4.955,
+        "p99Ms": 20.453
+      }
+    },
+    "failures": [
+      {
+        "id": "v2-independent-001",
+        "unmatchedExpected": [
+          "headache"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-002",
+        "unmatchedExpected": [
+          "head-pressure"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-003",
+        "unmatchedExpected": [
+          "blurred-vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-004",
+        "unmatchedExpected": [
+          "double vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-005",
+        "unmatchedExpected": [
+          "light sensitivity"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-007",
+        "unmatchedExpected": [
+          "ear-ringing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-008",
+        "unmatchedExpected": [
+          "ear discharge"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-009",
+        "unmatchedExpected": [
+          "reduced hearing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-010",
+        "unmatchedExpected": [
+          "nosebleed"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-011",
+        "unmatchedExpected": [
+          "blocked-nose"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-012",
+        "unmatchedExpected": [
+          "loss of smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-013",
+        "unmatchedExpected": [
+          "sore-throat",
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-014",
+        "unmatchedExpected": [
+          "mouth-ulcer"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-015",
+        "unmatchedExpected": [
+          "skin-itch"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-016",
+        "unmatchedExpected": [
+          "skin-rash"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-017",
+        "unmatchedExpected": [
+          "skin peeling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-018",
+        "unmatchedExpected": [
+          "hair loss"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-019",
+        "unmatchedExpected": [
+          "nail splitting"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-020",
+        "unmatchedExpected": [
+          "knee-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-021",
+        "unmatchedExpected": [
+          "neck-pain",
+          "shoulder-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-022",
+        "unmatchedExpected": [
+          "joint clicking"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-023",
+        "unmatchedExpected": [
+          "reduced range of joint movement"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-024",
+        "unmatchedExpected": [
+          "numbness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-025",
+        "unmatchedExpected": [
+          "dropping objects"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-026",
+        "unmatchedExpected": [
+          "memory difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-027",
+        "unmatchedExpected": [
+          "difficulty concentrating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-028",
+        "unmatchedExpected": [
+          "sleep-difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-029",
+        "unmatchedExpected": [
+          "irregular menstrual timing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-030",
+        "unmatchedExpected": [],
+        "unmatchedActual": [
+          "headache"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-033",
+        "unmatchedExpected": [
+          "headache"
+        ],
+        "unmatchedActual": [
+          "leg-pain"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-034",
+        "unmatchedExpected": [
+          "dizziness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-035",
+        "unmatchedExpected": [
+          "double vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-036",
+        "unmatchedExpected": [
+          "eye-redness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-037",
+        "unmatchedExpected": [
+          "watery-eyes"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-038",
+        "unmatchedExpected": [
+          "sensitivity to light"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-039",
+        "unmatchedExpected": [
+          "ear-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-040",
+        "unmatchedExpected": [
+          "reduced hearing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-041",
+        "unmatchedExpected": [
+          "ear fullness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-042",
+        "unmatchedExpected": [
+          "nosebleed"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-044",
+        "unmatchedExpected": [
+          "loss of smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-045",
+        "unmatchedExpected": [
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-046",
+        "unmatchedExpected": [
+          "gum-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "toothache:subject"
+        ]
+      },
+      {
+        "id": "v2-independent-047",
+        "unmatchedExpected": [
+          "cracked lips"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-048",
+        "unmatchedExpected": [
+          "dry-skin"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-049",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "bruising:subject"
+        ]
+      },
+      {
+        "id": "v2-independent-050",
+        "unmatchedExpected": [
+          "skin blister"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-051",
+        "unmatchedExpected": [
+          "scalp itching"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-052",
+        "unmatchedExpected": [
+          "broken nails"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-053",
+        "unmatchedExpected": [
+          "shoulder-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-054",
+        "unmatchedExpected": [
+          "joint-stiffness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-055",
+        "unmatchedExpected": [
+          "muscle-cramp"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-056",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "numbness:temporal"
+        ]
+      },
+      {
+        "id": "v2-independent-057",
+        "unmatchedExpected": [
+          "unsteady walking"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-058",
+        "unmatchedExpected": [
+          "difficulty remembering words"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-059",
+        "unmatchedExpected": [
+          "difficulty concentrating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-061",
+        "unmatchedExpected": [
+          "menstrual spotting"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-065",
+        "unmatchedExpected": [
+          "headache"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-066",
+        "unmatchedExpected": [
+          "head-pressure"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-068",
+        "unmatchedExpected": [
+          "double vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-070",
+        "unmatchedExpected": [
+          "eye-itch"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-072",
+        "unmatchedExpected": [
+          "ear-ringing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-073",
+        "unmatchedExpected": [
+          "reduced hearing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-074",
+        "unmatchedExpected": [
+          "ear discharge"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-075",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "nosebleed:temporal"
+        ]
+      },
+      {
+        "id": "v2-independent-076",
+        "unmatchedExpected": [
+          "loss of smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-078",
+        "unmatchedExpected": [
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-080",
+        "unmatchedExpected": [
+          "mouth-ulcer"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-081",
+        "unmatchedExpected": [
+          "skin-rash"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-082",
+        "unmatchedExpected": [
+          "skin peeling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-083",
+        "unmatchedExpected": [
+          "skin blister"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-084",
+        "unmatchedExpected": [
+          "hair loss"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-086",
+        "unmatchedExpected": [
+          "muscle-cramp"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-087",
+        "unmatchedExpected": [
+          "foot-swelling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-088",
+        "unmatchedExpected": [
+          "tingling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-089",
+        "unmatchedExpected": [
+          "hand tremor"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-090",
+        "unmatchedExpected": [
+          "difficulty maintaining balance"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-091",
+        "unmatchedExpected": [
+          "memory difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-092",
+        "unmatchedExpected": [
+          "difficulty concentrating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-093",
+        "unmatchedExpected": [
+          "sleep-difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-094",
+        "unmatchedExpected": [
+          "heavy menstrual bleeding"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-095",
+        "unmatchedExpected": [],
+        "unmatchedActual": [
+          "headache"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-01",
+        "unmatchedExpected": [
+          "productive-cough"
+        ],
+        "unmatchedActual": [
+          "cough"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-02",
+        "unmatchedExpected": [
+          "throat-clearing",
+          "foreign-body-sensation-in-throat"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-03",
+        "unmatchedExpected": [
+          "wheezing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-04",
+        "unmatchedExpected": [
+          "painful-swallowing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-05",
+        "unmatchedExpected": [
+          "breathlessness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-06",
+        "unmatchedExpected": [
+          "early-satiety"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-07",
+        "unmatchedExpected": [
+          "acid-regurgitation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-09",
+        "unmatchedExpected": [
+          "difficulty-swallowing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-10",
+        "unmatchedExpected": [
+          "bloating",
+          "excessive-belching"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-11",
+        "unmatchedExpected": [
+          "skipped-heartbeats"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-12",
+        "unmatchedExpected": [
+          "chest-tightness",
+          "chest-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-13",
+        "unmatchedExpected": [
+          "intermittent-urine-stream"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-14",
+        "unmatchedExpected": [
+          "nocturia"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-15",
+        "unmatchedExpected": [
+          "urinary-burning",
+          "blood-in-urine"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-16",
+        "unmatchedExpected": [
+          "night-sweating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-21",
+        "unmatchedExpected": [
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-22",
+        "unmatchedExpected": [
+          "productive-cough"
+        ],
+        "unmatchedActual": [
+          "cough"
+        ],
+        "contextMismatch": [
+          "dry-cough:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-23",
+        "unmatchedExpected": [
+          "nosebleed"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-24",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "breathlessness:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-25",
+        "unmatchedExpected": [
+          "acid-regurgitation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-26",
+        "unmatchedExpected": [
+          "incomplete-bowel-evacuation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-27",
+        "unmatchedExpected": [
+          "abdominal-cramping"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-28",
+        "unmatchedExpected": [
+          "appetite-loss",
+          "vomiting"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-29",
+        "unmatchedExpected": [
+          "blood-in-stool"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-30",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "palpitations:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-31",
+        "unmatchedExpected": [
+          "chest-tightness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "chest-pain:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-32",
+        "unmatchedExpected": [
+          "urinary-incontinence"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-33",
+        "unmatchedExpected": [
+          "cloudy-urine"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-34",
+        "unmatchedExpected": [
+          "post-void-dribbling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-35",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "fever:subject",
+          "chills:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-36",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "thirst:assertion"
+        ]
+      },
+      {
+        "id": "trunk-independent-41",
+        "unmatchedExpected": [
+          "runny-nose",
+          "loss-of-smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-42",
+        "unmatchedExpected": [
+          "wheezing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-43",
+        "unmatchedExpected": [
+          "dry-throat"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "cough:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-44",
+        "unmatchedExpected": [
+          "itchy-throat"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-45",
+        "unmatchedExpected": [
+          "heartburn",
+          "acid-regurgitation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-46",
+        "unmatchedExpected": [
+          "bloating",
+          "nausea"
+        ],
+        "unmatchedActual": [
+          "vomiting",
+          "vomiting"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-47",
+        "unmatchedExpected": [
+          "constipation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-48",
+        "unmatchedExpected": [
+          "upper-abdominal-burning"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-49",
+        "unmatchedExpected": [
+          "excessive-belching"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "vomiting:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-50",
+        "unmatchedExpected": [
+          "skipped-heartbeats"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-51",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "chest-pain:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-52",
+        "unmatchedExpected": [
+          "urinary-burning",
+          "frequent-urination"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-53",
+        "unmatchedExpected": [
+          "urinary-hesitancy",
+          "weak-urine-stream"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-54",
+        "unmatchedExpected": [
+          "blood-in-urine"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-55",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "fatigue:subject",
+          "fever:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-56",
+        "unmatchedExpected": [
+          "sleep-difficulty",
+          "sleepiness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      }
+    ]
+  },
+  "updated": {
+    "version": {
+      "source": "bundled-development-seed",
+      "sourceRevision": "hcc-brain-lexical-training-v2",
+      "engineRevision": "lexical-training-v2",
+      "baseRevision": "99342440a808e96375823e5b2de205425d112260",
+      "trainingVersion": "lexical-v2",
+      "persistedCustomKnowledge": false,
+      "concepts": 824,
+      "aliases": 3202,
+      "expressionsByLanguage": {
+        "en": 1071,
+        "bn": 1031,
+        "banglish": 1099
+      }
+    },
+    "overall": {
+      "cases": 156,
+      "goldMentions": 162,
+      "tp": 35,
+      "fp": 7,
+      "fn": 127,
+      "unmappedExpected": 30,
+      "negative": 12,
+      "negativeFP": 2,
+      "unknown": 2,
+      "unknownClarified": 2,
+      "clarificationN": 8,
+      "clarificationOK": 8,
+      "clarificationCases": 124,
+      "assertionN": 35,
+      "assertionOK": 34,
+      "temporalN": 35,
+      "temporalOK": 33,
+      "subjectN": 35,
+      "subjectOK": 20,
+      "ambiguityN": 3,
+      "ambiguityOK": 0,
+      "clinicalLeaks": 0,
+      "precision": 0.833333,
+      "recall": 0.216049,
+      "f1": 0.343137,
+      "negativeFPR": 0.166667,
+      "assertionOnMatched": 0.971429,
+      "temporalOnMatched": 0.942857,
+      "subjectOnMatched": 0.571429,
+      "clarificationAccuracy": 1,
+      "clarificationRate": 0.794872,
+      "unknownClarificationAccuracy": 1,
+      "ambiguityAlternativeCoverage": 0,
+      "averageMs": 1.171,
+      "medianMs": 0.9,
+      "p95Ms": 2.577,
+      "p99Ms": 6.926
+    },
+    "byLanguage": {
+      "en": {
+        "cases": 52,
+        "goldMentions": 53,
+        "tp": 5,
+        "fp": 2,
+        "fn": 48,
+        "unmappedExpected": 13,
+        "negative": 4,
+        "negativeFP": 1,
+        "unknown": 1,
+        "unknownClarified": 1,
+        "clarificationN": 3,
+        "clarificationOK": 3,
+        "clarificationCases": 48,
+        "assertionN": 5,
+        "assertionOK": 5,
+        "temporalN": 5,
+        "temporalOK": 5,
+        "subjectN": 5,
+        "subjectOK": 4,
+        "ambiguityN": 1,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.714286,
+        "recall": 0.09434,
+        "f1": 0.166667,
+        "negativeFPR": 0.25,
+        "assertionOnMatched": 1,
+        "temporalOnMatched": 1,
+        "subjectOnMatched": 0.8,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.923077,
+        "unknownClarificationAccuracy": 1,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 1.397,
+        "medianMs": 1.148,
+        "p95Ms": 2.715,
+        "p99Ms": 6.926
+      },
+      "bn": {
+        "cases": 52,
+        "goldMentions": 52,
+        "tp": 15,
+        "fp": 2,
+        "fn": 37,
+        "unmappedExpected": 9,
+        "negative": 4,
+        "negativeFP": 0,
+        "unknown": 1,
+        "unknownClarified": 1,
+        "clarificationN": 3,
+        "clarificationOK": 3,
+        "clarificationCases": 39,
+        "assertionN": 15,
+        "assertionOK": 14,
+        "temporalN": 15,
+        "temporalOK": 14,
+        "subjectN": 15,
+        "subjectOK": 6,
+        "ambiguityN": 1,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.882353,
+        "recall": 0.288462,
+        "f1": 0.434783,
+        "negativeFPR": 0,
+        "assertionOnMatched": 0.933333,
+        "temporalOnMatched": 0.933333,
+        "subjectOnMatched": 0.4,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.75,
+        "unknownClarificationAccuracy": 1,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 0.91,
+        "medianMs": 0.646,
+        "p95Ms": 1.807,
+        "p99Ms": 3.853
+      },
+      "banglish": {
+        "cases": 52,
+        "goldMentions": 57,
+        "tp": 15,
+        "fp": 3,
+        "fn": 42,
+        "unmappedExpected": 8,
+        "negative": 4,
+        "negativeFP": 1,
+        "unknown": 0,
+        "unknownClarified": 0,
+        "clarificationN": 2,
+        "clarificationOK": 2,
+        "clarificationCases": 37,
+        "assertionN": 15,
+        "assertionOK": 15,
+        "temporalN": 15,
+        "temporalOK": 14,
+        "subjectN": 15,
+        "subjectOK": 10,
+        "ambiguityN": 1,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.833333,
+        "recall": 0.263158,
+        "f1": 0.4,
+        "negativeFPR": 0.25,
+        "assertionOnMatched": 1,
+        "temporalOnMatched": 0.933333,
+        "subjectOnMatched": 0.666667,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.711538,
+        "unknownClarificationAccuracy": null,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 1.207,
+        "medianMs": 0.891,
+        "p95Ms": 2.511,
+        "p99Ms": 8.529
+      }
+    },
+    "byFixture": {
+      "brain-v2-independent-holdout.json": {
+        "cases": 96,
+        "goldMentions": 94,
+        "tp": 16,
+        "fp": 3,
+        "fn": 78,
+        "unmappedExpected": 13,
+        "negative": 3,
+        "negativeFP": 2,
+        "unknown": 2,
+        "unknownClarified": 2,
+        "clarificationN": 5,
+        "clarificationOK": 5,
+        "clarificationCases": 81,
+        "assertionN": 16,
+        "assertionOK": 16,
+        "temporalN": 16,
+        "temporalOK": 14,
+        "subjectN": 16,
+        "subjectOK": 14,
+        "ambiguityN": 3,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.842105,
+        "recall": 0.170213,
+        "f1": 0.283186,
+        "negativeFPR": 0.666667,
+        "assertionOnMatched": 1,
+        "temporalOnMatched": 0.875,
+        "subjectOnMatched": 0.875,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.84375,
+        "unknownClarificationAccuracy": 1,
+        "ambiguityAlternativeCoverage": 0,
+        "averageMs": 1.154,
+        "medianMs": 0.964,
+        "p95Ms": 2.715,
+        "p99Ms": 3.853
+      },
+      "brain-v2-trunk-independent-holdout.json": {
+        "cases": 60,
+        "goldMentions": 68,
+        "tp": 19,
+        "fp": 4,
+        "fn": 49,
+        "unmappedExpected": 17,
+        "negative": 9,
+        "negativeFP": 0,
+        "unknown": 0,
+        "unknownClarified": 0,
+        "clarificationN": 3,
+        "clarificationOK": 3,
+        "clarificationCases": 43,
+        "assertionN": 19,
+        "assertionOK": 18,
+        "temporalN": 19,
+        "temporalOK": 19,
+        "subjectN": 19,
+        "subjectOK": 6,
+        "ambiguityN": 0,
+        "ambiguityOK": 0,
+        "clinicalLeaks": 0,
+        "precision": 0.826087,
+        "recall": 0.279412,
+        "f1": 0.417582,
+        "negativeFPR": 0,
+        "assertionOnMatched": 0.947368,
+        "temporalOnMatched": 1,
+        "subjectOnMatched": 0.315789,
+        "clarificationAccuracy": 1,
+        "clarificationRate": 0.716667,
+        "unknownClarificationAccuracy": null,
+        "ambiguityAlternativeCoverage": null,
+        "averageMs": 1.2,
+        "medianMs": 0.809,
+        "p95Ms": 1.897,
+        "p99Ms": 8.529
+      }
+    },
+    "failures": [
+      {
+        "id": "v2-independent-001",
+        "unmatchedExpected": [
+          "headache"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-002",
+        "unmatchedExpected": [
+          "head-pressure"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-003",
+        "unmatchedExpected": [
+          "blurred-vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-004",
+        "unmatchedExpected": [
+          "double vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-005",
+        "unmatchedExpected": [
+          "light sensitivity"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-007",
+        "unmatchedExpected": [
+          "ear-ringing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-008",
+        "unmatchedExpected": [
+          "ear discharge"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-009",
+        "unmatchedExpected": [
+          "reduced hearing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-010",
+        "unmatchedExpected": [
+          "nosebleed"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-011",
+        "unmatchedExpected": [
+          "blocked-nose"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-012",
+        "unmatchedExpected": [
+          "loss of smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-013",
+        "unmatchedExpected": [
+          "sore-throat",
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-014",
+        "unmatchedExpected": [
+          "mouth-ulcer"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-015",
+        "unmatchedExpected": [
+          "skin-itch"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-016",
+        "unmatchedExpected": [
+          "skin-rash"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-017",
+        "unmatchedExpected": [
+          "skin peeling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-018",
+        "unmatchedExpected": [
+          "hair loss"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-019",
+        "unmatchedExpected": [
+          "nail splitting"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-020",
+        "unmatchedExpected": [
+          "knee-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-021",
+        "unmatchedExpected": [
+          "neck-pain",
+          "shoulder-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-022",
+        "unmatchedExpected": [
+          "joint clicking"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-023",
+        "unmatchedExpected": [
+          "reduced range of joint movement"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-024",
+        "unmatchedExpected": [
+          "numbness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-025",
+        "unmatchedExpected": [
+          "dropping objects"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-026",
+        "unmatchedExpected": [
+          "memory difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-027",
+        "unmatchedExpected": [
+          "difficulty concentrating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-028",
+        "unmatchedExpected": [
+          "sleep-difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-029",
+        "unmatchedExpected": [
+          "irregular menstrual timing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-030",
+        "unmatchedExpected": [],
+        "unmatchedActual": [
+          "headache"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-033",
+        "unmatchedExpected": [
+          "headache"
+        ],
+        "unmatchedActual": [
+          "leg-pain"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-034",
+        "unmatchedExpected": [
+          "dizziness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-035",
+        "unmatchedExpected": [
+          "double vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-036",
+        "unmatchedExpected": [
+          "eye-redness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-037",
+        "unmatchedExpected": [
+          "watery-eyes"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-038",
+        "unmatchedExpected": [
+          "sensitivity to light"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-039",
+        "unmatchedExpected": [
+          "ear-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-040",
+        "unmatchedExpected": [
+          "reduced hearing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-041",
+        "unmatchedExpected": [
+          "ear fullness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-042",
+        "unmatchedExpected": [
+          "nosebleed"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-044",
+        "unmatchedExpected": [
+          "loss of smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-045",
+        "unmatchedExpected": [
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-046",
+        "unmatchedExpected": [
+          "gum-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "toothache:subject"
+        ]
+      },
+      {
+        "id": "v2-independent-047",
+        "unmatchedExpected": [
+          "cracked lips"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-048",
+        "unmatchedExpected": [
+          "dry-skin"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-049",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "bruising:subject"
+        ]
+      },
+      {
+        "id": "v2-independent-050",
+        "unmatchedExpected": [
+          "skin blister"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-051",
+        "unmatchedExpected": [
+          "scalp itching"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-052",
+        "unmatchedExpected": [
+          "broken nails"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-053",
+        "unmatchedExpected": [
+          "shoulder-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-054",
+        "unmatchedExpected": [
+          "joint-stiffness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-055",
+        "unmatchedExpected": [
+          "muscle-cramp"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-056",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "numbness:temporal"
+        ]
+      },
+      {
+        "id": "v2-independent-057",
+        "unmatchedExpected": [
+          "unsteady walking"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-058",
+        "unmatchedExpected": [
+          "difficulty remembering words"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-059",
+        "unmatchedExpected": [
+          "difficulty concentrating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-061",
+        "unmatchedExpected": [
+          "menstrual spotting"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-065",
+        "unmatchedExpected": [
+          "headache"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-066",
+        "unmatchedExpected": [
+          "head-pressure"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-068",
+        "unmatchedExpected": [
+          "double vision"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-070",
+        "unmatchedExpected": [
+          "eye-itch"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-072",
+        "unmatchedExpected": [
+          "ear-ringing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-073",
+        "unmatchedExpected": [
+          "reduced hearing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-074",
+        "unmatchedExpected": [
+          "ear discharge"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-075",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "nosebleed:temporal"
+        ]
+      },
+      {
+        "id": "v2-independent-076",
+        "unmatchedExpected": [
+          "loss of smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-078",
+        "unmatchedExpected": [
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-080",
+        "unmatchedExpected": [
+          "mouth-ulcer"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-081",
+        "unmatchedExpected": [
+          "skin-rash"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-082",
+        "unmatchedExpected": [
+          "skin peeling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-083",
+        "unmatchedExpected": [
+          "skin blister"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-084",
+        "unmatchedExpected": [
+          "hair loss"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-086",
+        "unmatchedExpected": [
+          "muscle-cramp"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-087",
+        "unmatchedExpected": [
+          "foot-swelling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-088",
+        "unmatchedExpected": [
+          "tingling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-089",
+        "unmatchedExpected": [
+          "hand tremor"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-090",
+        "unmatchedExpected": [
+          "difficulty maintaining balance"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-091",
+        "unmatchedExpected": [
+          "memory difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-092",
+        "unmatchedExpected": [
+          "difficulty concentrating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-093",
+        "unmatchedExpected": [
+          "sleep-difficulty"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-094",
+        "unmatchedExpected": [
+          "heavy menstrual bleeding"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "v2-independent-095",
+        "unmatchedExpected": [],
+        "unmatchedActual": [
+          "headache"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-01",
+        "unmatchedExpected": [
+          "productive-cough"
+        ],
+        "unmatchedActual": [
+          "cough"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-02",
+        "unmatchedExpected": [
+          "throat-clearing",
+          "foreign-body-sensation-in-throat"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-03",
+        "unmatchedExpected": [
+          "wheezing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-04",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "painful-swallowing:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-05",
+        "unmatchedExpected": [
+          "breathlessness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-06",
+        "unmatchedExpected": [
+          "early-satiety"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-07",
+        "unmatchedExpected": [
+          "acid-regurgitation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-09",
+        "unmatchedExpected": [
+          "difficulty-swallowing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-10",
+        "unmatchedExpected": [
+          "bloating",
+          "excessive-belching"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-11",
+        "unmatchedExpected": [
+          "skipped-heartbeats"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-12",
+        "unmatchedExpected": [
+          "chest-tightness",
+          "chest-pain"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-13",
+        "unmatchedExpected": [
+          "intermittent-urine-stream"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-14",
+        "unmatchedExpected": [
+          "nocturia"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-15",
+        "unmatchedExpected": [
+          "urinary-burning",
+          "blood-in-urine"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-16",
+        "unmatchedExpected": [
+          "night-sweating"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-21",
+        "unmatchedExpected": [
+          "hoarse-voice"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-22",
+        "unmatchedExpected": [
+          "productive-cough"
+        ],
+        "unmatchedActual": [
+          "cough"
+        ],
+        "contextMismatch": [
+          "dry-cough:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-23",
+        "unmatchedExpected": [
+          "nosebleed"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-24",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "breathlessness:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-25",
+        "unmatchedExpected": [
+          "acid-regurgitation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-26",
+        "unmatchedExpected": [
+          "incomplete-bowel-evacuation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-27",
+        "unmatchedExpected": [
+          "abdominal-cramping"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-28",
+        "unmatchedExpected": [
+          "appetite-loss",
+          "vomiting"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-29",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "blood-in-stool:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-30",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "palpitations:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-31",
+        "unmatchedExpected": [
+          "chest-tightness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "chest-pain:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-32",
+        "unmatchedExpected": [
+          "urinary-incontinence"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-33",
+        "unmatchedExpected": [
+          "cloudy-urine"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-34",
+        "unmatchedExpected": [
+          "post-void-dribbling"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-35",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "fever:subject",
+          "chills:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-36",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "thirst:assertion"
+        ]
+      },
+      {
+        "id": "trunk-independent-41",
+        "unmatchedExpected": [
+          "runny-nose",
+          "loss-of-smell"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-42",
+        "unmatchedExpected": [
+          "wheezing"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-43",
+        "unmatchedExpected": [
+          "dry-throat"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "cough:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-44",
+        "unmatchedExpected": [
+          "itchy-throat"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-45",
+        "unmatchedExpected": [
+          "heartburn",
+          "acid-regurgitation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-46",
+        "unmatchedExpected": [
+          "bloating",
+          "nausea"
+        ],
+        "unmatchedActual": [
+          "vomiting",
+          "vomiting"
+        ],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-47",
+        "unmatchedExpected": [
+          "constipation"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-48",
+        "unmatchedExpected": [
+          "upper-abdominal-burning"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-49",
+        "unmatchedExpected": [
+          "excessive-belching"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "vomiting:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-50",
+        "unmatchedExpected": [
+          "skipped-heartbeats"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-51",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "chest-pain:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-52",
+        "unmatchedExpected": [
+          "urinary-burning",
+          "frequent-urination"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-53",
+        "unmatchedExpected": [
+          "urinary-hesitancy",
+          "weak-urine-stream"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      },
+      {
+        "id": "trunk-independent-55",
+        "unmatchedExpected": [],
+        "unmatchedActual": [],
+        "contextMismatch": [
+          "fatigue:subject",
+          "fever:subject"
+        ]
+      },
+      {
+        "id": "trunk-independent-56",
+        "unmatchedExpected": [
+          "sleep-difficulty",
+          "sleepiness"
+        ],
+        "unmatchedActual": [],
+        "contextMismatch": []
+      }
+    ]
+  },
+  "delta": {
+    "f1": 0.024729,
+    "recall": 0.018518
+  }
+}

@@ -1,0 +1,884 @@
+{
+  "methodology": "Independently authored synthetic lexical evaluation cases without consulting V2 vocabulary/engine/other shards. Twenty cases each in English, Bangla, Banglish; labels represent intended observations, not diagnoses; negation and historical context marked when explicit. Ambiguous inputs have no asserted observation and require clarification. Ordinary negative examples intentionally resemble medical vocabulary in nonmedical contexts. Canonical slugs are provisional semantic labels for independent reconciliation.",
+  "cases": [
+    {
+      "id": "trunk-independent-01",
+      "language": "en",
+      "category": "respiratory",
+      "text": "My cough brings up thick mucus every morning.",
+      "mentions": [
+        {
+          "code": "productive-cough",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-02",
+      "language": "en",
+      "category": "respiratory",
+      "text": "I keep clearing my throat because it feels like there is something there.",
+      "mentions": [
+        {
+          "code": "throat-clearing",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        },
+        {
+          "code": "foreign-body-sensation-in-throat",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-03",
+      "language": "en",
+      "category": "respiratory",
+      "text": "My sister makes a whistling noise when she breathes out.",
+      "mentions": [
+        {
+          "code": "wheezing",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "sister"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-04",
+      "language": "en",
+      "category": "respiratory",
+      "text": "It hurts to swallow but I don't have a cough.",
+      "mentions": [
+        {
+          "code": "painful-swallowing",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "cough",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-05",
+      "language": "en",
+      "category": "respiratory",
+      "text": "I was short of breath yesterday; today that has gone away.",
+      "mentions": [
+        {
+          "code": "breathlessness",
+          "assertion": "present",
+          "temporal": "previous",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-06",
+      "language": "en",
+      "category": "digestive",
+      "text": "My belly feels full after just a couple of bites.",
+      "mentions": [
+        {
+          "code": "early-satiety",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-07",
+      "language": "en",
+      "category": "digestive",
+      "text": "Every now and then sour liquid comes back up into my mouth.",
+      "mentions": [
+        {
+          "code": "acid-regurgitation",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-08",
+      "language": "en",
+      "category": "digestive",
+      "text": "I have loose watery stools, although I haven't thrown up.",
+      "mentions": [
+        {
+          "code": "diarrhea",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "vomiting",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-09",
+      "language": "en",
+      "category": "digestive",
+      "text": "My dad says the food sticks when he swallows it.",
+      "mentions": [
+        {
+          "code": "difficulty-swallowing",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "father"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-10",
+      "language": "en",
+      "category": "digestive",
+      "text": "My stomach feels bloated and I have been belching a lot.",
+      "mentions": [
+        {
+          "code": "bloating",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "excessive-belching",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-11",
+      "language": "en",
+      "category": "cardiac",
+      "text": "At rest I can feel my heart skipping beats.",
+      "mentions": [
+        {
+          "code": "skipped-heartbeats",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-12",
+      "language": "en",
+      "category": "cardiac",
+      "text": "My chest feels squeezed rather than painful.",
+      "mentions": [
+        {
+          "code": "chest-tightness",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "chest-pain",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-13",
+      "language": "en",
+      "category": "urinary",
+      "text": "My urine stream starts and stops while I'm trying to pee.",
+      "mentions": [
+        {
+          "code": "intermittent-urine-stream",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-14",
+      "language": "en",
+      "category": "urinary",
+      "text": "I wake up several times at night to pass urine.",
+      "mentions": [
+        {
+          "code": "nocturia",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-15",
+      "language": "en",
+      "category": "urinary",
+      "text": "It burns when I urinate, but my urine isn't bloody.",
+      "mentions": [
+        {
+          "code": "urinary-burning",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "blood-in-urine",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-16",
+      "language": "en",
+      "category": "general",
+      "text": "I get soaked with sweat during sleep even though the room is cool.",
+      "mentions": [
+        {
+          "code": "night-sweating",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-17",
+      "language": "en",
+      "category": "ambiguous",
+      "text": "My chest feels strange and I cannot describe what kind of feeling it is.",
+      "mentions": [],
+      "clarification": true
+    },
+    {
+      "id": "trunk-independent-18",
+      "language": "en",
+      "category": "negative",
+      "text": "The printer keeps making a whistling noise when it starts.",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-19",
+      "language": "en",
+      "category": "negative",
+      "text": "I skipped my morning coffee and went to the library.",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-20",
+      "language": "en",
+      "category": "negative",
+      "text": "There is a loose screw on the cupboard handle.",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-21",
+      "language": "bn",
+      "category": "respiratory",
+      "text": "কথা বলতে গেলে আমার গলা বসে যাচ্ছে।",
+      "mentions": [
+        {
+          "code": "hoarse-voice",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-22",
+      "language": "bn",
+      "category": "respiratory",
+      "text": "কাশি দিলেই কফ উঠে আসে, শুকনো কাশি নয়।",
+      "mentions": [
+        {
+          "code": "productive-cough",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "dry-cough",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-23",
+      "language": "bn",
+      "category": "respiratory",
+      "text": "আমার নাক দিয়ে আজ রক্ত পড়েছে কিন্তু নাক বন্ধ নেই।",
+      "mentions": [
+        {
+          "code": "nosebleed",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "blocked-nose",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-24",
+      "language": "bn",
+      "category": "respiratory",
+      "text": "গত রাতে শ্বাস নিতে কষ্ট হচ্ছিল, এখন আর হচ্ছে না।",
+      "mentions": [
+        {
+          "code": "breathlessness",
+          "assertion": "present",
+          "temporal": "previous",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-25",
+      "language": "bn",
+      "category": "digestive",
+      "text": "ভাত খাওয়ার পর টক ঢেঁকুর উঠছে।",
+      "mentions": [
+        {
+          "code": "acid-regurgitation",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-26",
+      "language": "bn",
+      "category": "digestive",
+      "text": "পায়খানা করার পরও মনে হয় পুরোটা বের হয়নি।",
+      "mentions": [
+        {
+          "code": "incomplete-bowel-evacuation",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-27",
+      "language": "bn",
+      "category": "digestive",
+      "text": "আমার মায়ের পেট মোচড় দিয়ে ব্যথা করছে।",
+      "mentions": [
+        {
+          "code": "abdominal-cramping",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "mother"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-28",
+      "language": "bn",
+      "category": "digestive",
+      "text": "আমার মুখে খাবারের রুচি নেই, বমিও হচ্ছে না।",
+      "mentions": [
+        {
+          "code": "appetite-loss",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "vomiting",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-29",
+      "language": "bn",
+      "category": "digestive",
+      "text": "পায়খানায় রক্ত দেখেছি।",
+      "mentions": [
+        {
+          "code": "blood-in-stool",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-30",
+      "language": "bn",
+      "category": "cardiac",
+      "text": "দৌড়াইনি তবু বুক ধড়ফড় করছে।",
+      "mentions": [
+        {
+          "code": "palpitations",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-31",
+      "language": "bn",
+      "category": "cardiac",
+      "text": "বুকে ব্যথা নেই, তবে বুকের ভেতর চাপ চাপ লাগছে।",
+      "mentions": [
+        {
+          "code": "chest-pain",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "chest-tightness",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-32",
+      "language": "bn",
+      "category": "urinary",
+      "text": "প্রস্রাবের বেগ আসলেই ধরে রাখতে পারছি না।",
+      "mentions": [
+        {
+          "code": "urinary-incontinence",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-33",
+      "language": "bn",
+      "category": "urinary",
+      "text": "আমার প্রস্রাবের রং ঘোলা।",
+      "mentions": [
+        {
+          "code": "cloudy-urine",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-34",
+      "language": "bn",
+      "category": "urinary",
+      "text": "প্রস্রাব করার পরে ফোঁটা ফোঁটা পড়তে থাকে।",
+      "mentions": [
+        {
+          "code": "post-void-dribbling",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-35",
+      "language": "bn",
+      "category": "general",
+      "text": "জ্বর নেই কিন্তু শরীর কাঁপিয়ে ঠান্ডা লাগছে।",
+      "mentions": [
+        {
+          "code": "fever",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "chills",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-36",
+      "language": "bn",
+      "category": "general",
+      "text": "আমার ভাই আগের চেয়ে বেশি পানি খেতে চায়, তৃষ্ণা মেটে না।",
+      "mentions": [
+        {
+          "code": "thirst",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "brother"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-37",
+      "language": "bn",
+      "category": "ambiguous",
+      "text": "পেটটা অন্যরকম লাগছে, ব্যথা নাকি চাপ বুঝতে পারছি না।",
+      "mentions": [],
+      "clarification": true
+    },
+    {
+      "id": "trunk-independent-38",
+      "language": "bn",
+      "category": "negative",
+      "text": "নদীর পানি আজ একটু ঘোলা দেখাচ্ছে।",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-39",
+      "language": "bn",
+      "category": "negative",
+      "text": "বাসের টায়ারে বাতাসের চাপ পরীক্ষা করলাম।",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-40",
+      "language": "bn",
+      "category": "negative",
+      "text": "আজ বিকেলে খাবারের প্যাকেট খুলে সবাইকে দিলাম।",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-41",
+      "language": "banglish",
+      "category": "respiratory",
+      "text": "Amar nak theke patla pani porchhe, aar kono gondho pachhi na.",
+      "mentions": [
+        {
+          "code": "runny-nose",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "loss-of-smell",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-42",
+      "language": "banglish",
+      "category": "respiratory",
+      "text": "Amar abbur shash nite gele sho sho awaj hoy.",
+      "mentions": [
+        {
+          "code": "wheezing",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "father"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-43",
+      "language": "banglish",
+      "category": "respiratory",
+      "text": "Golar moddhe shukno shukno lage, kashi nei.",
+      "mentions": [
+        {
+          "code": "dry-throat",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "cough",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-44",
+      "language": "banglish",
+      "category": "respiratory",
+      "text": "Age amr gola itch korto but ekhon thik ache.",
+      "mentions": [
+        {
+          "code": "itchy-throat",
+          "assertion": "present",
+          "temporal": "previous",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-45",
+      "language": "banglish",
+      "category": "digestive",
+      "text": "Khabar khawar por buk jole ar mukhe tok pani uthe.",
+      "mentions": [
+        {
+          "code": "heartburn",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        },
+        {
+          "code": "acid-regurgitation",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-46",
+      "language": "banglish",
+      "category": "digestive",
+      "text": "Amar pet e gas er moto fule ache, bomi bomi lagche.",
+      "mentions": [
+        {
+          "code": "bloating",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "nausea",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-47",
+      "language": "banglish",
+      "category": "digestive",
+      "text": "Paykhana khub hard hoye geche ar ber korte khub koshto hoy.",
+      "mentions": [
+        {
+          "code": "constipation",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-48",
+      "language": "banglish",
+      "category": "digestive",
+      "text": "Amar ammur pet er upor dike jala kore.",
+      "mentions": [
+        {
+          "code": "upper-abdominal-burning",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "mother"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-49",
+      "language": "banglish",
+      "category": "digestive",
+      "text": "Bomi hocche na kintu ektu por por dhekur uthche.",
+      "mentions": [
+        {
+          "code": "vomiting",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "excessive-belching",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-50",
+      "language": "banglish",
+      "category": "cardiac",
+      "text": "Amar heart ta ekbar dhup kore pore kichukhon faka faka mone hoy.",
+      "mentions": [
+        {
+          "code": "skipped-heartbeats",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-51",
+      "language": "banglish",
+      "category": "cardiac",
+      "text": "Buk e betha chilo sokale, ekhon nei.",
+      "mentions": [
+        {
+          "code": "chest-pain",
+          "assertion": "present",
+          "temporal": "previous",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-52",
+      "language": "banglish",
+      "category": "urinary",
+      "text": "Amar susu korte gele jala lage but ghanoghan susu hocche na.",
+      "mentions": [
+        {
+          "code": "urinary-burning",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "frequent-urination",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-53",
+      "language": "banglish",
+      "category": "urinary",
+      "text": "Susu shuru hote onekkhon deri hoy ar flow ta durbol.",
+      "mentions": [
+        {
+          "code": "urinary-hesitancy",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "weak-urine-stream",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-54",
+      "language": "banglish",
+      "category": "urinary",
+      "text": "Amar boner prosrab e rokto dekha jacche.",
+      "mentions": [
+        {
+          "code": "blood-in-urine",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "sister"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-55",
+      "language": "banglish",
+      "category": "general",
+      "text": "Tin din dhore khub klanto lagche kintu jor nai.",
+      "mentions": [
+        {
+          "code": "fatigue",
+          "assertion": "present",
+          "temporal": "current",
+          "subject": "self"
+        },
+        {
+          "code": "fever",
+          "assertion": "negated",
+          "temporal": "current",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-56",
+      "language": "banglish",
+      "category": "general",
+      "text": "Rate ghumate pari na, dine bar bar chokh buje ashe.",
+      "mentions": [
+        {
+          "code": "sleep-difficulty",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        },
+        {
+          "code": "sleepiness",
+          "assertion": "present",
+          "temporal": "recurring",
+          "subject": "self"
+        }
+      ]
+    },
+    {
+      "id": "trunk-independent-57",
+      "language": "banglish",
+      "category": "ambiguous",
+      "text": "Shorir ta kemon jani lagche, exactly ki hocche bujhi na.",
+      "mentions": [],
+      "clarification": true
+    },
+    {
+      "id": "trunk-independent-58",
+      "language": "banglish",
+      "category": "negative",
+      "text": "Amar laptop er fan ta sho sho shobdo kore.",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-59",
+      "language": "banglish",
+      "category": "negative",
+      "text": "Kal train er ticket katte library theke ber hoisilam.",
+      "mentions": []
+    },
+    {
+      "id": "trunk-independent-60",
+      "language": "banglish",
+      "category": "negative",
+      "text": "Bottle er mukh ta bondho korte bhule gechi.",
+      "mentions": []
+    }
+  ]
+}

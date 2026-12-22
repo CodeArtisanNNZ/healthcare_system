@@ -1,0 +1,175 @@
+skin-burning|burning skin sensation|ত্বকে জ্বালাপোড়া|toke jwalapora|skin|subjective-symptom
+skin-stinging|stinging skin sensation|ত্বকে সুচ ফোটার মতো জ্বালা|toke shuch fotar moto jwala|skin|subjective-symptom
+skin-tenderness|skin tender to touch|ছুঁলেই ত্বকে ব্যথা|chhulei toke betha|skin|subjective-symptom
+skin-tightness|skin feels tight|ত্বক টান টান লাগা|tok tan tan laga|skin|subjective-symptom
+skin-crawling-sensation|crawling sensation on skin|ত্বকে পোকা হাঁটার মতো অনুভূতি|toke poka hatar moto onubhuti|skin|subjective-symptom
+painful-skin-lump|painful lump under skin|ত্বকের নিচে ব্যথাযুক্ত গুটি|toker niche bethajukto guti|skin|subjective-symptom
+skin-peeling|skin peeling|ত্বকের চামড়া উঠে যাওয়া|toker chamra uthe jawa|skin|observable-finding
+skin-flaking|flaky skin|ত্বক থেকে ছোট ছোট খোসা ওঠা|tok theke choto choto khosha otha|skin|observable-finding
+skin-cracking|cracked skin|ত্বক ফেটে যাওয়া|tok fete jawa|skin|observable-finding
+skin-puckering|skin puckering|ত্বক কুঁচকে ভেতরের দিকে টেনে যাওয়া|tok kuchke bhetorer dike tene jawa|skin|observable-finding
+skin-roughness|rough skin|ত্বক খসখসে হওয়া|tok khoshkhoshe howa|skin|observable-finding
+skin-oiliness|oily skin|ত্বক অতিরিক্ত তেলতেলে হওয়া|tok otirikto teltela howa|skin|observable-finding
+skin-thickening|thickened skin|ত্বক পুরু হয়ে যাওয়া|tok puru hoye jawa|skin|observable-finding
+skin-thinning|thinned skin|ত্বক পাতলা হয়ে যাওয়া|tok patla hoye jawa|skin|observable-finding
+skin-hardening|hardened skin|ত্বক শক্ত হয়ে যাওয়া|tok shokto hoye jawa|skin|observable-finding
+skin-shiny|unusually shiny skin|ত্বক অস্বাভাবিক চকচকে হওয়া|tok oshabhabik chokchoke howa|skin|observable-finding
+skin-weeping|fluid oozing from skin|ত্বক থেকে রস বের হওয়া|tok theke rosh ber howa|skin|observable-finding
+skin-crusting|crust forming on skin|ত্বকে শুকনো আবরণ জমা|toke shukno aboron joma|skin|observable-finding
+skin-blister|fluid-filled skin blister|ত্বকে পানিভরা ফোসকা|toke panibhora foshka|skin|observable-finding
+blood-blister|blood-filled blister|রক্তভরা ফোসকা|roktobhara foshka|skin|observable-finding
+pus-filled-bump|pus-filled skin bump|ত্বকে পুঁজভরা দানা|toke pujbhora dana|skin|observable-finding
+raised-skin-bump|raised bump on skin|ত্বকে উঁচু দানা|toke uchu dana|skin|observable-finding
+flat-skin-spot|flat spot on skin|ত্বকে সমতল দাগ|toke shomotol dag|skin|observable-finding
+skin-lump|palpable skin lump|ত্বকের নিচে হাতে লাগার মতো গুটি|toker niche hate lagar moto guti|skin|observable-finding
+open-skin-sore|open sore on skin|ত্বকে খোলা ঘা|toke khola gha|skin|observable-finding
+slow-healing-wound|wound healing slowly|ক্ষত শুকাতে বেশি সময় লাগা|khoto shukate beshi shomoy laga|skin|observable-finding
+skin-bleeding|bleeding from skin wound|ত্বকের ক্ষত থেকে রক্ত পড়া|toker khoto theke rokto pora|skin|observable-finding
+skin-pallor|pale skin appearance|ত্বক ফ্যাকাশে দেখানো|tok fekashe dekhano|skin|observable-finding
+skin-redness|red skin appearance|ত্বক লাল হয়ে যাওয়া|tok lal hoye jawa|skin|observable-finding
+skin-yellowing|yellow skin appearance|ত্বক হলদেটে হয়ে যাওয়া|tok holdete hoye jawa|skin|observable-finding
+skin-blue-color|bluish skin appearance|ত্বক নীলচে হয়ে যাওয়া|tok nilche hoye jawa|skin|observable-finding
+skin-purple-discoloration|purple skin discoloration|ত্বকে বেগুনি রঙের পরিবর্তন|toke beguni ronger poriborton|skin|observable-finding
+skin-darkening|skin darkening|ত্বক আগের চেয়ে কালচে হওয়া|tok ager cheye kalche howa|skin|observable-finding
+skin-light-patches|lighter skin patches|ত্বকে চারপাশের চেয়ে ফ্যাকাশে দাগ|toke charpasher cheye fekashe dag|skin|observable-finding
+white-skin-patches|white patches on skin|ত্বকে সাদা ছোপ|toke shada chhop|skin|observable-finding
+dark-skin-patches|dark patches on skin|ত্বকে গাঢ় কালচে ছোপ|toke garho kalche chhop|skin|observable-finding
+skin-mottling|mottled skin pattern|ত্বকে ছোপ ছোপ জালির মতো রঙ|toke chhop chhop jalir moto rong|skin|observable-finding
+pinpoint-red-spots|tiny pinpoint red skin spots|ত্বকে সুচের মাথার মতো লাল বিন্দু|toke shucher mathar moto lal bindu|skin|observable-finding
+skin-ring-shaped-mark|ring-shaped skin mark|ত্বকে গোল বৃত্তের মতো দাগ|toke gol britter moto dag|skin|observable-finding
+skin-stretch-marks|stretch marks on skin|ত্বকে টান পড়ার লম্বা দাগ|toke tan porar lomba dag|skin|observable-finding
+raised-skin-scar|raised scar on skin|ত্বকে উঁচু ক্ষতের দাগ|toke uchu khoter dag|skin|observable-finding
+sunken-skin-scar|sunken scar on skin|ত্বকে বসে যাওয়া ক্ষতের দাগ|toke boshe jawa khoter dag|skin|observable-finding
+changing-mole-size|mole changing size|তিলের আকার বদলানো|tiler akar bodlano|skin|observable-finding
+changing-mole-color|mole changing color|তিলের রং বদলানো|tiler rong bodlano|skin|observable-finding
+bleeding-mole|mole bleeding|তিল থেকে রক্ত পড়া|til theke rokto pora|skin|observable-finding
+skin-indent-after-pressure|skin dent remains after pressing|ত্বকে চাপ দেওয়ার পর দাগ বসে থাকা|toke chap dewar por dag boshe thaka|skin|observable-finding
+reduced-skin-elasticity|skin slow to return after pinching|ত্বক টেনে ছেড়ে দিলে ধীরে স্বাভাবিক হওয়া|tok tene chhere dile dhire shabhabik howa|skin|observable-finding
+reduced-sweating|unusually little sweating|অস্বাভাবিক কম ঘাম হওয়া|oshabhabik kom gham howa|skin|observable-finding
+night-sweating|sweating during sleep|ঘুমের সময় ঘাম হওয়া|ghumer shomoy gham howa|skin|subjective-symptom
+persistent-body-odor|persistently strong body odor|শরীর থেকে দীর্ঘ সময় তীব্র গন্ধ|shorir theke dirgho shomoy tibro gondho|skin|subjective-symptom
+nail-brittleness|brittle nails|নখ ভঙ্গুর হয়ে যাওয়া|nokh bhongur hoye jawa|nails|observable-finding
+nail-splitting|nails splitting into layers|নখের স্তর আলাদা হয়ে ফেটে যাওয়া|nokher stor alada hoye fete jawa|nails|observable-finding
+nail-thickening|thickened nails|নখ পুরু হয়ে যাওয়া|nokh puru hoye jawa|nails|observable-finding
+nail-thinning|thinned nails|নখ পাতলা হয়ে যাওয়া|nokh patla hoye jawa|nails|observable-finding
+nail-yellowing|yellow nails|নখ হলদেটে হওয়া|nokh holde te howa|nails|observable-finding
+nail-whitening|white nail discoloration|নখ সাদা হয়ে যাওয়া|nokh shada hoye jawa|nails|observable-finding
+nail-blue-color|bluish nails|নখ নীলচে হওয়া|nokh nilche howa|nails|observable-finding
+nail-dark-streak|dark streak along nail|নখ বরাবর লম্বা কালচে রেখা|nokh borabor lomba kalche rekha|nails|observable-finding
+nail-white-spots|white spots on nails|নখে সাদা ছোট দাগ|nokhe shada choto dag|nails|observable-finding
+nail-pitting|tiny pits on nail surface|নখের ওপর ছোট ছোট গর্ত|nokher opor choto choto gorto|nails|observable-finding
+nail-longitudinal-ridges|lengthwise ridges on nails|নখে লম্বালম্বি উঁচু রেখা|nokhe lombalombi uchu rekha|nails|observable-finding
+nail-transverse-grooves|crosswise grooves in nails|নখে আড়াআড়ি বসে যাওয়া রেখা|nokhe arari boshe jawa rekha|nails|observable-finding
+nail-spooning|spoon-shaped concave nails|নখ চামচের মতো ভেতরে বসে যাওয়া|nokh chamcher moto bhetore boshe jawa|nails|observable-finding
+nail-curvature-increase|nails unusually curved|নখ অস্বাভাবিক বাঁকা হয়ে যাওয়া|nokh oshabhabik banka hoye jawa|nails|observable-finding
+nail-separation|nail lifting from nail bed|নখ নিচের চামড়া থেকে আলাদা হয়ে যাওয়া|nokh nicher chamra theke alada hoye jawa|nails|observable-finding
+nail-loss|nail falling off|নখ খুলে পড়ে যাওয়া|nokh khule pore jawa|nails|observable-finding
+nail-fold-swelling|swelling alongside nail|নখের পাশ ফুলে যাওয়া|nokher pash fule jawa|nails|observable-finding
+nail-fold-redness|redness alongside nail|নখের পাশ লাল হয়ে যাওয়া|nokher pash lal hoye jawa|nails|observable-finding
+nail-fold-drainage|pus draining alongside nail|নখের পাশে পুঁজ বের হওয়া|nokher pashe puj ber howa|nails|observable-finding
+nail-bed-bleeding|bleeding under nail|নখের নিচে রক্ত জমা|nokher niche rokto joma|nails|observable-finding
+nail-pain|pain around nail|নখের চারপাশে ব্যথা|nokher charpashe betha|nails|subjective-symptom
+nail-growth-slowing|nails growing slowly|নখ ধীরে বাড়া|nokh dhire bara|nails|observable-finding
+hair-shedding|increased hair shedding|আগের চেয়ে বেশি চুল পড়া|ager cheye beshi chul pora|hair|observable-finding
+hair-thinning|hair becoming thinner|চুল পাতলা হয়ে যাওয়া|chul patla hoye jawa|hair|observable-finding
+patchy-hair-loss|hair loss in patches|মাথার চুল জায়গায় জায়গায় উঠে যাওয়া|mathar chul jaygay jaygay uthe jawa|hair|observable-finding
+receding-hairline|receding hairline|সামনের চুলের রেখা পিছিয়ে যাওয়া|shamner chuler rekha pichhiye jawa|hair|observable-finding
+hair-breakage|hair breaking easily|চুল সহজেই ভেঙে যাওয়া|chul shohojei bhenge jawa|hair|observable-finding
+hair-split-ends|split hair ends|চুলের আগা ফেটে যাওয়া|chuler aga fete jawa|hair|observable-finding
+hair-dryness|unusually dry hair|চুল অস্বাভাবিক শুষ্ক হওয়া|chul oshabhabik shushko howa|hair|observable-finding
+hair-oiliness|unusually oily hair|চুল অস্বাভাবিক তেলতেলে হওয়া|chul oshabhabik teltela howa|hair|observable-finding
+hair-texture-change|change in hair texture|চুলের গঠন বদলে যাওয়া|chuler gothon bodle jawa|hair|observable-finding
+hair-color-change|change in natural hair color|চুলের স্বাভাবিক রং বদলানো|chuler shabhabik rong bodlano|hair|observable-finding
+excess-body-hair|increased body hair growth|শরীরে আগের চেয়ে বেশি লোম গজানো|shorire ager cheye beshi lom gojano|hair|observable-finding
+eyebrow-hair-loss|eyebrow hair loss|ভ্রুর লোম পড়ে যাওয়া|bhrur lom pore jawa|hair|observable-finding
+eyelash-loss|eyelash loss|চোখের পাপড়ি পড়ে যাওয়া|chokher papri pore jawa|hair|observable-finding
+scalp-flaking|scalp flaking|মাথার ত্বকে খুশকি ওঠা|mathar toke khushki otha|hair|observable-finding
+scalp-itch|scalp itching|মাথার ত্বক চুলকানো|mathar tok chulkano|hair|subjective-symptom
+scalp-tenderness|scalp tenderness|মাথার ত্বক ছুঁলে ব্যথা|mathar tok chhule betha|hair|subjective-symptom
+scalp-sore|open sore on scalp|মাথার ত্বকে খোলা ঘা|mathar toke khola gha|hair|observable-finding
+scalp-bumps|bumps on scalp|মাথার ত্বকে দানা ওঠা|mathar toke dana otha|hair|observable-finding
+scalp-crusting|crust on scalp|মাথার ত্বকে শুকনো আবরণ জমা|mathar toke shukno aboron joma|hair|observable-finding
+scalp-oiliness|oily scalp|মাথার ত্বক তেলতেলে হওয়া|mathar tok teltela howa|hair|observable-finding
+elbow-pain|elbow pain|কনুইয়ে ব্যথা|konui e betha|joints|subjective-symptom
+wrist-pain|wrist pain|কবজিতে ব্যথা|kobjite betha|joints|subjective-symptom
+ankle-pain|ankle pain|গোড়ালির গিঁটে ব্যথা|goralir gite betha|joints|subjective-symptom
+hip-joint-pain|hip joint pain|নিতম্বের গিঁটে ব্যথা|nitomber gite betha|joints|subjective-symptom
+finger-joint-pain|finger joint pain|আঙুলের গিঁটে ব্যথা|anguler gite betha|joints|subjective-symptom
+toe-joint-pain|toe joint pain|পায়ের আঙুলের গিঁটে ব্যথা|payer anguler gite betha|joints|subjective-symptom
+jaw-joint-pain|jaw joint pain|চোয়ালের গিঁটে ব্যথা|choyaler gite betha|joints|subjective-symptom
+joint-swelling|joint swelling|গিঁট ফুলে যাওয়া|git fule jawa|joints|observable-finding
+joint-redness|joint redness|গিঁটের ওপর ত্বক লাল হওয়া|giter opor tok lal howa|joints|observable-finding
+joint-warmth|joint warm to touch|গিঁটে হাত দিলে গরম লাগা|gite hat dile gorom laga|joints|subjective-symptom
+joint-clicking|clicking sound in joint|গিঁট নড়ালে টকটক শব্দ|git norale toktok shobdo|joints|observable-finding
+joint-grinding|grinding sensation in joint|গিঁট নড়ালে ঘষা লাগার অনুভূতি|git norale ghosa lagar onubhuti|joints|subjective-symptom
+joint-locking|joint locking during motion|নড়াচড়ার সময় গিঁট আটকে যাওয়া|norachorar shomoy git atke jawa|joints|subjective-symptom
+joint-giving-way|joint giving way|গিঁট হঠাৎ ভর ধরে রাখতে না পারা|git hotath bhor dhore rakhte na para|joints|subjective-symptom
+joint-deformity|visible joint shape change|গিঁটের আকার চোখে পড়ার মতো বদলানো|giter akar chokhe porar moto bodlano|joints|observable-finding
+limited-joint-motion|limited joint movement|গিঁট পুরোপুরি নাড়াতে না পারা|git puropuri narate na para|joints|subjective-symptom
+pain-on-joint-motion|pain when moving joint|গিঁট নাড়ালে ব্যথা|git narale betha|joints|subjective-symptom
+morning-joint-stiffness|joint stiffness on waking|ঘুম থেকে ওঠার পর গিঁট শক্ত লাগা|ghum theke othar por git shokto laga|joints|subjective-symptom
+muscle-twitching|small involuntary muscle twitches|পেশি নিজের থেকে ছোট ছোট কাঁপা|peshi nijer theke choto choto kapa|muscles|observable-finding
+muscle-tightness|muscles feel tight|পেশি টান টান লাগা|peshi tan tan laga|muscles|subjective-symptom
+muscle-weakness|reduced muscle strength|পেশির শক্তি কমে যাওয়া|peshir shokti kome jawa|muscles|subjective-symptom
+muscle-wasting|visible decrease in muscle size|পেশি চোখে পড়ার মতো শুকিয়ে যাওয়া|peshi chokhe porar moto shukiye jawa|muscles|observable-finding
+muscle-swelling|visible muscle swelling|পেশির অংশ ফুলে যাওয়া|peshir ongsho fule jawa|muscles|observable-finding
+muscle-tenderness|muscle pain when pressed|পেশিতে চাপ দিলে ব্যথা|peshite chap dile betha|muscles|subjective-symptom
+muscle-burning-on-use|burning sensation in muscle during use|পেশি কাজে লাগালে জ্বালা|peshi kaj e lagale jwala|muscles|subjective-symptom
+muscle-fatigue-on-use|muscle tires quickly during activity|পেশি অল্প কাজেই ক্লান্ত হয়ে যাওয়া|peshi olpo kajei klanto hoye jawa|muscles|subjective-symptom
+muscle-involuntary-contraction|sustained involuntary muscle contraction|পেশি নিজের থেকে শক্ত হয়ে থাকা|peshi nijer theke shokto hoye thaka|muscles|observable-finding
+muscle-asymmetry|visible muscle size asymmetry|দুই পাশের পেশির আকার অসমান|dui pasher peshir akar oshoman|muscles|observable-finding
+hand-tremor|hand shaking involuntarily|হাত নিজের থেকে কাঁপা|hat nijer theke kapa|movement|observable-finding
+head-tremor|head shaking involuntarily|মাথা নিজের থেকে কাঁপা|matha nijer theke kapa|movement|observable-finding
+jerking-movements|sudden involuntary body jerks|শরীরে নিজের থেকে হঠাৎ ঝাঁকুনি|shorire nijer theke hotath jhakuni|movement|observable-finding
+slow-movement|unusually slow movement|চলাফেরা অস্বাভাবিক ধীর হয়ে যাওয়া|cholafara oshabhabik dhir hoye jawa|movement|observable-finding
+difficulty-starting-movement|difficulty starting movement|নড়াচড়া শুরু করতে অসুবিধা|norachora shuru korte oshubidha|movement|subjective-symptom
+freezing-while-walking|temporarily unable to continue walking|হাঁটার সময় হঠাৎ পা আর এগোতে না পারা|hatar shomoy hotath pa ar egote na para|movement|subjective-symptom
+unsteady-walking|unsteady walking|টলমল করে হাঁটা|tolmol kore hata|movement|observable-finding
+limping|limping while walking|খুঁড়িয়ে হাঁটা|khuriye hata|movement|observable-finding
+shuffling-steps|shuffling short steps|পা ঘষে ছোট ছোট কদমে হাঁটা|pa ghose choto choto kodome hata|movement|observable-finding
+foot-dragging|foot dragging on ground|হাঁটলে পা মাটিতে টেনে যাওয়া|hatle pa matite tene jawa|movement|observable-finding
+difficulty-lifting-foot|difficulty lifting front of foot|পায়ের সামনের অংশ তুলতে অসুবিধা|payer shamner ongsho tulte oshubidha|movement|subjective-symptom
+frequent-stumbling|frequent stumbling|বারবার হোঁচট খাওয়া|barbar hochot khawa|movement|observable-finding
+difficulty-balancing|difficulty maintaining balance|শরীরের ভারসাম্য রাখতে অসুবিধা|shorirer bhorshammo rakhte oshubidha|movement|subjective-symptom
+difficulty-standing|difficulty standing up|উঠে দাঁড়াতে অসুবিধা|uthe darate oshubidha|movement|subjective-symptom
+difficulty-climbing-stairs|difficulty climbing stairs|সিঁড়ি দিয়ে উঠতে অসুবিধা|shiri diye uthte oshubidha|movement|subjective-symptom
+difficulty-squatting|difficulty squatting|উবু হয়ে বসতে অসুবিধা|ubu hoye boshte oshubidha|movement|subjective-symptom
+difficulty-lifting-arm|difficulty raising arm|হাত ওপরে তুলতে অসুবিধা|hat opore tulte oshubidha|movement|subjective-symptom
+difficulty-straightening-knee|difficulty straightening knee|হাঁটু সোজা করতে অসুবিধা|hatu shoja korte oshubidha|movement|subjective-symptom
+difficulty-bending-knee|difficulty bending knee|হাঁটু ভাঁজ করতে অসুবিধা|hatu bhaj korte oshubidha|movement|subjective-symptom
+weak-grip|reduced grip strength|হাতের মুঠোর শক্তি কমে যাওয়া|hater muthor shokti kome jawa|limb|subjective-symptom
+difficulty-opening-hand|difficulty opening hand|হাতের মুঠো খুলতে অসুবিধা|hater mutho khulte oshubidha|limb|subjective-symptom
+difficulty-closing-hand|difficulty closing hand|হাত মুঠো করতে অসুবিধা|hat mutho korte oshubidha|limb|subjective-symptom
+difficulty-moving-fingers|difficulty moving fingers|আঙুল নাড়াতে অসুবিধা|angul narate oshubidha|limb|subjective-symptom
+dropping-objects|frequently dropping objects|হাত থেকে বারবার জিনিস পড়ে যাওয়া|hat theke barbar jinis pore jawa|limb|observable-finding
+poor-finger-coordination|poor coordination of finger movements|আঙুলের নড়াচড়ায় সমন্বয় রাখতে অসুবিধা|anguler norachoray shomonnoy rakhte oshubidha|limb|subjective-symptom
+limb-heaviness|limb feels heavy|হাত বা পা ভারী লাগা|hat ba pa bhari laga|limb|subjective-symptom
+limb-coldness|limb feels unusually cold|হাত বা পা অস্বাভাবিক ঠান্ডা লাগা|hat ba pa oshabhabik thanda laga|limb|subjective-symptom
+limb-color-change|limb changing color|হাত বা পায়ের রং বদলানো|hat ba payer rong bodlano|limb|observable-finding
+limb-size-asymmetry|one limb larger than the other|এক হাত বা পা অন্যটির চেয়ে বড়|ek hat ba pa onnotir cheye boro|limb|observable-finding
+limb-shortening|visible shortening of limb|হাত বা পা আগের চেয়ে ছোট দেখানো|hat ba pa ager cheye choto dekhano|limb|observable-finding
+finger-swelling|finger swelling|হাতের আঙুল ফুলে যাওয়া|hater angul fule jawa|limb|observable-finding
+toe-swelling|toe swelling|পায়ের আঙুল ফুলে যাওয়া|payer angul fule jawa|limb|observable-finding
+arm-swelling|arm swelling|বাহু ফুলে যাওয়া|bahu fule jawa|limb|observable-finding
+calf-swelling|calf swelling|পায়ের পেছনের পিণ্ডলি ফুলে যাওয়া|payer pechoner pindoli fule jawa|limb|observable-finding
+heel-pain|heel pain|পায়ের গোড়ালির তলায় ব্যথা|payer goralir tolay betha|limb|subjective-symptom
+sole-pain|pain in sole of foot|পায়ের পাতার তলায় ব্যথা|payer patar tolay betha|limb|subjective-symptom
+calf-pain|calf pain|পায়ের পেছনের পিণ্ডলিতে ব্যথা|payer pechoner pindolite betha|limb|subjective-symptom
+forearm-pain|forearm pain|কনুই আর কবজির মাঝখানে ব্যথা|konui ar kobjir majhkhane betha|limb|subjective-symptom
+thigh-pain|thigh pain|উরুতে ব্যথা|urute betha|limb|subjective-symptom
+pain-on-weight-bearing|pain when putting weight on leg|পায়ে ভর দিলে ব্যথা|paye bhor dile betha|limb|subjective-symptom
+pain-on-resting-limb|limb pain at rest|হাত বা পা বিশ্রামে থাকলেও ব্যথা|hat ba pa bishrame thakleo betha|limb|subjective-symptom
+burning-feet|burning sensation in soles|পায়ের পাতার তলায় জ্বালা|payer patar tolay jwala|limb|subjective-symptom
+burning-hands|burning sensation in palms|হাতের তালুতে জ্বালা|hater talute jwala|limb|subjective-symptom
+reduced-touch-sensation|reduced ability to feel touch|স্পর্শের অনুভূতি কমে যাওয়া|sporsher onubhuti kome jawa|limb|subjective-symptom
+reduced-temperature-sensation|reduced ability to feel temperature|গরম ঠান্ডা বুঝতে না পারা|gorom thanda bujhte na para|limb|subjective-symptom
+pain-from-light-touch|pain from light touch|হালকা স্পর্শেও ব্যথা|halka sporsheo betha|limb|subjective-symptom
+finger-catching|finger catches when bending or straightening|আঙুল ভাঁজ বা সোজা করার সময় আটকে যাওয়া|angul bhaj ba shoja korar shomoy atke jawa|limb|subjective-symptom
+finger-deformity|visible finger shape change|আঙুলের আকৃতি বদলে যাওয়া|anguler akriti bodle jawa|limb|observable-finding
+toe-deformity|visible toe shape change|পায়ের আঙুলের আকৃতি বদলে যাওয়া|payer anguler akriti bodle jawa|limb|observable-finding
+heel-cracking|cracked skin on heel|পায়ের গোড়ালির চামড়া ফেটে যাওয়া|payer goralir chamra fete jawa|limb|observable-finding
+foot-skin-thickening|thickened skin on sole|পায়ের পাতার নিচে চামড়া পুরু হয়ে যাওয়া|payer patar niche chamra puru hoye jawa|limb|observable-finding
+toe-web-skin-peeling|skin peeling between toes|পায়ের আঙুলের ফাঁকে চামড়া ওঠা|payer anguler fake chamra otha|limb|observable-finding
+finger-tip-swelling|swollen fingertips|আঙুলের ডগা ফুলে যাওয়া|anguler doga fule jawa|limb|observable-finding
+hand-palm-redness|red palms|হাতের তালু লাল হওয়া|hater talu lal howa|limb|observable-finding
+foot-sole-redness|red soles|পায়ের পাতার তলা লাল হওয়া|payer patar tola lal howa|limb|observable-finding

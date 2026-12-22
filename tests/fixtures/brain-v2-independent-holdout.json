@@ -1,0 +1,1247 @@
+{
+  "authorMethod": "Independently hand-authored 96 distinct synthetic utterances before evaluation; 32 each EN, BN, Banglish. No implementation, other authors' new vocabulary, or own trunk shard consulted. Labels represent explicitly described lexical observations only, not diagnoses, patient reports, medical advice or clinical evidence. Expected labels are familiar stable lexical slugs or plain canonical English descriptions chosen before evaluation; unknown/ambiguous/negative have no asserted expected code. Do not alter labels after observing outputs; semantically equivalent code mapping may be frozen before measuring.",
+  "cases": [
+    {
+      "id": "v2-independent-001",
+      "language": "en",
+      "text": "I've got a dull ache across my forehead while studying.",
+      "expected": [
+        {
+          "label": "headache",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-002",
+      "language": "en",
+      "text": "It feels like somebody is pressing the sides of my head.",
+      "expected": [
+        {
+          "label": "head-pressure",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-003",
+      "language": "en",
+      "text": "The letters on the board look out of focus to me.",
+      "expected": [
+        {
+          "label": "blurred-vision",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-004",
+      "language": "en",
+      "text": "I'm seeing two of the same object when there's only one.",
+      "expected": [
+        {
+          "label": "double vision",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-005",
+      "language": "en",
+      "text": "Bright lights really bother my eyes today.",
+      "expected": [
+        {
+          "label": "light sensitivity",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-006",
+      "language": "en",
+      "text": "My sister keeps rubbing her itchy eyes.",
+      "expected": [
+        {
+          "label": "eye-itch",
+          "assertion": "present",
+          "subject": "other",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-007",
+      "language": "en",
+      "text": "There's a faint high-pitched sound in my ear even in a quiet room.",
+      "expected": [
+        {
+          "label": "ear-ringing",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-008",
+      "language": "en",
+      "text": "A little fluid is trickling out of my ear.",
+      "expected": [
+        {
+          "label": "ear discharge",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-009",
+      "language": "en",
+      "text": "Everything sounds much quieter on my left side.",
+      "expected": [
+        {
+          "label": "reduced hearing",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-010",
+      "language": "en",
+      "text": "Yesterday blood started dripping from my nose.",
+      "expected": [
+        {
+          "label": "nosebleed",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "historical"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-011",
+      "language": "en",
+      "text": "My nose isn't blocked anymore.",
+      "expected": [
+        {
+          "label": "blocked-nose",
+          "assertion": "absent",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-012",
+      "language": "en",
+      "text": "I can't smell my perfume at all.",
+      "expected": [
+        {
+          "label": "loss of smell",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-013",
+      "language": "en",
+      "text": "It hurts inside my throat and my voice sounds rough.",
+      "expected": [
+        {
+          "label": "sore-throat",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        },
+        {
+          "label": "hoarse-voice",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-014",
+      "language": "en",
+      "text": "There's a painful little sore on the inside of my cheek.",
+      "expected": [
+        {
+          "label": "mouth-ulcer",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-015",
+      "language": "en",
+      "text": "I can't stop scratching the backs of my hands.",
+      "expected": [
+        {
+          "label": "skin-itch",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-016",
+      "language": "en",
+      "text": "I've noticed several raised red patches on my arm.",
+      "expected": [
+        {
+          "label": "skin-rash",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-017",
+      "language": "en",
+      "text": "Small pieces of skin keep coming off my palms.",
+      "expected": [
+        {
+          "label": "skin peeling",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-018",
+      "language": "en",
+      "text": "My mother has noticed more hair in her brush lately.",
+      "expected": [
+        {
+          "label": "hair loss",
+          "assertion": "present",
+          "subject": "other",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-019",
+      "language": "en",
+      "text": "My fingernails keep splitting into layers.",
+      "expected": [
+        {
+          "label": "nail splitting",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-020",
+      "language": "en",
+      "text": "My knee aches whenever I get out of the chair.",
+      "expected": [
+        {
+          "label": "knee-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-021",
+      "language": "en",
+      "text": "My neck and shoulder both hurt after a long day at the desk.",
+      "expected": [
+        {
+          "label": "neck-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        },
+        {
+          "label": "shoulder-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-022",
+      "language": "en",
+      "text": "There's a clicking sound whenever I bend my elbow.",
+      "expected": [
+        {
+          "label": "joint clicking",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-023",
+      "language": "en",
+      "text": "I can't straighten my finger as far as I normally can.",
+      "expected": [
+        {
+          "label": "reduced range of joint movement",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-024",
+      "language": "en",
+      "text": "My left thumb has gone completely numb.",
+      "expected": [
+        {
+          "label": "numbness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-025",
+      "language": "en",
+      "text": "I keep losing my grip on things without meaning to.",
+      "expected": [
+        {
+          "label": "dropping objects",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-026",
+      "language": "en",
+      "text": "I keep forgetting where I put things just a few minutes ago.",
+      "expected": [
+        {
+          "label": "memory difficulty",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-027",
+      "language": "en",
+      "text": "I can't keep my attention on a single paragraph.",
+      "expected": [
+        {
+          "label": "difficulty concentrating",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-028",
+      "language": "en",
+      "text": "I've been unable to fall asleep for the last three nights.",
+      "expected": [
+        {
+          "label": "sleep-difficulty",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-029",
+      "language": "en",
+      "text": "My periods have been arriving at very different intervals lately.",
+      "expected": [
+        {
+          "label": "irregular menstrual timing",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-030",
+      "language": "en",
+      "text": "Can you put the word headache into a sentence for my vocabulary homework?",
+      "expected": []
+    },
+    {
+      "id": "v2-independent-031",
+      "language": "en",
+      "text": "There's an unfamiliar sensation that I can't name around my body.",
+      "expected": [],
+      "unknown": true
+    },
+    {
+      "id": "v2-independent-032",
+      "language": "en",
+      "text": "I feel strangely floaty when I stand, but I can't describe it precisely.",
+      "expected": [],
+      "ambiguity": [
+        "dizziness",
+        "lightheadedness"
+      ]
+    },
+    {
+      "id": "v2-independent-033",
+      "language": "bn",
+      "text": "পড়তে বসলে আমার কপালের দুই পাশে ব্যথা ধরে।",
+      "expected": [
+        {
+          "label": "headache",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-034",
+      "language": "bn",
+      "text": "হঠাৎ উঠে দাঁড়ালেই চারপাশ ঘুরতে থাকে।",
+      "expected": [
+        {
+          "label": "dizziness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-035",
+      "language": "bn",
+      "text": "একটা জানালাকে দুটো জানালা মনে হচ্ছে।",
+      "expected": [
+        {
+          "label": "double vision",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-036",
+      "language": "bn",
+      "text": "আমার চোখ আজকে বেশ লাল দেখাচ্ছে।",
+      "expected": [
+        {
+          "label": "eye-redness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-037",
+      "language": "bn",
+      "text": "কান্না না করলেও আমার চোখ বেয়ে পানি নামে।",
+      "expected": [
+        {
+          "label": "watery-eyes",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-038",
+      "language": "bn",
+      "text": "আলো একটু বেশি হলেই চোখ মেলে তাকাতে পারি না।",
+      "expected": [
+        {
+          "label": "sensitivity to light",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-039",
+      "language": "bn",
+      "text": "আমার ডান কানের গভীরে ব্যথা করছে।",
+      "expected": [
+        {
+          "label": "ear-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-040",
+      "language": "bn",
+      "text": "আমার বাবার এক কানে আগের মতো শব্দ শোনা যায় না।",
+      "expected": [
+        {
+          "label": "reduced hearing",
+          "assertion": "present",
+          "subject": "other",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-041",
+      "language": "bn",
+      "text": "আমার বাঁ কানটা ভেতর থেকে বন্ধ বন্ধ লাগছে।",
+      "expected": [
+        {
+          "label": "ear fullness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-042",
+      "language": "bn",
+      "text": "গত পরশু আমার নাক থেকে রক্ত পড়েছিল।",
+      "expected": [
+        {
+          "label": "nosebleed",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "historical"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-043",
+      "language": "bn",
+      "text": "আমার আজ আর হাঁচি হচ্ছে না।",
+      "expected": [
+        {
+          "label": "sneezing",
+          "assertion": "absent",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-044",
+      "language": "bn",
+      "text": "চা বানালাম কিন্তু গন্ধ একেবারেই পাচ্ছি না।",
+      "expected": [
+        {
+          "label": "loss of smell",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-045",
+      "language": "bn",
+      "text": "আমার কথার আওয়াজটা আজ ভাঙা ভাঙা শোনায়।",
+      "expected": [
+        {
+          "label": "hoarse-voice",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-046",
+      "language": "bn",
+      "text": "দাঁতে ব্যথা করছে, মাড়িতেও যন্ত্রণা।",
+      "expected": [
+        {
+          "label": "gum-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        },
+        {
+          "label": "toothache",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-047",
+      "language": "bn",
+      "text": "আমার ঠোঁটের মাঝখানগুলো ফেটে গেছে।",
+      "expected": [
+        {
+          "label": "cracked lips",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-048",
+      "language": "bn",
+      "text": "হাতের চামড়া খুব খসখসে হয়ে গেছে।",
+      "expected": [
+        {
+          "label": "dry-skin",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-049",
+      "language": "bn",
+      "text": "কনুইয়ের কাছে নীলচে কালশিটে দাগ উঠেছে।",
+      "expected": [
+        {
+          "label": "bruising",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-050",
+      "language": "bn",
+      "text": "আমার আঙুলে পানিভরা একটা ফোসকা হয়েছে।",
+      "expected": [
+        {
+          "label": "skin blister",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-051",
+      "language": "bn",
+      "text": "মাথার ত্বকটা খুব চুলকাচ্ছে।",
+      "expected": [
+        {
+          "label": "scalp itching",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-052",
+      "language": "bn",
+      "text": "আমার নখগুলো অল্পতেই ভেঙে যায়।",
+      "expected": [
+        {
+          "label": "broken nails",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-053",
+      "language": "bn",
+      "text": "কাঁধের কাছে হাত তুললেই ব্যথা লাগে।",
+      "expected": [
+        {
+          "label": "shoulder-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-054",
+      "language": "bn",
+      "text": "সকালে আঙুলের জয়েন্টগুলো শক্ত লাগে।",
+      "expected": [
+        {
+          "label": "joint-stiffness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-055",
+      "language": "bn",
+      "text": "আমার পায়ের পেশিতে হঠাৎ টান ধরে।",
+      "expected": [
+        {
+          "label": "muscle-cramp",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-056",
+      "language": "bn",
+      "text": "আমার আঙুলগুলো ঝিনঝিন করে আর মাঝে মাঝে অবশ লাগে।",
+      "expected": [
+        {
+          "label": "tingling",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        },
+        {
+          "label": "numbness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-057",
+      "language": "bn",
+      "text": "সোজা হাঁটতে গেলেও আমার পা এদিক সেদিক চলে যায়।",
+      "expected": [
+        {
+          "label": "unsteady walking",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-058",
+      "language": "bn",
+      "text": "কথা বলার মাঝে দরকারি শব্দটা মনে করতে পারি না।",
+      "expected": [
+        {
+          "label": "difficulty remembering words",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-059",
+      "language": "bn",
+      "text": "বইয়ের একই লাইন বারবার পড়েও মন বসছে না।",
+      "expected": [
+        {
+          "label": "difficulty concentrating",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-060",
+      "language": "bn",
+      "text": "দুপুরের ক্লাসেই আমার ঘুম ঘুম ভাব হয়।",
+      "expected": [
+        {
+          "label": "sleepiness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-061",
+      "language": "bn",
+      "text": "মাসিকের সময় ছাড়াও অল্প রক্তের দাগ দেখছি।",
+      "expected": [
+        {
+          "label": "menstrual spotting",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-062",
+      "language": "bn",
+      "text": "মাথাব্যথা শব্দের বানানটা আসলে কীভাবে লিখবো?",
+      "expected": []
+    },
+    {
+      "id": "v2-independent-063",
+      "language": "bn",
+      "text": "আমার ভেতরে অন্যরকম একটা অনুভূতি, বোঝাতে পারছি না।",
+      "expected": [],
+      "unknown": true
+    },
+    {
+      "id": "v2-independent-064",
+      "language": "bn",
+      "text": "চোখের ভেতর কেমন অস্বস্তি লাগছে, ঠিক কী বুঝি না।",
+      "expected": [],
+      "ambiguity": [
+        "eye-itch",
+        "eye-pain"
+      ]
+    },
+    {
+      "id": "v2-independent-065",
+      "language": "banglish",
+      "text": "Amar mathar samner dike betha kore screen e takale.",
+      "expected": [
+        {
+          "label": "headache",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-066",
+      "language": "banglish",
+      "text": "Mathar moddhe chap chap lagse amar.",
+      "expected": [
+        {
+          "label": "head-pressure",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-067",
+      "language": "banglish",
+      "text": "Amar matha ghure jacche uthar pore.",
+      "expected": [
+        {
+          "label": "dizziness",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-068",
+      "language": "banglish",
+      "text": "Ekta jinis amar chokhe duita dekhay.",
+      "expected": [
+        {
+          "label": "double vision",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-069",
+      "language": "banglish",
+      "text": "Amar lekha gula jhapsa jhapsa dekhay.",
+      "expected": [
+        {
+          "label": "blurred-vision",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-070",
+      "language": "banglish",
+      "text": "Amar chokh ajke chulkay na.",
+      "expected": [
+        {
+          "label": "eye-itch",
+          "assertion": "absent",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-071",
+      "language": "banglish",
+      "text": "Amar apur chokhe betha hocche.",
+      "expected": [
+        {
+          "label": "eye-pain",
+          "assertion": "present",
+          "subject": "other",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-072",
+      "language": "banglish",
+      "text": "Amar kane shish er moto awaj pai.",
+      "expected": [
+        {
+          "label": "ear-ringing",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-073",
+      "language": "banglish",
+      "text": "Ami ek kan diye ager moto shunte pacchi na.",
+      "expected": [
+        {
+          "label": "reduced hearing",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-074",
+      "language": "banglish",
+      "text": "Amar kan theke torol ber hocche.",
+      "expected": [
+        {
+          "label": "ear discharge",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-075",
+      "language": "banglish",
+      "text": "Kal amar nak diye rokto porse.",
+      "expected": [
+        {
+          "label": "nosebleed",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "historical"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-076",
+      "language": "banglish",
+      "text": "Ami phuler gondho bujhte partesi na.",
+      "expected": [
+        {
+          "label": "loss of smell",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-077",
+      "language": "banglish",
+      "text": "Amar gola bettha kore kotha bolle.",
+      "expected": [
+        {
+          "label": "sore-throat",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-078",
+      "language": "banglish",
+      "text": "Aj amar voice ta bhenge gese.",
+      "expected": [
+        {
+          "label": "hoarse-voice",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-079",
+      "language": "banglish",
+      "text": "Amar daat betha kore kintu marite betha nai.",
+      "expected": [
+        {
+          "label": "toothache",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        },
+        {
+          "label": "gum-pain",
+          "assertion": "absent",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-080",
+      "language": "banglish",
+      "text": "Amar galer bhitor choto ekta gha uthse.",
+      "expected": [
+        {
+          "label": "mouth-ulcer",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-081",
+      "language": "banglish",
+      "text": "Amar hate choto choto lal rash uthse.",
+      "expected": [
+        {
+          "label": "skin-rash",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-082",
+      "language": "banglish",
+      "text": "Amar hater talur chamra uthe jacche.",
+      "expected": [
+        {
+          "label": "skin peeling",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-083",
+      "language": "banglish",
+      "text": "Amar angule pani bhora foshka.",
+      "expected": [
+        {
+          "label": "skin blister",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-084",
+      "language": "banglish",
+      "text": "Amar ammur chul onek pore.",
+      "expected": [
+        {
+          "label": "hair loss",
+          "assertion": "present",
+          "subject": "other",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-085",
+      "language": "banglish",
+      "text": "Amar ghaar betha kore ek dike ghorale.",
+      "expected": [
+        {
+          "label": "neck-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-086",
+      "language": "banglish",
+      "text": "Amar paye peshi ta hothat tan dhore.",
+      "expected": [
+        {
+          "label": "muscle-cramp",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-087",
+      "language": "banglish",
+      "text": "Amar hatu byatha ar paa fule gese.",
+      "expected": [
+        {
+          "label": "knee-pain",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        },
+        {
+          "label": "foot-swelling",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-088",
+      "language": "banglish",
+      "text": "Amar anguler doga jinjin kore.",
+      "expected": [
+        {
+          "label": "tingling",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-089",
+      "language": "banglish",
+      "text": "Ami kolom dhorle amar hat kape.",
+      "expected": [
+        {
+          "label": "hand tremor",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-090",
+      "language": "banglish",
+      "text": "Daraye thakle amar balance rakhte problem hoy.",
+      "expected": [
+        {
+          "label": "difficulty maintaining balance",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-091",
+      "language": "banglish",
+      "text": "Ami protidin jinis kothay rakhsi bhule jacchi.",
+      "expected": [
+        {
+          "label": "memory difficulty",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-092",
+      "language": "banglish",
+      "text": "Amar class e monojog dite khub koshto hocche.",
+      "expected": [
+        {
+          "label": "difficulty concentrating",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-093",
+      "language": "banglish",
+      "text": "Ami raat e ghumatei parina.",
+      "expected": [
+        {
+          "label": "sleep-difficulty",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-094",
+      "language": "banglish",
+      "text": "Amar period e ager cheye onek beshi bleeding hoy.",
+      "expected": [
+        {
+          "label": "heavy menstrual bleeding",
+          "assertion": "present",
+          "subject": "self",
+          "temporal": "current"
+        }
+      ]
+    },
+    {
+      "id": "v2-independent-095",
+      "language": "banglish",
+      "text": "Matha betha shobder ekta example sentence likhe dao.",
+      "expected": []
+    },
+    {
+      "id": "v2-independent-096",
+      "language": "banglish",
+      "text": "Amar gola ekdom onnorokom feel kore, ki rokom bolte pari na.",
+      "expected": [],
+      "ambiguity": [
+        "dry-throat",
+        "sore-throat"
+      ]
+    }
+  ]
+}
