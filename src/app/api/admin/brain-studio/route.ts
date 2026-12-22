@@ -5,6 +5,7 @@ import { localStudioEnabled } from "@/lib/hcc-brain/studio/access";
 import { getStudioStore } from "@/lib/hcc-brain/studio/server-store";
 import { studioMutationSchema, StudioConflict, StudioForbidden } from "@/lib/hcc-brain/studio/store";
 import { handleIntelligenceOperation } from "@/lib/hcc-brain/studio/intelligence";
+import { handleClinicalStudioOperation, clinicalStudioOperations } from "@/lib/hcc-brain/studio/clinical-intelligence";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const operation = z.string().min(1).max(50);
@@ -13,6 +14,7 @@ const format=z.enum(["json","csv"]);
 const basic=z.object({operation,versionId:version,mutation:studioMutationSchema.optional(),input:z.string().max(2_000_000).optional(),format:format.optional()}).strict();
 const noStore={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"};
 const reply=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:noStore});
+const clinicalOperations=new Set<string>(clinicalStudioOperations);
 const intelligenceOperations=new Set(["get-intelligence","save-search-config","playground","save-test-case","batch-test","compare-analysis","case-review"]);
 export async function POST(request:NextRequest){
  if(!localStudioEnabled(process.env))return reply({ok:false,error:"Isolated development workspace unavailable."},503);
@@ -31,7 +33,8 @@ export async function POST(request:NextRequest){
   const op=operation.parse((body as {operation?:unknown})?.operation);
   const store=await getStudioStore();
   let data:unknown;
-  if(intelligenceOperations.has(op))data=await handleIntelligenceOperation(store,actor,body);
+  if(clinicalOperations.has(op))data=await handleClinicalStudioOperation(store,actor,body);
+  else if(intelligenceOperations.has(op))data=await handleIntelligenceOperation(store,actor,body);
   else{
    const args=basic.parse(body);
    switch(args.operation){

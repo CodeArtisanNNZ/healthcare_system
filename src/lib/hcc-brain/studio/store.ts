@@ -21,7 +21,7 @@ export type StudioMutation=z.infer<typeof studioMutationSchema>;
 export type StudioRecords=Record<Table,Record<string,unknown>[]>;
 export type StudioVersion={id:string;status:string;description:string;created_at:string;replaces_version_id:string|null;forked_from:string|null};
 export type StudioState={revision:number;versions:StudioVersion[];versionId:string;records:StudioRecords;conflicts:Record<string,unknown>[];audit:Record<string,unknown>[];directoryReferences:{specialties:{id:string;name:string}[];medicines:{id:string;name:string}[]}};
-export const studioArtifactKeys=["search-config","language-config","synthetic-cases","batch-results","failed-matches"] as const;
+export const studioArtifactKeys=["search-config","language-config","synthetic-cases","batch-results","failed-matches","clinical-rule-drafts","clinical-review-events","clinical-synthetic-cases"] as const;
 export type StudioArtifactKey=typeof studioArtifactKeys[number];
 type Query={query<T=Record<string,unknown>>(sql:string,params?:unknown[]):Promise<{rows:T[]}>;exec(sql:string):Promise<unknown>};
 const keys=Object.keys(tables) as Table[];
@@ -233,7 +233,7 @@ export class StudioStore {
   return this.lock(async()=> (await this.db.query<{value:unknown}>("select value from brain_studio_local.artifacts where key=$1",[key])).rows[0]?.value??null);
  }
  async writeArtifact(actor:StudioActor,args:{expectedRevision:number,key:StudioArtifactKey,value:unknown}):Promise<number>{
-  const a=actorCheck(actor);if(!editor(a))throw new StudioForbidden();
+  const a=actorCheck(actor);if(args.key==="clinical-review-events"?a.role!=="reviewer":!editor(a))throw new StudioForbidden();
   z.enum(studioArtifactKeys).parse(args.key);const json=JSON.stringify(args.value);if(!json||Buffer.byteLength(json)>1_000_000)throw Error("Artifact limit");
   return this.lock(()=>this.db.transaction(async native=>{
    const tx=native as unknown as Query;const revision=await this.revision(tx,true);if(revision!==args.expectedRevision)throw new StudioConflict();
