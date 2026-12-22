@@ -5,6 +5,7 @@ import { ActionForm } from "@/components/action-form";
 import { Heading } from "@/components/ui";
 import { requestAppointment } from "@/app/actions";
 import { z } from "zod";
+import { minimumAppointmentDate } from "@/lib/appointment-date";
 
 export default async function AppointmentRequest({
   searchParams,
@@ -28,7 +29,7 @@ export default async function AppointmentRequest({
 
   if (error) throw new Error(error.message);
 
-  const tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+  const tomorrow = minimumAppointmentDate();
 
   return (
     <div className="container section">

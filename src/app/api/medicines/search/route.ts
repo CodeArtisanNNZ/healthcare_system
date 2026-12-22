@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/server";
+import { currentUser } from "@/lib/auth";
 import {
   parseMedicineQueries,
   searchMedicineList,
@@ -16,16 +16,17 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const db = await supabase();
-    const {
-      data: { user },
-    } = await db.auth.getUser();
+    const user = await currentUser();
 
     if (!user) {
       return NextResponse.json(
         { error: "Sign in to compare medicine sellers." },
         { status: 401 },
       );
+    }
+
+    if (user.status !== "Active") {
+      return NextResponse.json({ error: "This account cannot use medicine search." }, { status: 403 });
     }
 
     const input = await request.json();

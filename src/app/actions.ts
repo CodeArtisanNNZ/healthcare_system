@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { supabase } from "@/lib/supabase/server";
 import { adminClient } from "@/lib/supabase/admin";
 import { requireUser } from "@/lib/auth";
+import { isAppointmentDateAllowed } from "@/lib/appointment-date";
 import { entities, entitySchema } from "@/lib/entities";
 import { upload, removeFile } from "@/lib/storage";
 import type { ActionState } from "@/lib/form-state";
@@ -469,6 +470,9 @@ export async function requestAppointment(_: ActionState, form: FormData): Promis
       area: z.enum(healthcareLocations),
       concern_summary: z.string().trim().min(2, "Tell us the symptoms or reason for the visit.").max(1200),
     }).parse(Object.fromEntries(form));
+    if (!isAppointmentDateAllowed(input.preferred_date)) {
+      throw new Error("Choose an appointment date from tomorrow onward.");
+    }
     const periods = { morning: ["09:00", "12:00"], afternoon: ["12:00", "16:00"], evening: ["16:00", "20:00"], anytime: ["09:00", "20:00"] } as const;
     const [preferredStart, preferredEnd] = periods[input.time_period];
     const budgetMax = input.budget === "flexible" ? 100000 : Number(input.budget);
